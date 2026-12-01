@@ -494,7 +494,7 @@ if(!NET||QS.has("sim"))sims.forEach(s=>S.players[s.id]={name:s.name,inst:s.inst,
 /* ================== Sincronía entre pestañas (en el evento: Firebase) ================== */
 const HASH=(location.hash||"").replace("#","");
 const HP=HASH.split("/");const MODE=(HP[0]==="control"?"productor":HP[0])||(NET?"participante":"");const PID=HP[1]||"";
-const TAB=MODE==="productor"&&QS.get("vista")!=="cel"&&(QS.get("vista")==="tablet"||(innerWidth>=900&&innerHeight>=560));
+const TAB=MODE==="productor"&&QS.get("vista")!=="cel"&&(QS.get("vista")==="tablet"||Math.min(innerWidth,innerHeight)>=600);
 const bc=(!NET&&"BroadcastChannel" in window)?new BroadcastChannel("reto-pulso"):null;
 const MASTER=NET?MODE==="senal":!["senal","productor","participante","ponente"].includes(MODE);
 let PIN=QS.get("pin")||(()=>{try{return localStorage.getItem("retoPin")||""}catch(e){return""}})();const PKEY=QS.get("k")||"";
