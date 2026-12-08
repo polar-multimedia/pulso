@@ -177,13 +177,31 @@ audio{width:100%;height:38px;margin-top:4px}
 .rep .bar i{display:block;height:100%;background:var(--cyan)}
 .learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
 .learn div{background:rgba(14,31,74,.75);border:1px solid var(--line);border-radius:18px;padding:18px;font-size:15.5px}
-.learn .app{cursor:pointer;transition:border-color .15s,transform .15s}.learn .app:hover,.learn .app:focus-visible{border-color:var(--cyan);transform:translateY(-2px);outline:0}
-.learn .app::after{content:"Abrir la consola →";display:block;margin-top:12px;color:var(--cyan);font-weight:800;font-size:13px}
-#det .box.cel{width:auto;padding:16px 16px 14px;overflow:visible}
-#det .box.cel iframe{display:block;width:min(390px,calc(100vw - 72px));height:min(760px,calc(100vh - 200px));border:0;border-radius:14px;background:#050D24}
-#det .box.ancho{width:min(1500px,100%);padding:16px;overflow:visible}
-#det .box.ancho iframe{display:block;width:100%;height:calc(100vh - 200px);border:0;border-radius:14px;background:#050D24}
-#det .box.cel h3,#det .box.ancho h3{font-size:16px;margin-bottom:10px}
+.tl{list-style:none;margin:0;padding:0;max-width:600px;border-left:2px solid rgba(79,220,255,.45)}
+.tl li{position:relative;padding:0 0 13px 20px}.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(5,13,36,.9)}
+.tl small{display:block;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.tl b{display:block;font-size:16.5px;font-weight:800;margin:1px 0}.tl span{display:block;color:#E2E9FF;font-size:14.5px}
+#p-cli h2{margin-bottom:8px}#p-cli .lead{margin-bottom:16px;font-size:clamp(15px,1.3vw,18px)}
+@media(max-height:760px){.tl li{padding-bottom:9px}.tl span{font-size:13.5px}}
+.cons{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(18px,3vw,48px);align-items:center}
+.cons h2{font-size:clamp(24px,2.6vw,38px)}
+.pick{display:grid;gap:10px;margin-top:16px;max-width:520px}
+.pick button,.pick .cli{font:inherit;color:var(--txt);text-align:left;background:rgba(14,31,74,.75);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:block;width:100%}
+.pick button{cursor:pointer;transition:border-color .15s,background .15s}
+.pick button:hover,.pick button:focus-visible{border-color:var(--cyan);outline:0}
+.pick button.on{background:var(--cyan);border-color:var(--cyan);color:#050D24}
+.pick b{display:block;font-size:13px;letter-spacing:.1em;color:var(--cyan)}.pick button.on b{color:#050D24}
+.pick span{display:block;font-size:14.5px;margin-top:3px}
+.pick .cli{background:rgba(5,13,36,.55);border-style:dashed}
+.dev{display:grid;justify-items:center;min-width:0}.dev .note{text-align:center;font-weight:700;margin-top:10px}
+.scr{position:relative;border:6px solid #1b2f66;background:#050D24;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.scr.cel{width:min(380px,86vw);height:min(72vh,740px);border-radius:34px}
+.scr.ancho{width:100%;aspect-ratio:16/10;max-height:72vh;border-radius:18px}
+.scr iframe{display:block;width:100%;height:100%;border:0;transform-origin:0 0}
+.scr .tap{position:absolute;inset:0;border:0;padding:0;background:#000;cursor:pointer}.scr .tap img{width:100%;height:100%;object-fit:cover;opacity:.6}
+.scr .tap span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--cyan);color:#050D24;font-weight:800;font-size:14.5px;border-radius:999px;padding:11px 18px;white-space:nowrap}
+@media(max-width:1000px){.cons{grid-template-columns:1fr}}
 .learn b{display:block;color:var(--cyan);font-size:13px;letter-spacing:.1em;margin-bottom:8px}
 
 /* Controles */
@@ -354,17 +372,39 @@ audio{width:100%;height:38px;margin-top:4px}
 
 <section class="s" data-c="Durante">
   <div class="bg dark" style="background-image:url(../produccion/img/montaje.jpg)"></div>
-  <div class="in">
-    <div class="eyebrow">Durante el evento · todos viendo lo mismo</div>
-    <h2>Tres consolas para Polar, una vista en vivo para el cliente</h2>
-    <div class="learn">
-      <div class="app" role="button" tabindex="0" data-app="blanca"><b>DIRECCIÓN POLAR (B1)</b>Asistencia en vivo, foráneos, hotel y agenda de traslados.</div>
-      <div class="app" role="button" tabindex="0" data-app="vero"><b>LOGÍSTICA POLAR (V1)</b>El número para Carnot, proveedores, montaje y cierre para facturar.</div>
-      <div class="app" role="button" tabindex="0" data-app="sala"><b>PRODUCTOR POLAR (R1)</b>El Productor: escenas, láminas, Reto, música y envíos.</div>
-      <div><b>CARNOT Y DSM</b>21 personas con su liga personal al reporte en vivo desde las 8:00.</div>
+  <div class="in cons">
+    <div>
+      <div class="eyebrow">Durante el evento · todos viendo lo mismo</div>
+      <h2>Tres consolas para Polar, una vista en vivo para el cliente</h2>
+      <div class="pick" id="pick">
+        <button class="on" data-app="blanca"><b>DIRECCIÓN POLAR (B1)</b><span>Asistencia en vivo, foráneos, hotel y agenda de traslados.</span></button>
+        <button data-app="vero"><b>LOGÍSTICA POLAR (V1)</b><span>El número para Carnot, proveedores, montaje y cierre para facturar.</span></button>
+        <button data-app="sala"><b>PRODUCTOR POLAR (R1)</b><span>Escenas, láminas, Reto, música y envíos.</span></button>
+        <div class="cli"><b>CARNOT Y DSM</b><span>21 personas con su liga personal al reporte en vivo desde las 8:00.</span></div>
+      </div>
+      <p class="note">Son las consolas reales, conectadas a la hoja del evento: lo que se toque ahí se guarda.</p>
+      <button class="btn ghost" id="repBtn" hidden>Ver la asistencia por representante</button><div class="reps" id="reps" hidden></div>
     </div>
-    <p style="margin-top:22px"><button class="btn ghost" id="repBtn">Ver la asistencia por representante, leída ahora del sistema</button></p>
-    <div class="reps" id="reps" hidden></div>
+    <div class="dev" id="dev"><div class="scr cel" id="scr"><button class="tap" id="devTap"><img src="../produccion/img/montaje.jpg" alt=""><span>Tocar para abrir la consola</span></button></div><p class="note" id="devCap">Dirección Polar (B1)</p></div>
+  </div>
+</section>
+
+<section class="s" data-c="Durante" id="p-cli">
+  <div class="bg dark" style="background-image:url(../produccion/img/recepcion.jpg)"></div>
+  <div class="in two">
+    <div>
+      <div class="eyebrow">Durante el evento · Carnot como cliente</div>
+      <h2>Carnot vio su evento en vivo, desde su celular</h2>
+      <p class="lead">Sin pedir reportes ni esperar al día siguiente: cada persona de Carnot recibió su propia liga y la misma liga le sirvió todo el día.</p>
+      <ol class="tl">
+        <li><small>Antes</small><b>La lista la define Carnot</b><span>162 invitados confirmados, cada uno con su representante. Solo ellos reciben invitación.</span></li>
+        <li><small>26 nov · 8:00</small><b>Correo «Hoy se toma el PULSO · tu vista en vivo»</b><span>Sale solo, a la cadena de Lacteol, con una liga personal para cada quien.</span></li>
+        <li><small>Durante</small><b>Las llegadas, en el momento</b><span>Cada escaneo de la entrada aparece en su vista: cuántos van y de qué cartera.</span></li>
+        <li><small>Representantes</small><b>«Mis médicos»</b><span>Cada representante ve quién de los suyos confirmó, se registró y llegó, y baja sus constancias. 39 con clave propia.</span></li>
+        <li><small>26 nov · 22:40</small><b>Reporte final, en la misma liga</b><span>Se genera solo al cierre: asistencia por cartera, el Reto, fotos y videomemoria.</span></li>
+      </ol>
+    </div>
+    <div><div class="phone live" id="phCli"><button class="tap" id="cliTap"><img src="../produccion/img/recepcion.jpg" alt=""><span>Abrir la vista del cliente</span></button></div><p class="note" id="cliNote" style="text-align:center;margin:10px auto 0">Es la vista real que recibió Carnot, hoy con el reporte final.</p></div>
   </div>
 </section>
 
@@ -527,6 +567,7 @@ function go(i){
   S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('prev',j<i)});
   if(i!==cur&&+S[i].dataset.steps)paso(S[i],0);
   if(i!==cur){S[cur].querySelectorAll('video,audio').forEach(m=>m.pause());S[cur].querySelectorAll('.phone.live').forEach(ph=>{if(ph._cover)ph.innerHTML=ph._cover})}
+  if(i!==cur){const d=S[cur].querySelector('#scr');if(d){d.innerHTML=DEV0}const n=S[i].querySelector('#scr');if(n)setTimeout(()=>{if(S[cur].contains(n))abrirApp(APP,true)},350)}
   cur=i;
   $('#cnt').textContent=(i+1)+' / '+S.length;$('#bar').style.width=((i+1)/S.length*100)+'%';
   const c=S[i].dataset.c;$('#chap').textContent=c;
@@ -585,11 +626,17 @@ const norm=x=>String(x||'').normalize('NFC').replace(/\s+/g,' ').trim().toLowerC
 async function huella(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm(x)));return [...new Uint8Array(b)].slice(0,5).map(v=>v.toString(16).padStart(2,'0')).join('')}
 async function traerLista(){if(LISTA)return LISTA;const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'blanca',idToken:'codigo:'+PIN,who:'Caso de éxito'}),redirect:'follow'});const j=await r.json();if(!j.success||!j.asistencia)throw 0;
   const L=[];for(const a of j.asistencia){const d=HD[await huella(a.name)];L.push({...a,dia:d===undefined?-1:d})}LISTA=L;return L}
-function cerrarDet(){$('#det').hidden=true;$('#detIn').innerHTML='';$('#det .box').classList.remove('cel','ancho')}
-const APPS={blanca:['Dirección Polar (B1) · consola real','../blanca/','cel'],vero:['Logística Polar (V1) · consola real','../vero/','cel'],sala:['Productor Polar (R1) · consola real','../sala/','ancho']};
-function abrirApp(k){const a=APPS[k];if(!a)return;let src=a[1];
+function cerrarDet(){$('#det').hidden=true}
+const DEV0=$('#scr').innerHTML;const APPS={blanca:['Dirección Polar (B1)','../blanca/','cel'],vero:['Logística Polar (V1)','../vero/','cel'],sala:['Productor Polar (R1)','../sala/','ancho']};let APP='blanca';
+function ajustaDev(){const sc=$('#scr'),f=sc.querySelector('iframe');if(!f||!sc.classList.contains('ancho')){if(f){f.style.transform='';f.style.width=f.style.height=''}return}const w=sc.clientWidth,k=w/1240;f.style.width='1240px';f.style.height=Math.round(sc.clientHeight/k)+'px';f.style.transform='scale('+k+')'}
+function abrirApp(k,carga){const a=APPS[k];if(!a)return;APP=k;$$('#pick [data-app]').forEach(b=>b.classList.toggle('on',b.dataset.app===k));$('#devCap').textContent=a[0];const sc=$('#scr');sc.classList.remove('cel','ancho');sc.classList.add(a[2]);
+  if(!carga&&!sc.querySelector('iframe'))return;let src=a[1];
   if(a[2]==='cel'){if(PIN){try{localStorage.setItem('pulso.staff.code',PIN);if(!localStorage.getItem('pulso.staff.who'))localStorage.setItem('pulso.staff.who','Roberto');localStorage.setItem('pulso.equipo.to',a[1])}catch(e){}}else src='../equipo/'}
-  const b=$('#det .box');b.classList.remove('cel','ancho');b.classList.add(a[2]);$('#detIn').innerHTML=`<h3>${a[0]}</h3><iframe src="${src}" title="${a[0]}" allow="camera; autoplay; fullscreen"></iframe>`;$('#det').hidden=false}
+  sc.innerHTML='<iframe src="'+src+'" title="'+a[0]+'" allow="camera; autoplay; fullscreen"></iframe>';ajustaDev();requestAnimationFrame(ajustaDev)}
+$('#pick').addEventListener('click',e=>{const a=e.target.closest('[data-app]');if(a)abrirApp(a.dataset.app,true)});$('#dev').addEventListener('click',e=>{if(e.target.closest('#devTap'))abrirApp(APP,true)});addEventListener('resize',ajustaDev);
+$('#cliTap').onclick=async()=>{const ph=$('#phCli'),n=$('#cliNote');let url='https://polar-multimedia.github.io/trineo/carnot-pulso-reporte-2026/?nt=1';
+  if(PIN){n.textContent='Abriendo…';try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'vero',idToken:'codigo:'+PIN,who:'Roberto'}),redirect:'follow'}).then(x=>x.json());if(r&&r.success&&r.cierre&&/^https:\/\/polar-multimedia\.github\.io\//.test(r.cierre.reporte||''))url=r.cierre.reporte}catch(e){}}
+  ph.innerHTML='<iframe src="'+url+'" title="Vista en vivo del cliente"></iframe>';n.textContent='Es la vista real que recibió Carnot, hoy con el reporte final.'};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-app]');if(a)abrirApp(a.dataset.app)});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-app]')){e.preventDefault();abrirApp(e.target.dataset.app)}});
 async function detalle(i){const box=$('#detIn');$('#det').hidden=false;
   if(!PIN){box.innerHTML=`<h3>${DIAN[i]} · ${DIAS[i]} registros</h3><p>Los nombres no viven en esta página: se leen del sistema. Escribe la clave del equipo para verlos.</p><form id="pinF"><input id="pinI" type="password" inputmode="numeric" autocomplete="off" placeholder="Clave del equipo" aria-label="Clave del equipo"><button class="btn">Ver nombres</button></form><p class="note" id="pinM"></p>`;
