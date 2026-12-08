@@ -567,7 +567,8 @@ async function cargarReps(){
     $('#reps').hidden=false;b.hidden=true;
   }catch(e){b.disabled=false;b.textContent='No respondió el servidor · reintentar'}
 }
-iniciar();
+/* en pruebas: abierta, sin inicio de sesión. Para volver a pedir Google, cambiar esta línea por iniciar(); */
+fetch('../config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{API=c.appsScriptUrl}).catch(()=>{});abrir();$('#repBtn').hidden=true;
 </script>
 </body>
 </html>
