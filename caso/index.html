@@ -408,6 +408,10 @@ audio{width:100%;height:38px;margin-top:4px}
   </div>
 </section>
 
+<section class="s sala3d" data-c="Durante" id="p-rec">
+  <div id="recBox" style="height:100%"></div>
+</section>
+
 <section class="s" data-c="Sala 360">
   <div class="bg dark" style="background-image:url(../produccion/img/s360.jpg)"></div>
   <div class="in">
@@ -560,6 +564,7 @@ function go(i){
   if(i!==cur&&+S[i].dataset.steps)paso(S[i],0);
   if(i!==cur){S[cur].querySelectorAll('video,audio').forEach(m=>m.pause());S[cur].querySelectorAll('.phone.live').forEach(ph=>{if(ph._cover)ph.innerHTML=ph._cover})}
   if(i!==cur){const d=S[cur].querySelector('#scr');if(d){d.innerHTML=DEV0}const n=S[i].querySelector('#scr');if(n)setTimeout(()=>{if(S[cur].contains(n))abrirApp(APP,true)},350)}
+  {const rb=S[i].querySelector('#recBox');if(rb&&!rb.firstChild)rb.innerHTML='<iframe src="recorrido/" title="El recorrido del invitado" allow="autoplay; fullscreen"></iframe>';if(i!==cur){const o=S[cur].querySelector('#recBox');if(o)o.innerHTML=''}}
   {const sb=S[i].querySelector('#salaBox');if(sb&&!sb.firstChild)sb.innerHTML='<iframe src="../sala/?modo=caso" title="Sala 360 de PULSO en 3D" allow="fullscreen"></iframe>'}
   cur=i;
   $('#cnt').textContent=(i+1)+' / '+S.length;$('#bar').style.width=((i+1)/S.length*100)+'%';
@@ -626,6 +631,7 @@ function abrirApp(k,carga){const a=APPS[k];if(!a)return;APP=k;$$('#pick [data-ap
   if(a[2]==='cel'){if(PIN){try{localStorage.setItem('pulso.staff.code',PIN);if(!localStorage.getItem('pulso.staff.who'))localStorage.setItem('pulso.staff.who','Roberto');localStorage.setItem('pulso.equipo.to',a[1])}catch(e){}}else src='../equipo/'}
   sc.innerHTML='<iframe src="'+src+'" title="'+a[0]+'" allow="camera; autoplay; fullscreen"></iframe>';ajustaDev();requestAnimationFrame(ajustaDev)}
 $('#pick').addEventListener('click',e=>{const a=e.target.closest('[data-app]');if(a)abrirApp(a.dataset.app,true)});$('#dev').addEventListener('click',e=>{if(e.target.closest('#devTap'))abrirApp(APP,true)});addEventListener('resize',ajustaDev);
+addEventListener('message',e=>{if(e.data&&e.data.pulso==='sala'){const k=S.findIndex(x=>x.querySelector('#salaBox'));if(k>=0)go(k)}});
 $('#cliTap').onclick=async()=>{const ph=$('#phCli'),n=$('#cliNote');let url='https://polar-multimedia.github.io/trineo/carnot-pulso-reporte-2026/?nt=1';
   if(PIN){n.textContent='Abriendo…';try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'vero',idToken:'codigo:'+PIN,who:'Roberto'}),redirect:'follow'}).then(x=>x.json());if(r&&r.success&&r.cierre&&/^https:\/\/polar-multimedia\.github\.io\//.test(r.cierre.reporte||''))url=r.cierre.reporte}catch(e){}}
   ph.innerHTML='<iframe src="'+url+'" title="Vista en vivo del cliente"></iframe>';n.textContent='Es la vista real que recibió Carnot, hoy con el reporte final.'};

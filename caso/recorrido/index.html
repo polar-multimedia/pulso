@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recorrido del invitado · PULSO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#050D24;--panel:#0e1f4a;--line:#2a4589;--fg:#fff;--muted:#b4c1e4;--cyan:#4fdcff;--coral:#ff8a5a;--lime:#c8cf00;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 30% 40%,#0b1b45 0,#050D24 65%);color:var(--fg);font:500 15px/1.5 Manrope,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0}
+.map{position:relative;min-height:0;min-width:0}
+.head{position:absolute;left:0;right:0;top:0;padding:clamp(14px,3vh,30px) clamp(16px,3vw,40px) 46px;z-index:3;pointer-events:none;background:linear-gradient(rgba(5,13,36,.96) 55%,rgba(5,13,36,0))}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,34px);font-weight:800;line-height:1.15;text-wrap:balance}
+#holo{position:absolute;inset:0;touch-action:none}
+#holo canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
+#holo canvas:active{cursor:grabbing}
+#holo-labels{position:absolute;inset:0;pointer-events:none}
+.hot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:flex;align-items:center;gap:6px;padding:4px 11px 4px 4px;border-radius:999px;background:rgba(5,13,36,.85);border:1px solid var(--cyan);font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .15s,transform .15s}
+.hot b{width:24px;height:24px;border-radius:50%;background:#0096be;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.hot.pausa{border-color:var(--coral)}.hot.pausa b{background:var(--coral);color:#2a0d00}
+.hot.destino{border-color:var(--lime)}.hot.destino b{background:var(--lime);color:#0b1430}
+.hot:hover{transform:translate(-50%,-50%) scale(1.07)}
+.hot.on{background:var(--cyan);color:#04122e;border-color:#fff;z-index:2;box-shadow:0 0 22px rgba(79,220,255,.6)}
+.tip{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(64px,10vh,84px);margin:0;font-size:12.5px;color:var(--muted);pointer-events:none}
+.steps{position:absolute;left:clamp(16px,3vw,40px);right:16px;bottom:clamp(12px,2.4vh,22px);display:flex;gap:8px;align-items:center;flex-wrap:wrap;z-index:3}
+.steps button{background:rgba(14,31,74,.8);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;cursor:pointer}
+.steps button:hover{border-color:var(--cyan)}
+.steps .go{background:var(--cyan);color:#04122e;border-color:var(--cyan)}
+.steps span{font-weight:700;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.side{min-width:0;min-height:0;padding:clamp(14px,3vh,30px) clamp(16px,3vw,40px) clamp(14px,3vh,26px) 8px;display:flex}
+.card{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;background:rgba(5,13,36,.72);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2vw,22px)}
+.card h2{margin:0;font-size:clamp(19px,1.9vw,26px);font-weight:800;line-height:1.2}
+.card p{margin:0;color:#E2E9FF;font-size:14.5px}
+.media{position:relative;flex:1;min-height:120px;border-radius:14px;overflow:hidden;background:#02060f;border:1px solid var(--line)}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts small{flex-basis:100%;color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.opts button{background:rgba(14,31,74,.8);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer}
+.opts button:hover{border-color:var(--cyan)}
+.opts button.on{background:var(--cyan);color:#04122e;border-color:var(--cyan)}
+.cap{font-size:13px!important;color:var(--muted)!important;min-height:2.9em}
+.cta{align-self:flex-start;background:var(--lime);color:#0b1430;border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer}
+@media(max-width:900px){body{overflow:auto}.app{grid-template-columns:1fr;height:auto}.map{height:62vh}.side{padding:12px 16px 90px}.media{flex:none;aspect-ratio:16/9}.head{max-width:90%}}
+</style></head><body>
+<div class="app">
+  <div class="map">
+    <div class="head"><div class="eyebrow">Durante el evento · el camino del invitado</div><h1>Del valet a la Sala 360, parada por parada</h1></div>
+    <div id="holo"><div id="holo-labels"></div></div>
+    <p class="tip">Arrastra para girar · rueda o pellizco para acercar · toca un área</p>
+    <div class="steps"><button id="prev" aria-label="Parada anterior">◀</button><span id="cnt"></span><button class="go" id="next">Siguiente parada ▶</button><button id="home">Centrar</button></div>
+  </div>
+  <div class="side"><div class="card">
+    <div class="eyebrow" id="eb"></div><h2 id="ti"></h2><p id="tx"></p>
+    <div class="media" id="media"></div>
+    <p class="cap" id="cap"></p>
+    <div class="opts" id="opts"></div>
+    <button class="cta" id="cta" hidden>Entrar a la Sala 360 en 3D ▶</button>
+  </div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const I='../../produccion/img/',V='../../produccion/vid/',M='m/';
+const img=(f,t,c)=>({t,c,src:I+f+'.jpg'});
+const vid=(src,poster,t,c)=>({t,c,src,poster,v:1});
+const STOPS=[
+ {id:'a-calle',n:'1',kind:'ruta',name:'Calle',eb:'Llegada · 14:00',ti:'Flags, alfombra y valet en la banqueta',tx:'La fachada de InSpace en Pestalozzi 35: dos flags a los lados de la puerta, alfombra azul sobre la banqueta y valet en la calle. De noche se enciende la iluminación para la salida.',
+  o:[img('calle_dia','De día · llegada','Así recibe a las 14:00, con los flags de pluma.'),img('calle_noche','De noche · salida','A las 22:40 despide con la fachada iluminada.'),img('flags','Los flags','Flags de pluma de 75 × 280 cm, versiones A y B.')]},
+ {id:'a-recepcion',n:'2',kind:'ruta',name:'Recepción',eb:'Registro',ti:'Mostrador, roll-ups y el escáner de entrada',tx:'Aquí se escanea el boleto. El mostrador va forrado con una sola tira de lona, dos roll-ups tapan las puertas y la pantalla de 40" cambia de mensaje según el momento.',
+  o:[img('recepcion','La recepción','Mostrador forrado, roll-ups de 800 mm y LED azul al pie.'),img('arte_mostrador','Arte del mostrador','Tira final de 3610 × 1060 mm.'),img('rollups','Roll-ups','Roll-ups finales de 800 × 2000 mm.')]},
+ {id:'a-booth',n:'3',kind:'ruta',name:'Foyer · booth',eb:'Foto de llegada',ti:'Booth de fotos con mampara y sillones',tx:'Booth en esquina con mampara frontal y lateral de 1.90 m, luz indirecta arriba, tira LED azul al pie y dos sillones para la foto.',
+  o:[img('booth','El booth','Booth de 1.90 m con dos sillones.'),img('arte_booth_f','Mampara frontal','Arte de 3000 × 1900 mm.'),img('arte_booth_l','Mampara lateral','Arte de 4000 × 1900 mm.')]},
+ {id:'a-servicio',n:'4',kind:'servicio',name:'Pasillo y bar',eb:'Camino a la sala',ti:'El pasillo de los baños y las arañas del bar',tx:'El invitado cruza por el pasillo de los baños hasta la puerta de la Sala 360. Dos arañas de 3.00 × 2.40 m tapan el emplatado del bar y dejan un paso oculto para meseros.',
+  o:[img('aranas_render','El recorrido','Baños y luego las dos arañas, escalonadas.'),img('arte_arana1','Araña 1','Arte de 3000 × 2400 mm.'),img('arte_arana2','Araña 2','Arte de 3960 × 2400 mm.'),img('espejo','Espejos del baño','Dos electrostáticos de 30 cm en cada espejo.')]},
+ {id:'a-sala360',n:'5',kind:'destino',name:'Sala 360',eb:'Comida, ponencias, Reto y cena',ti:'La Sala 360: 17 escenas en cuatro muros y el piso',tx:'Aquí pasa la tarde: comida, seis ponencias, el Reto PULSO y la cena. 19 mesas de 8 con pasillo central y el escenario en el muro largo.',cta:1,
+  o:[img('s360','La sala','Montaje de pasillo central con el escenario de 5 × 2 m.'),img('escenario','El escenario','Tarima, escaleras con LED y cuatro sillones.'),img('dinamica','El Reto','El juego de casos clínicos, por mesas.'),img('cena','La cena','Terraza en París para cerrar la noche.')]},
+ {id:'a-infinity',n:'B',kind:'pausa',name:'Infinity',eb:'Breaks · primera sala al salir',ti:'Infinity: un caleidoscopio distinto en cada break',tx:'Muro LED de 1920 × 1920 multiplicado por espejos. Dos loops de 64 s, uno de frío y otro de calor, para que en el segundo break quisieran volver a salir.',
+  o:[vid(V+'infinity_frio.mp4',V+'infinity_frio.jpg','Break 1 · frío','Lo que se proyectó en el primer break: flores de hielo y los mensajes al centro.'),vid(V+'infinity_calor.mp4',V+'infinity_calor.jpg','Break 2 · calor','Lo que se proyectó en el segundo break: flores al sol.'),
+   {sep:'Opciones que vio Carnot, montadas en la sala'},
+   vid(M+'infinity_sala1.mp4',M+'infinity_sala1.jpg','1 · Mandala sereno','Anillos de flores girando en sentidos opuestos, con Lacteol fort al centro.'),vid(M+'infinity_sala2.mp4',M+'infinity_sala2.jpg','2 · Túnel de flores','Las flores se lanzan hacia el visitante; el fondo cambia de color.'),vid(M+'infinity_sala3.mp4',M+'infinity_sala3.jpg','3 · Flor-intestino con mensajes','Ocho flores-intestino en caleidoscopio y los cuatro mensajes clave al centro.'),vid(M+'infinity_sala4.mp4',M+'infinity_sala4.jpg','4 · Túnel flor-intestino','Anillos que viajan hacia el visitante; al centro alternan Lacteol fort y PULSO.')]},
+ {id:'a-dragon',n:'B',kind:'pausa',name:'Dragon',eb:'Breaks · LED volumétrico',ti:'Dragon: cajas, logos y una flor de luz en 3D',tx:'LED volumétrico de 2 × 2 × 3 m. Loop de 64 s en ocho momentos: las cajas de Lacteol fort y Lact1, sus logos, la flor de luz y Carnot.',
+  o:[vid(V+'dragon_frio.mp4',V+'dragon_frio.jpg','Break 1 · frío','El loop en la sala, versión frío.'),vid(V+'dragon_calor.mp4',V+'dragon_calor.jpg','Break 2 · calor','El loop en la sala, versión calor.'),{sep:'Versión anterior'},vid(M+'dragon_sala.mp4',M+'dragon_sala.jpg','Primera propuesta','La flor de luz y los logotipos, como se le presentó a Carnot.')]},
+ {id:'a-reflective',n:'B',kind:'pausa',name:'Reflective',eb:'Breaks · espejos',ti:'Reflective: ¿por qué Lacteol fort?',tx:'Cuatro muros proyectados entre espejos. Los cuatro mensajes clave se reparten dos por break, con el logo arriba; el texto se queda quieto mientras se lee.',
+  o:[vid(V+'reflective_frio.mp4',V+'reflective_frio.jpg','Break 1 · frío','Los cuatro muros cosidos: «El aliado ideal» y «Seguridad respaldada».'),vid(V+'reflective_calor.mp4',V+'reflective_calor.jpg','Break 2 · calor','Los cuatro muros cosidos: «Acción rápida» y «Natural y amigable».'),img('reflective','El cuarto','Render del cuarto con sus espejos.')]},
+ {id:'a-room1',n:'B',kind:'pausa',name:'Room 1',eb:'Breaks · lounge',ti:'Room 1: la sala para descansar los ojos',tx:'La única sala sin pantallas. Alfombra, salas lounge con mesitas, flores y luz indirecta hacia los muros.',
+  o:[img('room1','El lounge','Salas, flores y luz indirecta.')]}
+];
+let cur=0,opt=0;const $=s=>document.querySelector(s);
+function showOpt(k){const s=STOPS[cur],o=s.o[k];if(!o||o.sep)return;opt=k;const m=$('#media');
+ m.innerHTML=o.v?`<video src="${o.src}" poster="${o.poster}" autoplay muted loop playsinline controls></video>`:`<img src="${o.src}" alt="${o.t}">`;
+ $('#cap').textContent=o.c||'';document.querySelectorAll('#opts button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k))}
+function select(i,fly){cur=(i+STOPS.length)%STOPS.length;const s=STOPS[cur];$('#eb').textContent=s.eb;$('#ti').textContent=s.ti;$('#tx').textContent=s.tx;
+ $('#opts').innerHTML=s.o.map((o,k)=>o.sep?`<small>${o.sep}</small>`:`<button data-k="${k}">${o.v?'▶ ':''}${o.t}</button>`).join('');$('#opts').style.display=s.o.length>1?'':'none';
+ $('#cta').hidden=!s.cta;$('#cnt').textContent=(cur+1)+' / '+STOPS.length;showOpt(0);
+ document.querySelectorAll('.hot').forEach(h=>h.classList.toggle('on',h.dataset.area===s.id));if(window.__holoSetActive)window.__holoSetActive(s.id,fly)}
+$('#holo-labels').innerHTML=STOPS.map((s,i)=>`<button class="hot ${s.kind==='pausa'?'pausa':s.kind==='destino'?'destino':''}" data-area="${s.id}" data-i="${i}"><b>${s.n}</b><span>${s.name}</span></button>`).join('');
+$('#holo-labels').addEventListener('click',e=>{const h=e.target.closest('.hot');if(h)select(+h.dataset.i,true)});
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showOpt(+b.dataset.k)});
+$('#next').onclick=()=>select(cur+1,true);$('#prev').onclick=()=>select(cur-1,true);
+$('#cta').onclick=()=>{try{parent.postMessage({pulso:'sala'},'*')}catch(e){}if(parent===window)location.href='../../sala/'};
+addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();select(cur+1,true)}else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();select(cur-1,true)}});
+
+/* Mapa holográfico de InSpace (planta baja) */
+(function(){
+  const host=$('#holo');if(!window.THREE){host.insertAdjacentHTML('beforeend','<img src="'+I+'plano.jpg" alt="Plano de InSpace" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.6">');return}
+  const PX=43.4,OX=170,OY=160,P=(x,y)=>[(x-OX)/PX,(y-OY)/PX];
+  const AREAS=[
+   {id:'a-calle',poly:[[150,195],[300,195],[288,300],[140,300]],kind:'ruta'},
+   {id:'a-recepcion',poly:[[330,165],[470,165],[470,415],[292,415]],kind:'ruta'},
+   {id:'a-booth',poly:[[232,615],[355,615],[355,840],[176,840]],kind:'ruta'},
+   {id:'a-servicio',poly:[[472,165],[982,165],[982,215],[472,215]],kind:'servicio'},
+   {id:'a-room1',poly:[[355,425],[700,425],[700,610],[355,610]],kind:'pausa'},
+   {id:'a-reflective',poly:[[408,612],[760,612],[760,832],[408,832]],kind:'pausa'},
+   {id:'a-infinity',poly:[[766,612],[980,612],[980,832],[766,832]],kind:'pausa'},
+   {id:'a-dragon',poly:[[702,425],[980,425],[980,610],[702,610]],kind:'pausa'},
+   {id:'a-sala360',poly:[[985,195],[1853,195],[1853,763],[985,763]],kind:'destino'},
+   {id:null,poly:[[742,220],[980,220],[980,410],[742,410]],kind:'servicio2'},
+   {id:null,poly:[[475,220],[738,220],[738,410],[475,410]],kind:'servicio2'},
+   {id:null,poly:[[292,415],[355,415],[355,615],[232,615]],kind:'otro'}];
+  const COL={ruta:0x46dcef,pausa:0xff8a5a,destino:0xc8cf00,servicio:0xb48cff,servicio2:0xb48cff,otro:0x3a5a8c};
+  const HGT={ruta:1.1,pausa:1.1,destino:.9,servicio:1.1,servicio2:.7,otro:.45};
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setClearColor(0,0);host.insertBefore(renderer.domElement,host.firstChild);
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1.6,.1,200),controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=6;controls.maxDistance=70;controls.maxPolarAngle=Math.PI*.48;controls.autoRotate=true;controls.autoRotateSpeed=.35;
+  const cx=(1853-OX)/PX/2,cz=(840-OY)/PX/2,group=new THREE.Group();group.position.set(-cx,0,-cz);scene.add(group);
+  const HOME=[new THREE.Vector3(0,36,43),new THREE.Vector3(0,0,-1)];let fly=null;
+  function home(){camera.position.copy(HOME[0]);controls.target.copy(HOME[1]);controls.update()}home();
+  const grid=new THREE.GridHelper(60,60,0x1d6e86,0x123447);grid.material.transparent=true;grid.material.opacity=.35;grid.position.y=-.01;scene.add(grid);
+  const pick=[],byId={};
+  AREAS.forEach(a=>{const pts=a.poly.map(([x,y])=>P(x,y)),shape=new THREE.Shape(pts.map(([x,z])=>new THREE.Vector2(x,-z))),h=HGT[a.kind],col=COL[a.kind];
+    const geo=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false});geo.rotateX(-Math.PI/2);
+    const fill=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.1,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
+    const edges=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:a.kind==='otro'?.35:.85,blending:THREE.AdditiveBlending}));
+    const fgeo=new THREE.ShapeGeometry(shape);fgeo.rotateX(-Math.PI/2);const floor=new THREE.Mesh(fgeo,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.16,depthWrite:false,blending:THREE.AdditiveBlending}));floor.position.y=.01;
+    group.add(fill,edges,floor);let mx=0,mz=0;pts.forEach(([x,z])=>{mx+=x;mz+=z});mx/=pts.length;mz/=pts.length;
+    a.center=new THREE.Vector3(mx,h+.35,mz);a.fill=fill;a.edges=edges;a.floor=floor;if(a.id){fill.userData.id=a.id;pick.push(fill);byId[a.id]=a}});
+  const mk=(pts,closed,col,r,op)=>{const c=new THREE.CatmullRomCurve3(pts.map(([x,y])=>{const[a,b]=P(x,y);return new THREE.Vector3(a,.08,b)}),closed,'catmullrom',closed?.3:.2);
+    group.add(new THREE.Mesh(new THREE.TubeGeometry(c,200,r,8,closed),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false})));return c};
+  const curve=mk([[215,250],[390,320],[310,470],[290,700],[325,480],[430,250],[520,190],[760,190],[960,190],[1060,260],[1380,480]],false,0x46dcef,.06,.55);
+  const pcurve=mk([[1120,640],[990,740],[880,740],[580,740],[500,520],[840,520],[1040,560]],true,0xff8a5a,.05,.45);
+  const dot=(n,r,col)=>Array.from({length:n},()=>{const s=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.95,blending:THREE.AdditiveBlending}));group.add(s);return s});
+  const dots=dot(6,.16,0xbff6ff),pdots=dot(5,.13,0xffc8a8);
+  const labels={};document.querySelectorAll('#holo-labels .hot').forEach(l=>labels[l.dataset.area]=l);
+  let active=STOPS[0].id;
+  window.__holoSetActive=function(id,go){active=id;if(go&&byId[id]){controls.autoRotate=false;const c=byId[id].center.clone().add(group.position);c.y=0;const big=id==='a-sala360';
+    fly={t:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:c.clone().add(new THREE.Vector3(big?-5:-4,big?27:21,big?32:25)),t1:c}}};
+  const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null;const el=renderer.domElement;
+  el.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];controls.autoRotate=false;fly=null});
+  el.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const r=el.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mouse,camera);
+    const hit=ray.intersectObjects(pick)[0];if(hit){const i=STOPS.findIndex(s=>s.id===hit.object.userData.id);if(i>=0)select(i,true)}});
+  $('#home').onclick=()=>{fly={t:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:HOME[0].clone(),t1:HOME[1].clone()};controls.autoRotate=true};
+  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+  new ResizeObserver(resize).observe(host);resize();
+  const v=new THREE.Vector3(),clock=new THREE.Clock();let last=0;
+  (function loop(){requestAnimationFrame(loop);if(!host.clientWidth)return;const t=clock.getElapsedTime(),dt=Math.min(.05,t-last);last=t;
+    if(fly){fly.t=Math.min(1,fly.t+dt/1.1);const k=fly.t<.5?2*fly.t*fly.t:1-Math.pow(-2*fly.t+2,2)/2;camera.position.lerpVectors(fly.p0,fly.p1,k);controls.target.lerpVectors(fly.t0,fly.t1,k);if(fly.t>=1)fly=null}
+    controls.update();
+    AREAS.forEach(a=>{const on=a.id&&a.id===active,pu=on?.5+.5*Math.sin(t*4.5):0;if(a.kind!=='otro'&&a.kind!=='servicio2'){const g=a.kind==='destino'?.4:1;a.fill.material.opacity=on?(.24+.18*pu)*g:.09;a.floor.material.opacity=on?(.4+.25*pu)*g:.14;a.edges.material.opacity=on?1:.75;const s=on?1+.1*pu:1;a.fill.scale.y=s;a.edges.scale.y=s}});
+    dots.forEach((d,i)=>{d.position.copy(curve.getPointAt((t*.07+i/dots.length)%1));d.position.y=.12});
+    pdots.forEach((d,i)=>{d.position.copy(pcurve.getPointAt((t*.045+i/pdots.length)%1));d.position.y=.12});
+    renderer.render(scene,camera);const w=host.clientWidth,h=host.clientHeight;
+    AREAS.forEach(a=>{const l=labels[a.id];if(!l)return;v.copy(a.center).add(group.position).project(camera);l.style.display=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1?'':'none';l.style.left=((v.x+1)/2*w)+'px';l.style.top=((1-v.y)/2*h)+'px'})})();
+})();
+select(0,false);
+</script></body></html>
