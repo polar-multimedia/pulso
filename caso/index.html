@@ -119,6 +119,10 @@ h2{font-size:clamp(26px,3.4vw,44px);max-width:860px}
 .shot figcaption{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:8px;max-width:270px;margin-inline:auto}
 .phone.scroll{width:min(270px,80vw);height:min(68vh,600px);aspect-ratio:auto;overflow-y:auto;scrollbar-width:thin;background:#050D24}
 .phone.scroll img{width:100%;height:auto;object-fit:initial}
+.seg{display:flex;gap:4px;justify-content:center;margin:0 auto 10px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);width:max-content;max-width:100%}
+.seg button{font:700 12.5px/1 Manrope,system-ui,sans-serif;color:#cfe3ff;background:none;border:0;border-radius:999px;padding:8px 11px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:#4fdcff;color:#04122e}
+.shot figcaption{max-width:270px;margin-inline:auto}
 .qr{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .qr .code{background:#fff;padding:14px;border-radius:18px;flex:none}
 .qr .code img,.qr .code canvas{display:block;width:210px;height:210px}
@@ -328,37 +332,16 @@ audio{width:100%;height:38px;margin-top:4px}
     <div>
       <div class="eyebrow">Antes del evento · logística</div>
       <h2>Vuelos, traslados y montaje, a la vista de todo el equipo</h2>
-      <p class="lead">Dos pantallas de la consola del equipo, tal como se usaron ese día. Desliza dentro de cada una.</p>
+      <p class="lead">Las pantallas de la consola del equipo, tal como se usaron ese día. Cambia entre avión, tierra y hotel, y desliza dentro de cada una.</p>
       <div class="rows">
         <div><span>Médicos foráneos en el plan</span><b>13</b></div>
         <div><span>Vuelos · con rastreo automático</span><b>9 · 8</b></div>
         <div><span>Puntos de montaje · fotos de testigo</span><b>11 · 16</b></div>
       </div>
-      <p class="note">La pantalla de vuelos recrea las 11:20 de la mañana con los vuelos reales del día; los nombres van abreviados. La de montaje muestra el registro real.</p>
+      <p class="note">Las pantallas de foráneos (en avión, por tierra y en el hotel) recrean las 11:35 de la mañana con los vuelos y habitaciones reales del día; los nombres van abreviados. La de montaje muestra el registro real.</p>
     </div>
-    <figure class="shot"><div class="phone scroll"><img loading="lazy" src="img/consola_vuelos.jpg" alt="Consola del equipo: vuelos y traslados de los foráneos, con su estado en tiempo real"></div><figcaption>Vuelos en tiempo real: en vuelo, aterrizó, con el chofer, entregado</figcaption></figure>
+    <figure class="shot"><div class="seg" id="vseg" role="tablist"><button class="on" data-v="vuelos" data-c="Vuelos en tiempo real: en vuelo, aterrizó, con el chofer, entregado">En avión</button><button data-v="tierra" data-c="Por tierra: quién llega en su coche o con transporte especial">Por tierra</button><button data-v="hotel" data-c="En el hotel: mapa, ruta a la sede y quién ya llegó a su habitación">En el hotel</button></div><div class="phone scroll" id="vph"><img id="vimg" src="img/consola_vuelos.jpg" alt="Consola del equipo: foráneos en avión, por tierra y en el hotel"></div><figcaption id="vcap">Vuelos en tiempo real: en vuelo, aterrizó, con el chofer, entregado</figcaption></figure>
     <figure class="shot"><div class="phone scroll"><img loading="lazy" src="img/consola_montaje.jpg" alt="Consola del equipo: lista de montaje con fotos de testigo"></div><figcaption>Montaje: cada zona se palomea con su foto de testigo</figcaption></figure>
-  </div>
-</section>
-
-<section class="s" data-c="Durante" id="p-acc">
-  <div class="bg" style="background-image:url(../produccion/img/recepcion.jpg)"></div>
-  <div class="in two">
-    <div>
-      <div class="eyebrow">05 · Acceso</div>
-      <div class="big c">97</div>
-      <h2>llegadas, escaneadas una por una</h2>
-      <p class="lead">Cada escaneo aparecía al instante en las consolas del equipo y en la vista del cliente.</p>
-    </div>
-    <div class="rows">
-      <div><span>Escaneadas por Blanca</span><b>88</b></div>
-      <div><span>Por Roberto y equipo</span><b>8</b></div>
-      <div><span>Marcada desde el Reto</span><b>1</b></div>
-      <div><span>Con boleto que no llegaron</span><b>34</b></div>
-      <div><span>Pediatría</span><b>78</b></div>
-      <div><span>Medicina general</span><b>11</b></div>
-      <div><span>Gastro pediátrica · Neonatología</span><b>4 · 3</b></div>
-    </div>
   </div>
 </section>
 
@@ -368,7 +351,7 @@ audio{width:100%;height:38px;margin-top:4px}
     <div class="eyebrow">Durante el evento · todos viendo lo mismo</div>
     <h2>Tres consolas para Polar, una vista en vivo para el cliente</h2>
     <div class="learn">
-      <div><b>BLANCA</b>Asistencia en vivo, foráneos, hotel y agenda de traslados.</div>
+      <div><b>POLAR LOGÍSTICA</b>Asistencia en vivo, foráneos, hotel y agenda de traslados.</div>
       <div><b>VERO</b>El número para Carnot, proveedores, montaje y cierre para facturar.</div>
       <div><b>ROBERTO</b>El Productor: escenas, láminas, Reto, música y envíos.</div>
       <div><b>CARNOT Y DSM</b>21 personas con su liga personal al reporte en vivo desde las 8:00.</div>
@@ -523,7 +506,7 @@ async function iniciar(){
 }
 
 /* ---------- Presentación ---------- */
-const HILO=[['Octubre','Invitación','Un video y un botón','p-inv'],['Desde el 28 oct','Registro','Nombre y correo desde el celular','p-reg'],['Al instante','Boleto QR','Su código PL-XXXXXX','p-bol'],['Antes del evento','Anfitrión personalizado','Cada invitado tiene el suyo','p-ia'],['26 nov · 14:00','Acceso','El QR se escanea en la entrada','p-acc'],['19:55','Reto PULSO','Juega identificado con su boleto','p-reto'],['20:40','Constancia','Con su nombre y 6 puntos','p-con'],['Al cierre','Videomemoria','El recuerdo de esa tarde','p-vid']];
+const HILO=[['Octubre','Invitación','Un video y un botón','p-inv'],['Desde el 28 oct','Registro','Nombre y correo desde el celular','p-reg'],['Al instante','Boleto QR','Su código PL-XXXXXX','p-bol'],['Antes del evento','Anfitrión personalizado','Cada invitado tiene el suyo','p-ia'],['26 nov · 14:00','Acceso','El QR se escanea en la entrada','p-chk'],['19:55','Reto PULSO','Juega identificado con su boleto','p-reto'],['20:40','Constancia','Con su nombre y 6 puntos','p-con'],['Al cierre','Videomemoria','El recuerdo de esa tarde','p-vid']];
 const DIAS=[4,3,5,2,1,3,10,6,2,1,7,14,8,1,1,14,4,12,32];
 const DIAN=['28 de octubre','29 de octubre','3 de noviembre','6 de noviembre','9 de noviembre','10 de noviembre','11 de noviembre','12 de noviembre','13 de noviembre','16 de noviembre','17 de noviembre','18 de noviembre','19 de noviembre','21 de noviembre','22 de noviembre','23 de noviembre','24 de noviembre','25 de noviembre','26 de noviembre'];
 /* día de registro por huella del nombre: aquí no hay nombres, llegan del servidor con la clave del equipo */
@@ -619,6 +602,7 @@ async function cargarReps(){
 }
 /* en pruebas: abierta, sin inicio de sesión. Para volver a pedir Google, cambiar esta línea por iniciar(); */
 fetch('../config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{API=c.appsScriptUrl}).catch(()=>{});abrir();$('#repBtn').hidden=true;
+$('#vseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#vseg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#vimg').src='img/consola_'+b.dataset.v+'.jpg';$('#vcap').textContent=b.dataset.c;$('#vph').scrollTop=0});['tierra','hotel'].forEach(v=>{new Image().src='img/consola_'+v+'.jpg'});
 </script>
 </body>
 </html>
