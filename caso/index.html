@@ -126,6 +126,18 @@ audio{width:100%;height:38px;margin-top:4px}
 .bars div{flex:1;min-width:0;background:linear-gradient(180deg,var(--cyan),#2a7bd0);border-radius:6px 6px 0 0;position:relative;transform-origin:bottom;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .s.on .bars div{transform:scaleY(1)}
 .bars div.hi{background:linear-gradient(180deg,var(--naranja),var(--coral))}
+.bars div{cursor:pointer}.bars div:hover,.bars div:focus-visible{filter:brightness(1.25)}
+#det{position:fixed;inset:0;z-index:30;background:rgba(2,6,18,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+#det .box{position:relative;width:min(980px,100%);max-height:86vh;overflow:auto;background:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+#det h3{margin:0 40px 10px 0;font-size:20px;font-weight:800}
+#det p{margin:0 0 12px;color:#E2E9FF;font-size:15px}
+#det .x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--ink3);font-size:20px;font-weight:800}
+#det form{display:flex;gap:8px;flex-wrap:wrap}
+#det input{font:inherit;color:var(--txt);background:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-width:200px}
+.tbl{overflow-x:auto}
+#det table{border-collapse:collapse;width:100%;font-size:14px}
+#det th{text-align:left;color:var(--cyan);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+#det td{padding:7px 10px 7px 0;border-bottom:1px solid rgba(42,69,137,.6);vertical-align:top}
 .bars div i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:12.5px;font-weight:800;margin-bottom:4px}
 .axis{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700;margin-top:8px}
 
@@ -280,10 +292,10 @@ audio{width:100%;height:38px;margin-top:4px}
         <div class="feat">
           <div><b>Acceso autorizado</b>El QR es válido y la llegada queda registrada.</div>
           <div><b>Ya registrado</b>Ese boleto ya entró: no se duplica.</div>
-          <div><b>Acceso denegado</b>El código no corresponde a un invitado.</div>
-          <div><b>Sin boleto</b>Se busca por nombre o se registra en la entrada.</div>
+          <div><b>Accesos conciliados</b>Si alguien llega sin registro o con el nombre mal escrito, el sistema lo relaciona con la lista previa de invitados y trae sus datos ya llenos.</div>
+          <div><b>Sin código QR</b>Aunque esté en la lista y no traiga su QR, se le busca por nombre y entra.</div>
         </div>
-        <p class="note">En PULSO se registraron así 97 llegadas.</p>
+        <p class="note">Eso agilizó mucho la entrada: en PULSO se registraron así 97 llegadas, 8 de ellas dadas de alta en la puerta.</p>
       </div>
     </div>
     <div><div class="phone live" id="phInv" data-src="../"><button class="tap" data-live="phInv"><img src="../img/poster.jpg" alt=""><span>Tocar para recibir la invitación</span></button></div><p class="note" style="text-align:center;margin:10px auto 0">Empieza siempre desde cero, como quien la recibe por primera vez. Es la aplicación real: si te registras, queda registrado.</p></div>
@@ -297,6 +309,7 @@ audio{width:100%;height:38px;margin-top:4px}
     <h2>Cuatro semanas de boletos, día por día</h2>
     <div class="bars" id="bars"></div>
     <div class="axis"><span>28 oct</span><span>11 nov</span><span>18 nov</span><span>23 nov</span><span>26 nov · 32</span></div>
+    <p class="note">Toca una barra para ver quiénes se registraron ese día, con su representante y si llegaron.</p>
   </div>
 </section>
 
@@ -461,6 +474,7 @@ audio{width:100%;height:38px;margin-top:4px}
 </section>
 
 </main>
+<div id="det" hidden><div class="box"><button class="x" id="detX" aria-label="Cerrar">×</button><div id="detIn"></div></div></div>
 <div id="sec"></div>
 <div id="ctl"><button id="bPrev" aria-label="Lámina anterior">‹</button><span class="n" id="cnt"></span><button id="bNext" aria-label="Lámina siguiente">›</button><button id="bFull" aria-label="Pantalla completa">⛶</button></div>
 <div id="bar"></div>
@@ -501,6 +515,9 @@ async function iniciar(){
 /* ---------- Presentación ---------- */
 const HILO=[['Octubre','Invitación','Un video y un botón','p-inv'],['Desde el 28 oct','Registro','Nombre y correo desde el celular','p-reg'],['Al instante','Boleto QR','Su código PL-XXXXXX','p-bol'],['Antes del evento','Anfitrión personalizado','Cada invitado tiene el suyo','p-ia'],['26 nov · 14:00','Acceso','El QR se escanea en la entrada','p-acc'],['19:55','Reto PULSO','Juega identificado con su boleto','p-reto'],['20:40','Constancia','Con su nombre y 6 puntos','p-con'],['Al cierre','Videomemoria','El recuerdo de esa tarde','p-vid']];
 const DIAS=[4,3,5,2,1,3,10,6,2,1,7,14,8,1,1,14,4,12,32];
+const DIAN=['28 de octubre','29 de octubre','3 de noviembre','6 de noviembre','9 de noviembre','10 de noviembre','11 de noviembre','12 de noviembre','13 de noviembre','16 de noviembre','17 de noviembre','18 de noviembre','19 de noviembre','21 de noviembre','22 de noviembre','23 de noviembre','24 de noviembre','25 de noviembre','26 de noviembre'];
+/* día de registro por huella del nombre: aquí no hay nombres, llegan del servidor con la clave del equipo */
+const HD={"dfa4798e94":0,"fd6d00e252":0,"c021885592":0,"1189bfe082":0,"66cddc84b6":1,"5c6cfedbe7":1,"38d3bcc9fa":1,"299e439dd7":2,"60f94dace1":2,"7b9f6c38ec":2,"42d57a77c0":2,"203ee93746":2,"25b818027e":3,"512d865b64":3,"df3d025da6":4,"943e5a1463":5,"97ab7596dc":5,"4912c9f732":5,"044f23188c":6,"fa22ed6ece":6,"82cbf2e643":6,"ab3774b454":6,"ab28b05992":6,"8ac14eab76":6,"97e0460e69":6,"1f6d295c91":6,"a6fc900ba8":6,"996581c1bb":6,"a619dacc60":7,"873e218a11":7,"35e25d8767":7,"4cd10918bc":7,"159caa75d5":7,"220fdef0cf":7,"d94507181a":8,"83929d179a":8,"c55e4c5bd6":9,"63d0bbb821":10,"6ddc7b2b85":10,"cb4d7ea0fe":10,"e9b19220e3":10,"74d701bccb":10,"2814109e03":10,"6f180453b8":10,"3b20e0a4d3":11,"8c3712e0a6":11,"9c43d64ba5":11,"dc82759cc4":11,"5ad496a8a0":11,"478ca6f5e7":11,"2ebf21c9b7":11,"8d6fb72df6":11,"1b36c053f3":11,"e137ade38f":11,"c55623d4b6":11,"604a2807cc":11,"e20218e708":11,"de8ae33e08":11,"e992f82e47":12,"e86a3a30be":12,"92eba392ff":12,"8418276dd5":12,"269e90fd5e":12,"e834186b81":12,"fcf14d4c65":12,"c6083f898a":12,"8eafeec6bf":13,"e0caec2cd5":14,"dc55ea4601":15,"2d62828450":15,"98c76e0e77":15,"eea734bc12":15,"bdc89637f1":15,"2c0584923b":15,"1fcc387607":15,"ce903fbc8f":15,"4713d344c2":15,"0a54d87b07":15,"5f015e61aa":15,"e1e7ffdc00":15,"ab9eadad1f":15,"0bd235bf9d":15,"29522569d5":16,"dbb59922a4":16,"d35ea9f972":16,"d89a1991e5":16,"a17011267c":17,"15e404d778":17,"9d3bfb98f5":17,"f1bd10a1fd":17,"0fde7ce95d":17,"b203b889ad":17,"f4b6ce9a5e":17,"129263fc14":17,"76fa2c6076":17,"ff88bdba94":17,"0256262a3b":17,"1d41faca7a":17,"8a554d188f":18,"b96632207b":18,"212852571c":18,"e334542cd3":18,"d5b37fcf84":18,"b8c665002e":18,"02f9679ba0":18,"216394056b":18,"9cd796e489":18,"8083fbd420":18,"aec5b7780f":18,"559bcc7b1d":18,"f7bbf846e7":18,"508c4eaca1":18,"0558ecf457":18,"d425555c4e":18,"d58a373f74":18,"519ba91a5a":18,"fcb385091a":18,"b7bbe1c8f4":18,"d34d9c0757":18,"e831f189ae":18,"af5ef41a8e":18,"a44e06ccdc":18,"fdce3a3351":18,"b9d53c891d":18,"23efe8d39d":18,"6b29cc0bb8":18,"041f631de8":18};
 const ESC=[['01','Portal INiverse','Llegada y registro'],['02','Terraza INiverse','Comida'],['03','El Observatorio','Dra. María José Mendoza'],['04','El Laboratorio','Dr. Francisco Otero'],['05','El Arrecife','Dra. Ana Teresa Abreu'],['06','Campaña Lacteol','Preguntas y breaks'],['07','El Jardín japonés','Dr. Rodrigo Vázquez Frías'],['08','La Mesa de Perspectivas','Panel de expertos'],['09','La Orilla','Dr. José Antonio Chávez'],['10','Intro holográfica','Apertura del Reto'],['11','Caso 1 · Valentina','Reto PULSO'],['12','Caso 2 · Tomás','Reto PULSO'],['13','Caso 3 · Mateo','Reto PULSO'],['14','Caso 4 · Camila','Reto PULSO'],['15','Caso 5 · Daniela','Reto PULSO'],['16','Ganadores','Cierre del Reto'],['17','Terraza París','Cena']];
 let S=[],cur=0;
 function paso(sec,k){const n=+sec.dataset.steps||0;if(!n)return;k=Math.max(0,Math.min(n-1,k));sec._k=k;sec.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.pane===k));sec.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('on',+b.dataset.step===k));sec.querySelectorAll('.pane:not(.on) audio').forEach(m=>m.pause())}
@@ -526,7 +543,7 @@ function abrir(){
   S=$$('.s');
   $('#thread').innerHTML=HILO.map((h,i)=>`<button data-to="${h[3]}" class="${i%2?'dn':'up'}" style="--i:${i}"><span class="card"><small>${h[0]}</small><b>${h[1]}</b><em>${h[2]}</em></span><i>${i+1}</i></button>`).join('');
   const mx=Math.max(...DIAS);
-  $('#bars').innerHTML=DIAS.map((d,i)=>`<div class="${i===DIAS.length-1?'hi':''}" style="height:${Math.max(3,d/mx*100)}%;transition-delay:${i*35}ms">${d>=10?`<i>${d}</i>`:''}</div>`).join('');
+  $('#bars').innerHTML=DIAS.map((d,i)=>`<div role="button" tabindex="0" data-dia="${i}" aria-label="${DIAN[i]}: ${d} registros" class="${i===DIAS.length-1?'hi':''}" style="height:${Math.max(3,d/mx*100)}%;transition-delay:${i*35}ms"><i>${d}</i></div>`).join('');
   $('#strip').innerHTML=ESC.map((e,k)=>`<button data-esc="${k}" aria-label="Escena ${e[1]}"><img loading="lazy" src="../sala/a/e${e[0]}_1.jpg" alt=""><span>${e[1]}</span></button>`).join('');
   escena(2);
   const caps=[...new Set(S.map(s=>s.dataset.c))].filter(c=>c!=='Inicio');
@@ -535,6 +552,7 @@ function abrir(){
   document.addEventListener('click',e=>{
     const t=e.target;
     if(t.closest('[data-next]'))return go(cur+1);
+    const dd=t.closest('[data-dia]');if(dd)return detalle(+dd.dataset.dia);
     const st=t.closest('.steps button');if(st)return paso(S[cur],+st.dataset.step);
     const lv=t.closest('[data-live]');if(lv){const ph=$('#'+lv.dataset.live);ph._cover=ph._cover||ph.innerHTML;
       /* siempre desde cero: como alguien que recibe la invitación por primera vez */
@@ -547,18 +565,32 @@ function abrir(){
   $('#bPrev').onclick=()=>avanzar(-1);$('#bNext').onclick=()=>avanzar(1);
   $('#bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
   document.addEventListener('keydown',e=>{
-    if(/INPUT|TEXTAREA|AUDIO|VIDEO/.test(e.target.tagName))return;
+    if(/INPUT|TEXTAREA|AUDIO|VIDEO/.test(e.target.tagName))return;if(!$('#det').hidden&&e.key!=='Escape')return;
     if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();avanzar(1)}
     if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();avanzar(-1)}
+    if(e.key==='Escape')cerrarDet();if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.dia)detalle(+e.target.dataset.dia);
     if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);
   });
   let x0=null;
   document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
   document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(e.target.closest('.strip,.reps,iframe,audio,video'))return;if(Math.abs(dx)>70)avanzar(dx<0?1:-1)},{passive:true});
   $('#salaBtn').onclick=()=>{$('#salaBox').innerHTML='<iframe src="../sala/?modo=caso" title="Sala 360 de PULSO en 3D" allow="fullscreen"></iframe>'};
-  $('#repBtn').onclick=cargarReps;
+  $('#repBtn').onclick=cargarReps;$('#detX').onclick=cerrarDet;$('#det').addEventListener('click',e=>{if(e.target.id==='det')cerrarDet()});
   S.forEach(x=>{if(+x.dataset.steps)paso(x,0)});const m=/^#l(\d+)$/.exec(location.hash);go(m?+m[1]-1:0);
 }
+let LISTA=null,PIN='';try{PIN=sessionStorage.getItem('caso.pin')||''}catch(e){}
+const norm=x=>String(x||'').normalize('NFC').replace(/\s+/g,' ').trim().toLowerCase();
+async function huella(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm(x)));return [...new Uint8Array(b)].slice(0,5).map(v=>v.toString(16).padStart(2,'0')).join('')}
+async function traerLista(){if(LISTA)return LISTA;const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'blanca',idToken:'codigo:'+PIN,who:'Caso de éxito'}),redirect:'follow'});const j=await r.json();if(!j.success||!j.asistencia)throw 0;
+  const L=[];for(const a of j.asistencia){const d=HD[await huella(a.name)];L.push({...a,dia:d===undefined?-1:d})}LISTA=L;return L}
+function cerrarDet(){$('#det').hidden=true}
+async function detalle(i){const box=$('#detIn');$('#det').hidden=false;
+  if(!PIN){box.innerHTML=`<h3>${DIAN[i]} · ${DIAS[i]} registros</h3><p>Los nombres no viven en esta página: se leen del sistema. Escribe la clave del equipo para verlos.</p><form id="pinF"><input id="pinI" type="password" inputmode="numeric" autocomplete="off" placeholder="Clave del equipo" aria-label="Clave del equipo"><button class="btn">Ver nombres</button></form><p class="note" id="pinM"></p>`;
+    $('#pinF').onsubmit=async e=>{e.preventDefault();PIN=$('#pinI').value.trim();$('#pinM').textContent='Comprobando…';try{await traerLista();try{sessionStorage.setItem('caso.pin',PIN)}catch(_){}detalle(i)}catch(_){PIN='';LISTA=null;$('#pinM').textContent='Clave incorrecta o el servidor no respondió.'}};$('#pinI').focus();return}
+  box.innerHTML=`<h3>${DIAN[i]}</h3><p>Leyendo del sistema…</p>`;
+  try{const L=(await traerLista()).filter(a=>a.dia===i).sort((a,b)=>a.name.localeCompare(b.name,'es'));const ll=L.filter(a=>a.in).length;
+    box.innerHTML=`<h3>${DIAN[i]} · ${L.length} personas · ${ll} llegaron</h3><div class="tbl"><table><thead><tr><th>Médico</th><th>Especialidad</th><th>Ciudad</th><th>Representante</th><th>Llegó</th></tr></thead><tbody>${L.map(a=>`<tr><td>${esc(((a.trato||'')+' '+a.name).trim())}</td><td>${esc(a.specialty)}</td><td>${esc(a.city)}</td><td>${esc(a.rep||'Sin asignar')}</td><td>${a.in?'Sí'+(a.at?' · '+esc(a.at):''):'No'}</td></tr>`).join('')}</tbody></table></div>`}
+  catch(e){box.innerHTML=`<h3>${DIAN[i]}</h3><p>No respondió el servidor. Intenta de nuevo.</p>`}}
 async function cargarReps(){
   const b=$('#repBtn');b.disabled=true;b.textContent='Leyendo del servidor…';
   try{
