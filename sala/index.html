@@ -159,7 +159,7 @@ body.caso{padding-top:12px;padding-bottom:12px}
 <script>
 /* ================== Datos ================== */
 const A="a/";
-const DECKS={mendoza:{n:54,who:"Dra. Mendoza"},otero:{n:48,who:"Dr. Otero"},vazquez:{n:33,who:"Dr. Vázquez Frías"},panel:{n:7,who:"Panel"},chavez:{n:53,who:"Dr. Chávez"},reto:{n:17,who:"Reto PULSO"}};
+const DECKS={mendoza:{n:54,who:"Dra. Mendoza"},otero:{n:48,who:"Dr. Otero"},abreu:{n:28,who:"Dra. Abreu"},vazquez:{n:33,who:"Dr. Vázquez Frías"},panel:{n:7,who:"Panel"},chavez:{n:53,who:"Dr. Chávez"},reto:{n:17,who:"Reto PULSO"}};
 const PER=48,COLS=6;
 const RING_DARK="#081634";
 const deck=(id,label)=>({t:"deck",id,label:label||`Láminas · ${DECKS[id].who}`,ring:(id==="mendoza"||id==="vazquez")?RING_DARK:null});
@@ -172,7 +172,7 @@ const SC=[
  {id:"e02",code:"E02",h:"14:30",name:"Terraza INiverse",block:"Comida",dur:"4 muros en loop de 120 s",floor:"stone",accent:"#FFE2B8",light:{s:72,m:85,c:"calida",fx:"fija"},items:[]},
  {id:"e03",code:"E03",h:"16:00",name:"El Observatorio",block:"Dra. María José Mendoza",dur:"Muro 3: 35 min con reloj · muros 1, 2 y 4 en loop",floor:"wood",accent:"#D9A441",light:pres,items:[cort(0,"Bienvenida · Dr. Vázquez Frías"),cort(1,"Dra. Mendoza"),deck("mendoza")],def:2,atril:1},
  {id:"e04",code:"E04",h:"16:30",name:"El Laboratorio",block:"Dr. Francisco Otero Mendoza",dur:"Muro 3: 30 min con reloj · muros 1, 2 y 4 en loop",floor:"checker",accent:"#8FB4E8",light:pres,items:[cort(2,"Dr. Otero"),deck("otero")],def:1,atril:1},
- {id:"e05",code:"E05",h:"16:55",name:"El Arrecife",block:"Dra. Ana Teresa Abreu",dur:"Muro 3: 35 min con reloj · muros 1, 2 y 4 en loop",floor:"reef",accent:"#4FD8F0",light:{s:34,m:38,c:"mundo",fx:"fija"},items:[cort(3,"Dra. Abreu"),{t:"hold",label:"Láminas · Dra. Abreu",text:"Presentación de la Dra. Ana Teresa Abreu",sub:"Pendiente de recibir"}],def:1,atril:1},
+ {id:"e05",code:"E05",h:"16:55",name:"El Arrecife",block:"Dra. Ana Teresa Abreu",dur:"Muro 3: 35 min con reloj · muros 1, 2 y 4 en loop",floor:"reef",accent:"#4FD8F0",light:{s:34,m:38,c:"mundo",fx:"fija"},items:[cort(3,"Dra. Abreu"),deck("abreu")],def:1,atril:1},
  {id:"e06",code:"E06",h:"17:25",name:"Preguntas y breaks",block:"17:25 · 17:40 · 18:55 · 19:40",dur:"4 muros en loop de 120 s",floor:"sky",accent:"#FFFFFF",light:{s:95,m:92,c:"neutra",fx:"fija"},items:[{t:"hold",label:"Preguntas",text:"Preguntas y respuestas",sub:"PULSO by Lacteol"},{t:"video",src:"break1.mp4",label:"Break · volvemos 17:55"},{t:"video",src:"break2.mp4",label:"Break · volvemos 19:55"}],def:0},
  {id:"e07",code:"E07",h:"17:55",name:"El Jardín japonés",block:"Dr. Rodrigo Vázquez Frías",dur:"Muro 3: 35 min con reloj · muros 1, 2 y 4 en loop",floor:"zen",accent:"#FF9A7A",light:{s:36,m:40,c:"calida",fx:"fija"},items:[cort(4,"Dr. Vázquez Frías"),deck("vazquez")],def:1,atril:1},
  {id:"e08",code:"E08",h:"18:25",name:"La Mesa de Perspectivas",block:"Panel de expertos",dur:"Muro 3: 35 min con reloj · muros 1, 2 y 4 en loop",floor:"deck",accent:"#FFC88A",light:{s:46,m:52,c:"calida",fx:"fija"},items:[cort(7,"Dr. Copto"),cort(6,"Dra. Montijo"),cort(5,"Dr. Zepeda"),deck("panel","Infografías del panel")],def:3,sillones:1},
