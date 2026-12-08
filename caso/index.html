@@ -70,6 +70,13 @@ h2{font-size:clamp(26px,3.4vw,44px);max-width:860px}
 .pane{display:none}.pane.on{display:block;animation:pin .35s ease}
 @keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .qr.sm{margin-top:14px}.qr.sm .code{padding:10px}.qr.sm .code img,.qr.sm .code canvas{width:132px;height:132px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:rgba(22,48,107,.8);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700}
+.lim{margin:12px 0 0;color:var(--muted);font-size:13.5px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
+.feat div{background:rgba(5,13,36,.72);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:#E2E9FF}
+.feat b{display:block;color:var(--cyan);font-size:15px;margin-bottom:3px}
+@media(max-width:520px){.feat{grid-template-columns:1fr}}
 .note{color:var(--muted);font-size:13.5px;margin-top:12px;max-width:520px}
 
 /* Hilo */
@@ -204,12 +211,12 @@ audio{width:100%;height:38px;margin-top:4px}
   </div>
 </section>
 
-<section class="s" data-c="El boleto" id="p-inv" data-steps="3">
+<section class="s" data-c="El boleto" id="p-inv" data-steps="4">
   <div class="bg" style="background-image:url(../img/portal.jpg)"></div>
   <div class="in two">
     <div>
       <div class="steps" id="invTabs">
-        <button data-step="0">Invitación</button><button data-step="1">Registro y boleto</button><button data-step="2">Su anfitrión personalizado</button>
+        <button data-step="0">Invitación</button><button data-step="1">Registro y boleto</button><button data-step="2">Su anfitrión personalizado</button><button data-step="3">Lo que trae el boleto</button>
       </div>
       <div class="pane" data-pane="0">
         <h2>Todo empieza con un video y un botón</h2>
@@ -234,15 +241,27 @@ audio{width:100%;height:38px;margin-top:4px}
       </div>
       <div class="pane" data-pane="2" id="p-ia">
         <h2>Cada invitado tiene su propio anfitrión personalizado</h2>
-        <p class="lead">Dentro de su boleto, cada médico tiene un anfitrión de voz con el que puede platicar cuando quiera, antes y durante el evento.</p>
+        <p class="lead">Se llama Leo y vive dentro del boleto. Saluda a cada médico por su nombre, le confirma que su asistencia quedó registrada y platica con él por voz, a cualquier hora.</p>
         <div class="ctl">
-          <ul>
-            <li>Responde lo que el invitado pregunta del evento: sede, horario, ponentes y acompañantes.</li>
-            <li>Habla con voz propia, en español de México, a cualquier hora.</li>
-            <li>Nadie del equipo tiene que contestar las mismas dudas una por una.</li>
-          </ul>
+          <b>Lo que responde</b>
+          <div class="chips">
+            <span>Fecha y hora de llegada</span><span>Sede y cómo llegar</span><span>Programa y ponentes</span><span>La experiencia, sin revelar la sorpresa</span><span>Acceso y acompañantes</span><span>Traslados de foráneos</span><span>Estacionamiento</span><span>Vestimenta</span><span>Si no llegó el correo</span>
+          </div>
+          <p class="lim">Lo que no hace: no da recomendaciones médicas ni habla del producto. Eso lo remite a los ponentes, por compliance.</p>
         </div>
-        <p class="note">Pruébalo en el celular de la derecha, dentro del boleto.</p>
+      </div>
+      <div class="pane" data-pane="3" id="p-bol">
+        <h2>Todo lo que trae el boleto</h2>
+        <p class="lead">Una sola página en el celular del médico, con lo que necesita antes y durante el evento.</p>
+        <div class="feat">
+          <div><b>Código QR personal</b>Invitación personal e intransferible, con su nombre.</div>
+          <div><b>Programa final</b>Horarios, temas y ponentes del día.</div>
+          <div><b>Cómo llegar</b>Sede, dirección y botón para abrir Google Maps.</div>
+          <div><b>Estacionamiento</b>Valet parking con el costo ya cubierto.</div>
+          <div><b>Reenviar a mi correo</b>Por si el boleto no llegó o se perdió.</div>
+          <div><b>Leo, su anfitrión</b>Un botón para hablar con él.</div>
+        </div>
+        <p class="note">El mismo código abre después el Reto PULSO y genera la constancia.</p>
       </div>
     </div>
     <div><div class="phone live" id="phInv" data-src="../"><button class="tap" data-live="phInv"><img src="../img/poster.jpg" alt=""><span>Tocar para recibir la invitación</span></button></div><p class="note" style="text-align:center;margin:10px auto 0">Empieza siempre desde cero, como quien la recibe por primera vez. Es la aplicación real: si te registras, queda registrado.</p></div>
@@ -458,7 +477,7 @@ async function iniciar(){
 }
 
 /* ---------- Presentación ---------- */
-const HILO=[['Octubre','Invitación','Un video y un botón','p-inv'],['Desde el 28 oct','Registro','Nombre y correo desde el celular','p-reg'],['Al instante','Boleto QR','Su código PL-XXXXXX','p-reg'],['Antes del evento','Anfitrión personalizado','Cada invitado tiene el suyo','p-ia'],['26 nov · 14:00','Acceso','El QR se escanea en la entrada','p-acc'],['19:55','Reto PULSO','Juega identificado con su boleto','p-reto'],['20:40','Constancia','Con su nombre y 6 puntos','p-con'],['Al cierre','Videomemoria','El recuerdo de esa tarde','p-vid']];
+const HILO=[['Octubre','Invitación','Un video y un botón','p-inv'],['Desde el 28 oct','Registro','Nombre y correo desde el celular','p-reg'],['Al instante','Boleto QR','Su código PL-XXXXXX','p-bol'],['Antes del evento','Anfitrión personalizado','Cada invitado tiene el suyo','p-ia'],['26 nov · 14:00','Acceso','El QR se escanea en la entrada','p-acc'],['19:55','Reto PULSO','Juega identificado con su boleto','p-reto'],['20:40','Constancia','Con su nombre y 6 puntos','p-con'],['Al cierre','Videomemoria','El recuerdo de esa tarde','p-vid']];
 const DIAS=[4,3,5,2,1,3,10,6,2,1,7,14,8,1,1,14,4,12,32];
 const ESC=[['01','Portal INiverse','Llegada y registro'],['02','Terraza INiverse','Comida'],['03','El Observatorio','Dra. María José Mendoza'],['04','El Laboratorio','Dr. Francisco Otero'],['05','El Arrecife','Dra. Ana Teresa Abreu'],['06','Campaña Lacteol','Preguntas y breaks'],['07','El Jardín japonés','Dr. Rodrigo Vázquez Frías'],['08','La Mesa de Perspectivas','Panel de expertos'],['09','La Orilla','Dr. José Antonio Chávez'],['10','Intro holográfica','Apertura del Reto'],['11','Caso 1 · Valentina','Reto PULSO'],['12','Caso 2 · Tomás','Reto PULSO'],['13','Caso 3 · Mateo','Reto PULSO'],['14','Caso 4 · Camila','Reto PULSO'],['15','Caso 5 · Daniela','Reto PULSO'],['16','Ganadores','Cierre del Reto'],['17','Terraza París','Cena']];
 let S=[],cur=0;
