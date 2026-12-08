@@ -484,7 +484,7 @@ async function onCred(resp){
     TOKEN=resp.credential;
     const j=await api('adminCheck');const email=String(j.email||'').toLowerCase();
     if(!j.success){m.textContent=j.message||'Solo cuentas de Polar.';return}
-    if(!ALLOW.includes(email)){m.textContent='Esta cuenta ('+email+') todavía no tiene acceso.';return}
+    /* en pruebas: entra cualquier cuenta de Polar; para volver a restringir, reactivar la lista ALLOW */
     abrir();
   }catch(e){m.textContent='No se pudo comprobar la cuenta. Intenta de nuevo.'}
 }
