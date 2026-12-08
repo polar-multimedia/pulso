@@ -358,9 +358,9 @@ audio{width:100%;height:38px;margin-top:4px}
     <div class="eyebrow">Durante el evento · todos viendo lo mismo</div>
     <h2>Tres consolas para Polar, una vista en vivo para el cliente</h2>
     <div class="learn">
-      <div class="app" role="button" tabindex="0" data-app="blanca"><b>POLAR ADMINISTRACIÓN (B1)</b>Asistencia en vivo, foráneos, hotel y agenda de traslados.</div>
-      <div class="app" role="button" tabindex="0" data-app="vero"><b>POLAR LOGÍSTICA (V1)</b>El número para Carnot, proveedores, montaje y cierre para facturar.</div>
-      <div class="app" role="button" tabindex="0" data-app="sala"><b>POLAR PRODUCTOR (R1)</b>El Productor: escenas, láminas, Reto, música y envíos.</div>
+      <div class="app" role="button" tabindex="0" data-app="blanca"><b>DIRECCIÓN POLAR (B1)</b>Asistencia en vivo, foráneos, hotel y agenda de traslados.</div>
+      <div class="app" role="button" tabindex="0" data-app="vero"><b>LOGÍSTICA POLAR (V1)</b>El número para Carnot, proveedores, montaje y cierre para facturar.</div>
+      <div class="app" role="button" tabindex="0" data-app="sala"><b>PRODUCTOR POLAR (R1)</b>El Productor: escenas, láminas, Reto, música y envíos.</div>
       <div><b>CARNOT Y DSM</b>21 personas con su liga personal al reporte en vivo desde las 8:00.</div>
     </div>
     <p style="margin-top:22px"><button class="btn ghost" id="repBtn">Ver la asistencia por representante, leída ahora del sistema</button></p>
@@ -586,7 +586,7 @@ async function huella(x){const b=await crypto.subtle.digest('SHA-256',new TextEn
 async function traerLista(){if(LISTA)return LISTA;const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'blanca',idToken:'codigo:'+PIN,who:'Caso de éxito'}),redirect:'follow'});const j=await r.json();if(!j.success||!j.asistencia)throw 0;
   const L=[];for(const a of j.asistencia){const d=HD[await huella(a.name)];L.push({...a,dia:d===undefined?-1:d})}LISTA=L;return L}
 function cerrarDet(){$('#det').hidden=true;$('#detIn').innerHTML='';$('#det .box').classList.remove('cel','ancho')}
-const APPS={blanca:['Polar Administración (B1) · consola real','../blanca/','cel'],vero:['Polar Logística (V1) · consola real','../vero/','cel'],sala:['Polar Productor (R1) · consola real','../sala/','ancho']};
+const APPS={blanca:['Dirección Polar (B1) · consola real','../blanca/','cel'],vero:['Logística Polar (V1) · consola real','../vero/','cel'],sala:['Productor Polar (R1) · consola real','../sala/','ancho']};
 function abrirApp(k){const a=APPS[k];if(!a)return;let src=a[1];
   if(a[2]==='cel'){if(PIN){try{localStorage.setItem('pulso.staff.code',PIN);if(!localStorage.getItem('pulso.staff.who'))localStorage.setItem('pulso.staff.who','Roberto');localStorage.setItem('pulso.equipo.to',a[1])}catch(e){}}else src='../equipo/'}
   const b=$('#det .box');b.classList.remove('cel','ancho');b.classList.add(a[2]);$('#detIn').innerHTML=`<h3>${a[0]}</h3><iframe src="${src}" title="${a[0]}" allow="camera; autoplay; fullscreen"></iframe>`;$('#det').hidden=false}
