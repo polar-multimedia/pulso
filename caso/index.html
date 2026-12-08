@@ -113,6 +113,12 @@ h2{font-size:clamp(26px,3.4vw,44px);max-width:860px}
 .phone .tap{position:absolute;inset:0;border:0;padding:0;background:#000}
 .phone .tap img{width:100%;height:100%;object-fit:cover;opacity:.75}
 .phone .tap span{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);background:var(--cyan);color:#050D24;font-weight:800;font-size:14.5px;border-radius:999px;padding:11px 18px;white-space:nowrap}
+.tri{display:grid;grid-template-columns:minmax(0,1.15fr) auto auto;gap:clamp(16px,2.4vw,34px);align-items:center}
+@media(max-width:1000px){.tri{grid-template-columns:1fr}}
+.shot{margin:0;text-align:center}
+.shot figcaption{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:8px;max-width:270px;margin-inline:auto}
+.phone.scroll{width:min(270px,80vw);height:min(68vh,600px);aspect-ratio:auto;overflow-y:auto;scrollbar-width:thin;background:#050D24}
+.phone.scroll img{width:100%;height:auto;object-fit:initial}
 .qr{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .qr .code{background:#fff;padding:14px;border-radius:18px;flex:none}
 .qr .code img,.qr .code canvas{display:block;width:210px;height:210px}
@@ -127,6 +133,9 @@ audio{width:100%;height:38px;margin-top:4px}
 .s.on .bars div{transform:scaleY(1)}
 .bars div.hi{background:linear-gradient(180deg,var(--naranja),var(--coral))}
 .bars div{cursor:pointer}.bars div:hover,.bars div:focus-visible{filter:brightness(1.25)}
+#tip{position:fixed;z-index:25;pointer-events:none;background:#fff;color:#050D24;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:600;line-height:1.45;max-width:260px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#tip .c2{columns:2;column-gap:16px}
+#tip b{display:block;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#16306B;margin-bottom:4px}
 #det{position:fixed;inset:0;z-index:30;background:rgba(2,6,18,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
 #det .box{position:relative;width:min(980px,100%);max-height:86vh;overflow:auto;background:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
 #det h3{margin:0 40px 10px 0;font-size:20px;font-weight:800}
@@ -314,21 +323,21 @@ audio{width:100%;height:38px;margin-top:4px}
 </section>
 
 <section class="s" data-c="Antes">
-  <div class="bg" style="background-image:url(../produccion/img/calle_noche.jpg)"></div>
-  <div class="in two">
+  <div class="bg dark" style="background-image:url(../produccion/img/calle_noche.jpg)"></div>
+  <div class="in tri">
     <div>
       <div class="eyebrow">Antes del evento · logística</div>
       <h2>Vuelos, traslados y montaje, a la vista de todo el equipo</h2>
-      <p class="lead">La consola seguía cada vuelo y sugería juntar camionetas. El montaje solo se marcaba listo con una foto de testigo.</p>
-      <span class="pill">162 confirmados por Carnot</span><span class="pill">Cupo de 150</span><span class="pill">39 representantes con clave</span>
+      <p class="lead">Dos pantallas de la consola del equipo, tal como se usaron ese día. Desliza dentro de cada una.</p>
+      <div class="rows">
+        <div><span>Médicos foráneos en el plan</span><b>13</b></div>
+        <div><span>Vuelos · con rastreo automático</span><b>9 · 8</b></div>
+        <div><span>Puntos de montaje · fotos de testigo</span><b>11 · 16</b></div>
+      </div>
+      <p class="note">La pantalla de vuelos recrea las 11:20 de la mañana con los vuelos reales del día; los nombres van abreviados. La de montaje muestra el registro real.</p>
     </div>
-    <div class="rows">
-      <div><span>Médicos foráneos en el plan</span><b>13</b></div>
-      <div><span>Vuelos · con rastreo automático</span><b>9 · 8</b></div>
-      <div><span>Por tierra · canceló</span><b>3 · 1</b></div>
-      <div><span>Puntos de montaje</span><b>11</b></div>
-      <div><span>Fotos de testigo ese día</span><b>16</b></div>
-    </div>
+    <figure class="shot"><div class="phone scroll"><img loading="lazy" src="img/consola_vuelos.jpg" alt="Consola del equipo: vuelos y traslados de los foráneos, con su estado en tiempo real"></div><figcaption>Vuelos en tiempo real: en vuelo, aterrizó, con el chofer, entregado</figcaption></figure>
+    <figure class="shot"><div class="phone scroll"><img loading="lazy" src="img/consola_montaje.jpg" alt="Consola del equipo: lista de montaje con fotos de testigo"></div><figcaption>Montaje: cada zona se palomea con su foto de testigo</figcaption></figure>
   </div>
 </section>
 
@@ -474,6 +483,7 @@ audio{width:100%;height:38px;margin-top:4px}
 </section>
 
 </main>
+<div id="tip" hidden></div>
 <div id="det" hidden><div class="box"><button class="x" id="detX" aria-label="Cerrar">×</button><div id="detIn"></div></div></div>
 <div id="sec"></div>
 <div id="ctl"><button id="bPrev" aria-label="Lámina anterior">‹</button><span class="n" id="cnt"></span><button id="bNext" aria-label="Lámina siguiente">›</button><button id="bFull" aria-label="Pantalla completa">⛶</button></div>
@@ -523,7 +533,7 @@ let S=[],cur=0;
 function paso(sec,k){const n=+sec.dataset.steps||0;if(!n)return;k=Math.max(0,Math.min(n-1,k));sec._k=k;sec.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.pane===k));sec.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('on',+b.dataset.step===k));sec.querySelectorAll('.pane:not(.on) audio').forEach(m=>m.pause())}
 function avanzar(d){const sec=S[cur],n=+sec.dataset.steps||0,k=sec._k||0;if(n&&k+d>=0&&k+d<n)return paso(sec,k+d);go(cur+d);if(d<0){const t=S[cur];if(+t.dataset.steps)paso(t,+t.dataset.steps-1)}}
 function go(i){
-  i=Math.max(0,Math.min(S.length-1,i));
+  i=Math.max(0,Math.min(S.length-1,i));$('#tip').hidden=true;
   S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('prev',j<i)});
   if(i!==cur&&+S[i].dataset.steps)paso(S[i],0);
   if(i!==cur){S[cur].querySelectorAll('video,audio').forEach(m=>m.pause());S[cur].querySelectorAll('.phone.live').forEach(ph=>{if(ph._cover)ph.innerHTML=ph._cover})}
@@ -573,12 +583,14 @@ function abrir(){
   });
   let x0=null;
   document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
-  document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(e.target.closest('.strip,.reps,iframe,audio,video'))return;if(Math.abs(dx)>70)avanzar(dx<0?1:-1)},{passive:true});
+  document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(e.target.closest('.strip,.reps,iframe,audio,video,.phone.scroll,#det'))return;if(Math.abs(dx)>70)avanzar(dx<0?1:-1)},{passive:true});
   $('#salaBtn').onclick=()=>{$('#salaBox').innerHTML='<iframe src="../sala/?modo=caso" title="Sala 360 de PULSO en 3D" allow="fullscreen"></iframe>'};
+  $('#bars').addEventListener('mouseover',e=>{const d=e.target.closest('[data-dia]');if(d)tipDia(d)});$('#bars').addEventListener('mouseleave',()=>{$('#tip').hidden=true});$('#bars').addEventListener('focusin',e=>{const d=e.target.closest('[data-dia]');if(d)tipDia(d)});$('#bars').addEventListener('focusout',()=>{$('#tip').hidden=true});
+  if(PIN)setTimeout(()=>traerLista().catch(()=>{}),1500);
   $('#repBtn').onclick=cargarReps;$('#detX').onclick=cerrarDet;$('#det').addEventListener('click',e=>{if(e.target.id==='det')cerrarDet()});
   S.forEach(x=>{if(+x.dataset.steps)paso(x,0)});const m=/^#l(\d+)$/.exec(location.hash);go(m?+m[1]-1:0);
 }
-let LISTA=null,PIN='';try{PIN=sessionStorage.getItem('caso.pin')||''}catch(e){}
+let LISTA=null,PIN='';try{const q=new URLSearchParams(location.search).get('k');if(q){localStorage.setItem('caso.pin',q);history.replaceState(null,'',location.pathname+location.hash)}PIN=localStorage.getItem('caso.pin')||''}catch(e){}
 const norm=x=>String(x||'').normalize('NFC').replace(/\s+/g,' ').trim().toLowerCase();
 async function huella(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm(x)));return [...new Uint8Array(b)].slice(0,5).map(v=>v.toString(16).padStart(2,'0')).join('')}
 async function traerLista(){if(LISTA)return LISTA;const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'blanca',idToken:'codigo:'+PIN,who:'Caso de éxito'}),redirect:'follow'});const j=await r.json();if(!j.success||!j.asistencia)throw 0;
@@ -586,11 +598,17 @@ async function traerLista(){if(LISTA)return LISTA;const r=await fetch(API,{metho
 function cerrarDet(){$('#det').hidden=true}
 async function detalle(i){const box=$('#detIn');$('#det').hidden=false;
   if(!PIN){box.innerHTML=`<h3>${DIAN[i]} · ${DIAS[i]} registros</h3><p>Los nombres no viven en esta página: se leen del sistema. Escribe la clave del equipo para verlos.</p><form id="pinF"><input id="pinI" type="password" inputmode="numeric" autocomplete="off" placeholder="Clave del equipo" aria-label="Clave del equipo"><button class="btn">Ver nombres</button></form><p class="note" id="pinM"></p>`;
-    $('#pinF').onsubmit=async e=>{e.preventDefault();PIN=$('#pinI').value.trim();$('#pinM').textContent='Comprobando…';try{await traerLista();try{sessionStorage.setItem('caso.pin',PIN)}catch(_){}detalle(i)}catch(_){PIN='';LISTA=null;$('#pinM').textContent='Clave incorrecta o el servidor no respondió.'}};$('#pinI').focus();return}
+    $('#pinF').onsubmit=async e=>{e.preventDefault();PIN=$('#pinI').value.trim();$('#pinM').textContent='Comprobando…';try{await traerLista();try{localStorage.setItem('caso.pin',PIN)}catch(_){}detalle(i)}catch(_){PIN='';LISTA=null;$('#pinM').textContent='Clave incorrecta o el servidor no respondió.'}};$('#pinI').focus();return}
   box.innerHTML=`<h3>${DIAN[i]}</h3><p>Leyendo del sistema…</p>`;
   try{const L=(await traerLista()).filter(a=>a.dia===i).sort((a,b)=>a.name.localeCompare(b.name,'es'));const ll=L.filter(a=>a.in).length;
     box.innerHTML=`<h3>${DIAN[i]} · ${L.length} personas · ${ll} llegaron</h3><div class="tbl"><table><thead><tr><th>Médico</th><th>Especialidad</th><th>Ciudad</th><th>Representante</th><th>Llegó</th></tr></thead><tbody>${L.map(a=>`<tr><td>${esc(((a.trato||'')+' '+a.name).trim())}</td><td>${esc(a.specialty)}</td><td>${esc(a.city)}</td><td>${esc(a.rep||'Sin asignar')}</td><td>${a.in?'Sí'+(a.at?' · '+esc(a.at):''):'No'}</td></tr>`).join('')}</tbody></table></div>`}
-  catch(e){box.innerHTML=`<h3>${DIAN[i]}</h3><p>No respondió el servidor. Intenta de nuevo.</p>`}}
+  catch(e){PIN='';LISTA=null;try{localStorage.removeItem('caso.pin')}catch(_){}detalle(i)}}
+function tipDia(el){const i=+el.dataset.dia,t=$('#tip');let h=`<b>${DIAN[i]} · ${DIAS[i]}</b>`;
+  if(LISTA){const L=LISTA.filter(a=>a.dia===i).sort((a,b)=>a.name.localeCompare(b.name,'es'));h+='<div class="'+(L.length>12?'c2':'')+'">'+L.map(a=>esc(((a.trato||'')+' '+a.name).trim())).join('<br>')+'</div>';t.style.maxWidth=L.length>12?'520px':'260px'}
+  else if(PIN){h+='Leyendo nombres…';traerLista().then(()=>{if(!t.hidden&&t.dataset.i==i)tipDia(el)}).catch(()=>{})}
+  else h+='Toca la barra para ver los nombres.';
+  t.dataset.i=i;t.innerHTML=h;t.hidden=false;const r=el.getBoundingClientRect(),w=t.offsetWidth,hh=t.offsetHeight;
+  t.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';t.style.top=Math.max(8,r.top-hh-10)+'px'}
 async function cargarReps(){
   const b=$('#repBtn');b.disabled=true;b.textContent='Leyendo del servidor…';
   try{
