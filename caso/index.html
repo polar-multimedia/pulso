@@ -420,15 +420,7 @@ audio{width:100%;height:38px;margin-top:4px}
 </section>
 
 <section class="s sala3d" data-c="Sala 360">
-  <div id="salaBox" style="height:100%">
-    <div class="cover"><div>
-      <div class="eyebrow">La Sala 360 · en 3D</div>
-      <h2 style="margin:0 auto 14px">Entra a la sala y pruébala</h2>
-      <p class="lead" style="margin:0 auto 20px">Gira la vista, cambia de escena y pasa las láminas de cada ponente, como el día del evento.</p>
-      <button class="btn" id="salaBtn">Entrar a la sala</button>
-      <a class="btn ghost" href="../sala/" target="_blank" rel="noopener">Abrir en otra pestaña</a>
-    </div></div>
-  </div>
+  <div id="salaBox" style="height:100%"></div>
 </section>
 
 <section class="s" data-c="Durante" id="p-reto">
@@ -568,6 +560,7 @@ function go(i){
   if(i!==cur&&+S[i].dataset.steps)paso(S[i],0);
   if(i!==cur){S[cur].querySelectorAll('video,audio').forEach(m=>m.pause());S[cur].querySelectorAll('.phone.live').forEach(ph=>{if(ph._cover)ph.innerHTML=ph._cover})}
   if(i!==cur){const d=S[cur].querySelector('#scr');if(d){d.innerHTML=DEV0}const n=S[i].querySelector('#scr');if(n)setTimeout(()=>{if(S[cur].contains(n))abrirApp(APP,true)},350)}
+  {const sb=S[i].querySelector('#salaBox');if(sb&&!sb.firstChild)sb.innerHTML='<iframe src="../sala/?modo=caso" title="Sala 360 de PULSO en 3D" allow="fullscreen"></iframe>'}
   cur=i;
   $('#cnt').textContent=(i+1)+' / '+S.length;$('#bar').style.width=((i+1)/S.length*100)+'%';
   const c=S[i].dataset.c;$('#chap').textContent=c;
@@ -615,7 +608,6 @@ function abrir(){
   let x0=null;
   document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
   document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(e.target.closest('.strip,.reps,iframe,audio,video,.phone.scroll,#det'))return;if(Math.abs(dx)>70)avanzar(dx<0?1:-1)},{passive:true});
-  $('#salaBtn').onclick=()=>{$('#salaBox').innerHTML='<iframe src="../sala/?modo=caso" title="Sala 360 de PULSO en 3D" allow="fullscreen"></iframe>'};
   $('#bars').addEventListener('mouseover',e=>{const d=e.target.closest('[data-dia]');if(d)tipDia(d)});$('#bars').addEventListener('mouseleave',()=>{$('#tip').hidden=true});$('#bars').addEventListener('focusin',e=>{const d=e.target.closest('[data-dia]');if(d)tipDia(d)});$('#bars').addEventListener('focusout',()=>{$('#tip').hidden=true});
   if(PIN)setTimeout(()=>traerLista().catch(()=>{}),1500);
   $('#repBtn').onclick=cargarReps;$('#detX').onclick=cerrarDet;$('#det').addEventListener('click',e=>{if(e.target.id==='det')cerrarDet()});
