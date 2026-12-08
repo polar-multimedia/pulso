@@ -405,7 +405,7 @@ let fadeT=0;
 
 /* ================== Ventana en vivo ================== */
 const sheets={};const wv=document.createElement("video");wv.muted=true;wv.loop=true;wv.playsInline=true;wv.preload="auto";
-function sheet(id,k){const key=id+"_"+k;if(!sheets[key]){const im=new Image();im.onload=()=>{im.ok=1;drawWin()};im.src=`${A}${key}.jpg`;sheets[key]=im}return sheets[key]}
+function sheet(id,k){const key=id+"_"+k;if(!sheets[key]){const im=new Image();im.onload=()=>{im.ok=1;drawWin()};im.src=`${A}${key}.jpg`+(id==="reto"?"?v=2":"");sheets[key]=im}return sheets[key]}
 function slideCount(it){return it.t==="deck"?(it.n||DECKS[it.id].n):1}
 function slideKey(it){return cur().id+":"+(it.id||it.label)}
 function drawWin(){const it=curItem(),c=wx;if(!it)return;
