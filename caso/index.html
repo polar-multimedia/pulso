@@ -209,7 +209,7 @@ audio{width:100%;height:38px;margin-top:4px}
   <div class="in two">
     <div>
       <div class="steps" id="invTabs">
-        <button data-step="0">Invitación</button><button data-step="1">Registro y boleto</button><button data-step="2">El boleto contesta</button>
+        <button data-step="0">Invitación</button><button data-step="1">Registro y boleto</button><button data-step="2">Su anfitrión personalizado</button>
       </div>
       <div class="pane" data-pane="0">
         <h2>Todo empieza con un video y un botón</h2>
@@ -233,13 +233,16 @@ audio{width:100%;height:38px;margin-top:4px}
         </div>
       </div>
       <div class="pane" data-pane="2" id="p-ia">
-        <h2>El boleto contesta</h2>
-        <p class="lead">Dentro de su boleto, el médico podía hablar con un anfitrión de voz sobre el evento: sede, horario, ponentes, acompañantes. Pruébalo en el celular de la derecha, o escucha aquí algunas respuestas.</p>
-        <div class="clips">
-          <div><label>Saludo</label><audio controls preload="none" src="../voz/saludo.mp3"></audio></div>
-          <div><label>¿Dónde es?</label><audio controls preload="none" src="../voz/sede.mp3"></audio></div>
-          <div><label>¿Quiénes hablan?</label><audio controls preload="none" src="../voz/ponentes.mp3"></audio></div>
+        <h2>Cada invitado tiene su propio anfitrión personalizado</h2>
+        <p class="lead">Dentro de su boleto, cada médico tiene un anfitrión de voz con el que puede platicar cuando quiera, antes y durante el evento.</p>
+        <div class="ctl">
+          <ul>
+            <li>Responde lo que el invitado pregunta del evento: sede, horario, ponentes y acompañantes.</li>
+            <li>Habla con voz propia, en español de México, a cualquier hora.</li>
+            <li>Nadie del equipo tiene que contestar las mismas dudas una por una.</li>
+          </ul>
         </div>
+        <p class="note">Pruébalo en el celular de la derecha, dentro del boleto.</p>
       </div>
     </div>
     <div><div class="phone live" id="phInv" data-src="../"><button class="tap" data-live="phInv"><img src="../img/poster.jpg" alt=""><span>Tocar para recibir la invitación</span></button></div><p class="note" style="text-align:center;margin:10px auto 0">Empieza siempre desde cero, como quien la recibe por primera vez. Es la aplicación real: si te registras, queda registrado.</p></div>
@@ -455,7 +458,7 @@ async function iniciar(){
 }
 
 /* ---------- Presentación ---------- */
-const HILO=[['Octubre','Invitación','Un video y un botón','p-inv'],['Desde el 28 oct','Registro','Nombre y correo desde el celular','p-reg'],['Al instante','Boleto QR','Su código PL-XXXXXX','p-reg'],['Antes del evento','Anfitrión con voz','El boleto contesta dudas','p-ia'],['26 nov · 14:00','Acceso','El QR se escanea en la entrada','p-acc'],['19:55','Reto PULSO','Juega identificado con su boleto','p-reto'],['20:40','Constancia','Con su nombre y 6 puntos','p-con'],['Al cierre','Videomemoria','El recuerdo de esa tarde','p-vid']];
+const HILO=[['Octubre','Invitación','Un video y un botón','p-inv'],['Desde el 28 oct','Registro','Nombre y correo desde el celular','p-reg'],['Al instante','Boleto QR','Su código PL-XXXXXX','p-reg'],['Antes del evento','Anfitrión personalizado','Cada invitado tiene el suyo','p-ia'],['26 nov · 14:00','Acceso','El QR se escanea en la entrada','p-acc'],['19:55','Reto PULSO','Juega identificado con su boleto','p-reto'],['20:40','Constancia','Con su nombre y 6 puntos','p-con'],['Al cierre','Videomemoria','El recuerdo de esa tarde','p-vid']];
 const DIAS=[4,3,5,2,1,3,10,6,2,1,7,14,8,1,1,14,4,12,32];
 const ESC=[['01','Portal INiverse','Llegada y registro'],['02','Terraza INiverse','Comida'],['03','El Observatorio','Dra. María José Mendoza'],['04','El Laboratorio','Dr. Francisco Otero'],['05','El Arrecife','Dra. Ana Teresa Abreu'],['06','Campaña Lacteol','Preguntas y breaks'],['07','El Jardín japonés','Dr. Rodrigo Vázquez Frías'],['08','La Mesa de Perspectivas','Panel de expertos'],['09','La Orilla','Dr. José Antonio Chávez'],['10','Intro holográfica','Apertura del Reto'],['11','Caso 1 · Valentina','Reto PULSO'],['12','Caso 2 · Tomás','Reto PULSO'],['13','Caso 3 · Mateo','Reto PULSO'],['14','Caso 4 · Camila','Reto PULSO'],['15','Caso 5 · Daniela','Reto PULSO'],['16','Ganadores','Cierre del Reto'],['17','Terraza París','Cena']];
 let S=[],cur=0;
