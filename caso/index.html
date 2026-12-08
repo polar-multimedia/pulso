@@ -211,12 +211,12 @@ audio{width:100%;height:38px;margin-top:4px}
   </div>
 </section>
 
-<section class="s" data-c="El boleto" id="p-inv" data-steps="4">
+<section class="s" data-c="El boleto" id="p-inv" data-steps="6">
   <div class="bg" style="background-image:url(../img/portal.jpg)"></div>
   <div class="in two">
     <div>
       <div class="steps" id="invTabs">
-        <button data-step="0">Invitación</button><button data-step="1">Registro y boleto</button><button data-step="2">Su anfitrión personalizado</button><button data-step="3">Lo que trae el boleto</button>
+        <button data-step="0">Invitación</button><button data-step="1">Registro y boleto</button><button data-step="2">Su anfitrión personalizado</button><button data-step="3">Lo que trae el boleto</button><button data-step="4">Datos en vivo</button><button data-step="5">Escáner de entrada</button>
       </div>
       <div class="pane" data-pane="0">
         <h2>Todo empieza con un video y un botón</h2>
@@ -262,6 +262,28 @@ audio{width:100%;height:38px;margin-top:4px}
           <div><b>Leo, su anfitrión</b>Un botón para hablar con él.</div>
         </div>
         <p class="note">El mismo código abre después el Reto PULSO y genera la constancia.</p>
+      </div>
+      <div class="pane" data-pane="4" id="p-dat">
+        <h2>Todo queda guardado, al momento</h2>
+        <p class="lead">Cada cosa que pasa en la aplicación cae en una hoja de cálculo en vivo, que es la única fuente de datos del evento.</p>
+        <div class="feat">
+          <div><b>Registro</b>Nombre, correo, especialidad, ciudad y celular.</div>
+          <div><b>Privacidad</b>Aviso aceptado y si permite contacto de Carnot.</div>
+          <div><b>Representante</b>A qué cartera pertenece cada médico.</div>
+          <div><b>Llegada</b>Hora del check-in y quién lo escaneó.</div>
+        </div>
+        <p class="note">De esa misma hoja leen las consolas del equipo, la vista del cliente, las constancias y el reporte final.</p>
+      </div>
+      <div class="pane" data-pane="5" id="p-chk">
+        <h2>La misma aplicación es el escáner de la entrada</h2>
+        <p class="lead">El equipo no necesita otro sistema: entra con su cuenta y el celular se vuelve el escáner del check-in.</p>
+        <div class="feat">
+          <div><b>Acceso autorizado</b>El QR es válido y la llegada queda registrada.</div>
+          <div><b>Ya registrado</b>Ese boleto ya entró: no se duplica.</div>
+          <div><b>Acceso denegado</b>El código no corresponde a un invitado.</div>
+          <div><b>Sin boleto</b>Se busca por nombre o se registra en la entrada.</div>
+        </div>
+        <p class="note">En PULSO se registraron así 97 llegadas.</p>
       </div>
     </div>
     <div><div class="phone live" id="phInv" data-src="../"><button class="tap" data-live="phInv"><img src="../img/poster.jpg" alt=""><span>Tocar para recibir la invitación</span></button></div><p class="note" style="text-align:center;margin:10px auto 0">Empieza siempre desde cero, como quien la recibe por primera vez. Es la aplicación real: si te registras, queda registrado.</p></div>
