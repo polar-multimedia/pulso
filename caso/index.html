@@ -103,7 +103,7 @@ audio{width:100%;height:38px;margin-top:4px}
 .strip button.on{border-color:var(--cyan)}
 .strip img{width:100%;aspect-ratio:16/7;object-fit:cover}
 .strip span{display:block;font-size:11px;font-weight:700;padding:4px 6px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.s.sala3d{padding:56px 0 64px}
+.s.sala3d{padding:52px 0 70px}
 .s.sala3d iframe{width:100%;height:100%;border:0;background:var(--ink)}
 .s.sala3d .cover{height:100%;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(rgba(5,13,36,.45),rgba(5,13,36,.85)),url(../produccion/img/s360.jpg) center/cover}
 
@@ -486,7 +486,7 @@ function abrir(){
   let x0=null;
   document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
   document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(e.target.closest('.strip,.reps,iframe,audio,video'))return;if(Math.abs(dx)>70)go(cur+(dx<0?1:-1))},{passive:true});
-  $('#salaBtn').onclick=()=>{$('#salaBox').innerHTML='<iframe src="../sala/" title="Sala 360 de PULSO en 3D" allow="fullscreen"></iframe>'};
+  $('#salaBtn').onclick=()=>{$('#salaBox').innerHTML='<iframe src="../sala/?modo=caso" title="Sala 360 de PULSO en 3D" allow="fullscreen"></iframe>'};
   $('#repBtn').onclick=cargarReps;
   const m=/^#l(\d+)$/.exec(location.hash);go(m?+m[1]-1:0);
 }
