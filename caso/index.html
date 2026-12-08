@@ -71,10 +71,31 @@ h2{font-size:clamp(26px,3.4vw,44px);max-width:860px}
 .thread small{display:block;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.1em}
 .thread b{display:block;font-size:17px;font-weight:800;margin-top:28px;line-height:1.2}
 
+/* Recorrido */
+.journey{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:10px;height:min(52vh,430px)}
+.journey::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--cyan),#7FD4FF 45%,var(--naranja) 75%,var(--coral));transform-origin:left;transform:scaleX(0);transition:transform 1.4s ease .2s}
+.s.on .journey::before{transform:scaleX(1)}
+.journey button{position:relative;background:none;border:0;padding:0;display:flex;justify-content:center;opacity:0;transform:translateY(10px);transition:opacity .5s ease calc(.25s + var(--i)*.14s),transform .5s ease calc(.25s + var(--i)*.14s)}
+.s.on .journey button{opacity:1;transform:none}
+.journey button i{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--ink);border:3px solid var(--cyan);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;z-index:1;transition:background .2s,color .2s}
+.journey button:hover i{background:var(--cyan);color:#050D24}
+.journey .card{position:absolute;left:0;right:0;background:rgba(14,31,74,.82);border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center}
+.journey .up .card{bottom:calc(50% + 34px)}.journey .dn .card{top:calc(50% + 34px)}
+.journey .card::after{content:"";position:absolute;left:50%;width:2px;height:14px;background:var(--line)}
+.journey .up .card::after{top:100%}.journey .dn .card::after{bottom:100%}
+.journey small{display:block;color:var(--cyan);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.journey b{display:block;font-size:17px;font-weight:800;margin:4px 0 2px;line-height:1.15}
+.journey em{display:block;font-style:normal;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.3}
+@media(max-width:980px){.journey{grid-template-columns:1fr;height:auto;gap:8px}.journey::before{left:18px;right:auto;top:0;bottom:0;width:3px;height:auto;transform:none}
+ .journey button{justify-content:flex-start;padding-left:52px;min-height:64px}.journey button i{left:19px;top:50%}.journey .card{position:static;text-align:left;width:100%}.journey .card::after{display:none}}
 /* Medios */
 .frame{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .phone{width:min(300px,70vw);aspect-ratio:9/16;margin:0 auto;border-radius:34px;border:6px solid #1b2f66;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .phone video,.phone iframe{width:100%;height:100%;object-fit:cover;border:0}
+.phone.live{width:min(380px,86vw);height:min(74vh,760px);aspect-ratio:auto;position:relative}
+.phone .tap{position:absolute;inset:0;border:0;padding:0;background:#000}
+.phone .tap img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.phone .tap span{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);background:var(--cyan);color:#050D24;font-weight:800;font-size:14.5px;border-radius:999px;padding:11px 18px;white-space:nowrap}
 .qr{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .qr .code{background:#fff;padding:14px;border-radius:18px;flex:none}
 .qr .code img,.qr .code canvas{display:block;width:210px;height:210px}
@@ -179,9 +200,9 @@ audio{width:100%;height:38px;margin-top:4px}
     <div>
       <div class="eyebrow">01 · Invitación</div>
       <h2>Todo empieza con un video y un botón</h2>
-      <p class="lead">El save the date: 42 segundos en vertical, el portal INiverse y una sola acción, «Confirme aquí su asistencia».</p>
+      <p class="lead">El save the date: 42 segundos en vertical, el portal INiverse y una sola acción, «Confirme aquí su asistencia». A la derecha está la invitación tal como la vio el médico en su celular: tócala y úsala.</p>
     </div>
-    <div class="phone"><video controls preload="none" playsinline poster="../img/poster.jpg" src="../invita-confirma.mp4"></video></div>
+    <div><div class="phone live" id="phInv" data-src="../"><button class="tap" data-live="phInv"><img src="../img/poster.jpg" alt=""><span>Tocar para recibir la invitación</span></button></div><p class="note" style="text-align:center;margin:10px auto 0">Empieza siempre desde cero, como quien la recibe por primera vez. Es la aplicación real: si te registras, queda registrado.</p></div>
   </div>
 </section>
 
@@ -379,8 +400,8 @@ audio{width:100%;height:38px;margin-top:4px}
   <div class="in">
     <div class="eyebrow">El recorrido completo</div>
     <h2>Un solo código acompañó al médico todo el día</h2>
-    <p class="lead">Cada dato se captura una vez y de ahí lo leen todos.</p>
-    <div class="thread" id="thread"></div>
+    <p class="lead">El camino del médico, de la invitación al recuerdo. Toca una parada para volver a ella.</p>
+    <div class="journey" id="thread"></div>
   </div>
 </section>
 
@@ -438,14 +459,14 @@ async function iniciar(){
 }
 
 /* ---------- Presentación ---------- */
-const HILO=[['01','Invitación','p-inv'],['02','Registro','p-reg'],['03','Boleto QR','p-reg'],['04','Anfitrión con voz','p-ia'],['05','Acceso','p-acc'],['06','Reto PULSO','p-reto'],['07','Constancia','p-con'],['08','Videomemoria','p-vid']];
+const HILO=[['Octubre','Invitación','Un video y un botón','p-inv'],['Desde el 28 oct','Registro','Nombre y correo desde el celular','p-reg'],['Al instante','Boleto QR','Su código PL-XXXXXX','p-reg'],['Antes del evento','Anfitrión con voz','El boleto contesta dudas','p-ia'],['26 nov · 14:00','Acceso','El QR se escanea en la entrada','p-acc'],['19:55','Reto PULSO','Juega identificado con su boleto','p-reto'],['20:40','Constancia','Con su nombre y 6 puntos','p-con'],['Al cierre','Videomemoria','El recuerdo de esa tarde','p-vid']];
 const DIAS=[4,3,5,2,1,3,10,6,2,1,7,14,8,1,1,14,4,12,32];
 const ESC=[['01','Portal INiverse','Llegada y registro'],['02','Terraza INiverse','Comida'],['03','El Observatorio','Dra. María José Mendoza'],['04','El Laboratorio','Dr. Francisco Otero'],['05','El Arrecife','Dra. Ana Teresa Abreu'],['06','Campaña Lacteol','Preguntas y breaks'],['07','El Jardín japonés','Dr. Rodrigo Vázquez Frías'],['08','La Mesa de Perspectivas','Panel de expertos'],['09','La Orilla','Dr. José Antonio Chávez'],['10','Intro holográfica','Apertura del Reto'],['11','Caso 1 · Valentina','Reto PULSO'],['12','Caso 2 · Tomás','Reto PULSO'],['13','Caso 3 · Mateo','Reto PULSO'],['14','Caso 4 · Camila','Reto PULSO'],['15','Caso 5 · Daniela','Reto PULSO'],['16','Ganadores','Cierre del Reto'],['17','Terraza París','Cena']];
 let S=[],cur=0;
 function go(i){
   i=Math.max(0,Math.min(S.length-1,i));
   S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('prev',j<i)});
-  if(i!==cur)S[cur].querySelectorAll('video,audio').forEach(m=>m.pause());
+  if(i!==cur){S[cur].querySelectorAll('video,audio').forEach(m=>m.pause());S[cur].querySelectorAll('.phone.live').forEach(ph=>{if(ph._cover)ph.innerHTML=ph._cover})}
   cur=i;
   $('#cnt').textContent=(i+1)+' / '+S.length;$('#bar').style.width=((i+1)/S.length*100)+'%';
   const c=S[i].dataset.c;$('#chap').textContent=c;
@@ -460,7 +481,7 @@ function escena(k){
 function abrir(){
   $('#gate').hidden=true;$('#app').hidden=false;
   S=$$('.s');
-  $('#thread').innerHTML=HILO.map(h=>`<button data-to="${h[2]}"><small>${h[0]}</small><b>${h[1]}</b></button>`).join('');
+  $('#thread').innerHTML=HILO.map((h,i)=>`<button data-to="${h[3]}" class="${i%2?'dn':'up'}" style="--i:${i}"><span class="card"><small>${h[0]}</small><b>${h[1]}</b><em>${h[2]}</em></span><i>${i+1}</i></button>`).join('');
   const mx=Math.max(...DIAS);
   $('#bars').innerHTML=DIAS.map((d,i)=>`<div class="${i===DIAS.length-1?'hi':''}" style="height:${Math.max(3,d/mx*100)}%;transition-delay:${i*35}ms">${d>=10?`<i>${d}</i>`:''}</div>`).join('');
   $('#strip').innerHTML=ESC.map((e,k)=>`<button data-esc="${k}" aria-label="Escena ${e[1]}"><img loading="lazy" src="../sala/a/e${e[0]}_1.jpg" alt=""><span>${e[1]}</span></button>`).join('');
@@ -471,6 +492,10 @@ function abrir(){
   document.addEventListener('click',e=>{
     const t=e.target;
     if(t.closest('[data-next]'))return go(cur+1);
+    const lv=t.closest('[data-live]');if(lv){const ph=$('#'+lv.dataset.live);ph._cover=ph._cover||ph.innerHTML;
+      /* siempre desde cero: como alguien que recibe la invitación por primera vez */
+      try{localStorage.removeItem('pulso.ticket');sessionStorage.removeItem('pulso.intro')}catch(e){}
+      ph.innerHTML='<iframe src="'+ph.dataset.src+'?nuevo='+Date.now()+'" title="Aplicación real de PULSO" allow="autoplay; microphone; camera"></iframe>';return}
     const to=t.closest('[data-to]');if(to)return go(S.findIndex(s=>s.id===to.dataset.to));
     const ec=t.closest('[data-esc]');if(ec)return escena(+ec.dataset.esc);
     const sc=t.closest('#sec button');if(sc)return go(S.findIndex(s=>s.dataset.c===sc.dataset.c));
