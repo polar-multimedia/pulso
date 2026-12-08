@@ -256,23 +256,65 @@ const gStage=new THREE.Group(),gSill=new THREE.Group(),gAtril=new THREE.Group();
 /* mesas, sillas, invitados, haces */
 const gMesas=new THREE.Group(),gSillas=new THREE.Group(),gGente=new THREE.Group(),gHaces=new THREE.Group();scene.add(gMesas,gSillas,gGente,gHaces);
 const tops=[],beams=[];
-(()=>{const TG=new THREE.CylinderGeometry(.9,.9,.03,40),SK=new THREE.CylinderGeometry(.9,.84,.74,40,1,true),BG=new THREE.ConeGeometry(1.05,HC-.4-.75,40,1,true);
- const N=TABLES.length*8,dum=new THREE.Object3D();
- const chairs=new THREE.InstancedMesh(new THREE.BoxGeometry(.42,.07,.42),basic({color:0x1a2036}),N);
- const backs=new THREE.InstancedMesh(new THREE.BoxGeometry(.42,.5,.05),chairs.material,N);gSillas.add(backs);
- const bodies=new THREE.InstancedMesh(new THREE.CylinderGeometry(.18,.13,.56,10),basic({color:0x2a3352}),N);
- const heads=new THREE.InstancedMesh(new THREE.SphereGeometry(.095,12,8),basic({color:0x55607f}),N);
- gSillas.add(chairs);gGente.add(bodies,heads);gGente.userData={bodies,heads};gSillas.userData={chairs};
- let k=0;TABLES.forEach((t,i)=>{
-  const top=new THREE.Mesh(TG,basic({color:0x888888}));top.position.set(t.x,.755,t.z);top.userData.i=i;gMesas.add(top);tops.push(top);
-  const sk=new THREE.Mesh(SK,basic({color:0x444444}));sk.position.set(t.x,.37,t.z);gMesas.add(sk);top.userData.sk=sk;
+(()=>{
+ /* Mantel largo con pliegues: tapa + caída hasta el piso, sombreado por vértice */
+ const R=.93,H=.755,SEG=120,RINGS=12,PLE=14;
+ function cloth(){const pos=[],col=[],idx=[];
+  for(let r=0;r<=RINGS;r++){const d=r/RINGS,y=H-d*(H-.015),ease=Math.pow(d,.7);
+   for(let k=0;k<=SEG;k++){const th=k/SEG*Math.PI*2,w=Math.sin(PLE*th)+.35*Math.sin(PLE*2.3*th+1.3),rad=R+.012+.11*ease+.045*ease*w;
+    pos.push(Math.sin(th)*rad,y,Math.cos(th)*rad);const sh=(.86+.14*w*ease)*(1-.22*d);col.push(sh,sh,sh)}}
+  for(let r=0;r<RINGS;r++)for(let k=0;k<SEG;k++){const i0=r*(SEG+1)+k,i1=i0+1,i2=i0+SEG+1,i3=i2+1;idx.push(i0,i2,i1,i1,i2,i3)}
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("color",new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);return g}
+ const SK=cloth(),TG=new THREE.CylinderGeometry(R+.012,R+.012,.012,72),BG=new THREE.ConeGeometry(1.05,HC-.4-.75,40,1,true);
+ const NT=TABLES.length,N=NT*8,dum=new THREE.Object3D(),C=new THREE.Color();
+ const inst=(geo,mat,n,grp)=>{const m=new THREE.InstancedMesh(geo,mat,n);grp.add(m);return m};
+ const put=(m,k,x,y,z,ry,sx,sy,sz,rx)=>{dum.position.set(x,y,z);dum.rotation.set(rx||0,ry||0,0,"YXZ");dum.scale.set(sx||1,sy||sx||1,sz||sx||1);dum.updateMatrix();m.setMatrixAt(k,dum.matrix)};
+ /* silla tipo Tiffany: asiento, 4 patas, 2 postes y 3 travesaños */
+ const mCh=basic({color:0x1a2036});
+ const seats=inst(new THREE.BoxGeometry(.42,.045,.42),mCh,N,gSillas),legs=inst(new THREE.CylinderGeometry(.016,.013,.45,6),mCh,N*4,gSillas),
+  posts=inst(new THREE.CylinderGeometry(.015,.017,.5,6),mCh,N*2,gSillas),rails=inst(new THREE.BoxGeometry(.4,.035,.022),mCh,N*3,gSillas);
+ /* invitado sentado: torso torneado, cabeza, pelo y antebrazos sobre la mesa */
+ const torsoG=new THREE.LatheGeometry([[.001,0],[.17,0],[.165,.14],[.15,.26],[.185,.42],[.2,.5],[.15,.56],[.065,.6],[.055,.66]].map(p=>new THREE.Vector2(p[0],p[1])),18);
+ const mBody=basic({color:0xffffff}),mSkin=basic({color:0xffffff}),mHair=basic({color:0xffffff});
+ const bodies=inst(torsoG,mBody,N,gGente),heads=inst(new THREE.SphereGeometry(.098,16,12),mSkin,N,gGente),
+  hairs=inst(new THREE.SphereGeometry(.106,16,10,0,Math.PI*2,0,Math.PI*.56),mHair,N,gGente),arms=inst(new THREE.CylinderGeometry(.04,.034,.36,8),mBody,N*2,gGente),hands=inst(new THREE.SphereGeometry(.04,8,6),mSkin,N*2,gGente);
+ const ROPA=[0xe9edf3,0xe9edf3,0x1f2a4a,0x2b3350,0x5a6072,0x6a2433,0x1f5a66,0xb9a58a,0x20222a,0x7c8db5,0x8a4a5e,0x34503f],PIEL=[0xf1cfb4,0xe2b594,0xc99673,0xa9774f,0x8a5a3a],PELO=[0x1b1411,0x2e1d14,0x4a2f1c,0x6b4a2a,0x8c8a86,0xd8d4cc];
+ /* servicio de mesa y centro floral con los colores de la campaña */
+ const mPlate=basic({color:0xffffff}),mGlass=basic({color:0xffffff,transparent:true,opacity:.38,depthWrite:false}),mVase=basic({color:0x24304f}),mFlor=basic({color:0xffffff});
+ const plates=inst(new THREE.CylinderGeometry(.135,.12,.012,24),mPlate,N,gMesas),nap=inst(new THREE.BoxGeometry(.07,.01,.17),mPlate,N,gMesas),glasses=inst(new THREE.CylinderGeometry(.036,.024,.13,12),mGlass,N,gMesas),
+  vases=inst(new THREE.CylinderGeometry(.075,.055,.16,16),mVase,NT,gMesas),NF=16,flowers=inst(new THREE.IcosahedronGeometry(.044,1),mFlor,NT*NF,gMesas);
+ const FLOR=[0x2f6bff,0x7fd4ff,0xff6f61,0xff9e2c,0xffffff,0x2f6bff,0xff6f61,0x3f8f4f];
+ let k=0,s2=7;const rn=()=>(s2=(s2*16807)%2147483647)/2147483647;
+ TABLES.forEach((t,i)=>{
+  const mt=basic({color:0x888888,vertexColors:true});
+  const top=new THREE.Mesh(TG,basic({color:0x888888}));top.position.set(t.x,H+.004,t.z);top.userData.i=i;gMesas.add(top);tops.push(top);
+  const sk=new THREE.Mesh(SK,mt);sk.position.set(t.x,0,t.z);sk.rotation.y=i*.9;gMesas.add(sk);top.userData.sk=sk;
   const bm=new THREE.Mesh(BG,basic({color:0xffffff,transparent:true,opacity:.05,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
   bm.position.set(t.x,.75+(HC-.4-.75)/2,t.z);gHaces.add(bm);beams.push(bm);
-  for(let j=0;j<8;j++){const a=j/8*Math.PI*2+i*.37,cx=t.x+Math.sin(a)*1.32,cz=t.z+Math.cos(a)*1.32;
-   dum.position.set(cx,.45,cz);dum.rotation.set(0,a,0);dum.scale.set(1,1,1);dum.updateMatrix();chairs.setMatrixAt(k,dum.matrix);
-   dum.position.set(t.x+Math.sin(a)*1.52,.72,t.z+Math.cos(a)*1.52);dum.updateMatrix();backs.setMatrixAt(k,dum.matrix);
-   const px2=t.x+Math.sin(a)*1.26,pz=t.z+Math.cos(a)*1.26;dum.position.set(px2,.8,pz);dum.updateMatrix();bodies.setMatrixAt(k,dum.matrix);
-   dum.position.set(px2,1.2,pz);dum.updateMatrix();heads.setMatrixAt(k,dum.matrix);k++}})})();
+  put(vases,i,t.x,H+.09,t.z);
+  for(let f=0;f<NF;f++){const fa=rn()*6.283,fr=f<5?rn()*.05:.05+rn()*.1,fy=H+.2+(f<5?.1:0)+rn()*.07;put(flowers,i*NF+f,t.x+Math.sin(fa)*fr,fy,t.z+Math.cos(fa)*fr,rn()*3,.75+rn()*.6);flowers.setColorAt(i*NF+f,C.setHex(FLOR[(f+i)%FLOR.length]))}
+  for(let j=0;j<8;j++){const a=j/8*Math.PI*2+i*.37,sx=Math.sin(a),cz=Math.cos(a);
+   const at=(r,dx)=>[t.x+sx*r+cz*(dx||0),t.z+cz*r-sx*(dx||0)];
+   /* servicio */
+   let q=at(.66);put(plates,k,q[0],H+.016,q[1]);q=at(.66,.2);put(nap,k,q[0],H+.014,q[1],a);q=at(.5,-.17);put(glasses,k,q[0],H+.075,q[1]);
+   /* silla */
+   q=at(1.3);put(seats,k,q[0],.46,q[1],a);
+   [[-.18,-.18],[.18,-.18],[-.18,.18],[.18,.18]].forEach(([dx,dr],n)=>{const w=at(1.3+dr,dx);put(legs,k*4+n,w[0],.225,w[1])});
+   [-.19,.19].forEach((dx,n)=>{const w=at(1.5,dx);put(posts,k*2+n,w[0],.7,w[1])});
+   [.93,.8,.67].forEach((y,n)=>{const w=at(1.5);put(rails,k*3+n,w[0],y,w[1],a)});
+   /* invitado (algunas sillas quedan vacías) */
+   const vac=rn()<.09,hs=vac?0:.93+rn()*.14,yaw=a+(rn()-.5)*.5,lean=(rn()-.5)*.12,pr=1.24,pp=at(pr);
+   const cl=ROPA[rn()*ROPA.length|0],skn=PIEL[rn()*PIEL.length|0],hr=PELO[rn()*PELO.length|0];
+   put(bodies,k,pp[0],.49,pp[1],yaw,hs*1.12,hs,hs*.78);bodies.setColorAt(k,C.setHex(cl));
+   const hx=pp[0]-sx*lean,hz=pp[1]-cz*lean,hy=.49+.74*hs;
+   put(heads,k,hx,hy,hz,yaw,hs*.95,hs*1.12,hs);heads.setColorAt(k,C.setHex(skn));
+   put(hairs,k,hx+sx*.012,hy+.012*hs,hz+cz*.012,yaw,hs*.97,hs*1.1,hs*1.02,.35);hairs.setColorAt(k,C.setHex(hr));
+   [-.19,.19].forEach((dx,n)=>{const e=at(pr-.2,dx*hs);put(arms,k*2+n,e[0],.82,e[1],a+(n?-.35:.35),hs,hs,hs,1.25);arms.setColorAt(k*2+n,C.setHex(cl));
+    const h=at(pr-.36,dx*.55*hs);put(hands,k*2+n,h[0],.80,h[1],0,hs);hands.setColorAt(k*2+n,C.setHex(skn))});
+   k++}});
+ [bodies,heads,hairs,arms,hands,flowers].forEach(m=>{m.instanceColor.needsUpdate=true});
+ gGente.userData={mBody,mSkin,mHair};gSillas.userData={mCh};gMesas.userData={mPlate,mGlass,mVase,mFlor};
+})();
 
 /* ================== Piso: patrón por mundo ================== */
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -339,10 +381,13 @@ function paintFloor(t){const c=fx;c.globalAlpha=1;c.globalCompositeOperation="so
  /* la proyección cae sobre las mesas: manteles, haces e invitados reaccionan a la luz */
  const lc=lightCol(),amb=hex(cur().accent),sl=S.layers.piso?S.sala:0;
  tops.forEach((m,i)=>{const g=S.layers.piso?tableGain(i,t)*S.mesa:0,col=S.hi.has(i)?hex("#C0D015"):lc,f=v=>Math.min(1,(.06+amb[v]/255*.22*sl+col[v]/255*.88*g));
-  m.material.color.setRGB(f(0),f(1),f(2));m.userData.sk.material.color.setRGB(f(0)*.5,f(1)*.5,f(2)*.52);
+  /* el mantel es blanco: toma solo parte del tinte de la luz, para no verse color paja */
+  const wv=(f(0)+f(1)+f(2))/3,cw=v=>Math.min(1,f(v)*.45+wv*.55+.03);m.material.color.setRGB(cw(0),cw(1),cw(2));m.userData.sk.material.color.setRGB(cw(0)*.8,cw(1)*.8,cw(2)*.82);
   beams[i].material.color.setRGB(col[0]/255,col[1]/255,col[2]/255);beams[i].material.opacity=.034*g});
- const gl=.16+.5*sl+.25*S.mesa;gGente.userData.bodies.material.color.setRGB(.13*gl+.03,.16*gl+.04,.27*gl+.06);gGente.userData.heads.material.color.setRGB(.5*gl+.05,.42*gl+.05,.38*gl+.06);
- gSillas.userData.chairs.material.color.setRGB(.1*gl+.02,.12*gl+.03,.2*gl+.04);
+ const gl=.16+.5*sl+.25*S.mesa,tint=v=>(.55+.45*lc[v]/255),gg=Math.min(1,gl*1.05+.1);
+ gGente.userData.mBody.color.setRGB(gg*tint(0),gg*tint(1),gg*tint(2));gGente.userData.mSkin.color.setRGB(Math.min(1,gg*1.08)*tint(0),gg*tint(1),gg*tint(2));gGente.userData.mHair.color.setRGB(gg*.9,gg*.9,gg*.9);
+ gSillas.userData.mCh.color.setRGB(.16*gl+.03,.18*gl+.04,.27*gl+.06);
+ const U=gMesas.userData,pg=Math.min(1,gl*1.15+.12);U.mPlate.color.setRGB(pg*tint(0),pg*tint(1),pg*tint(2));U.mGlass.color.setRGB(pg,pg,pg);U.mFlor.color.setRGB(Math.min(1,pg+.1),Math.min(1,pg+.1),Math.min(1,pg+.1));U.mVase.color.setRGB(.14*pg+.03,.19*pg+.04,.31*pg+.06);
  gStage.userData.led.material.color.setRGB(amb[0]/255,amb[1]/255,amb[2]/255)}
 
 /* ================== Escenas en muros ================== */
