@@ -177,6 +177,13 @@ audio{width:100%;height:38px;margin-top:4px}
 .rep .bar i{display:block;height:100%;background:var(--cyan)}
 .learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
 .learn div{background:rgba(14,31,74,.75);border:1px solid var(--line);border-radius:18px;padding:18px;font-size:15.5px}
+.learn .app{cursor:pointer;transition:border-color .15s,transform .15s}.learn .app:hover,.learn .app:focus-visible{border-color:var(--cyan);transform:translateY(-2px);outline:0}
+.learn .app::after{content:"Abrir la consola →";display:block;margin-top:12px;color:var(--cyan);font-weight:800;font-size:13px}
+#det .box.cel{width:auto;padding:16px 16px 14px;overflow:visible}
+#det .box.cel iframe{display:block;width:min(390px,calc(100vw - 72px));height:min(760px,calc(100vh - 200px));border:0;border-radius:14px;background:#050D24}
+#det .box.ancho{width:min(1500px,100%);padding:16px;overflow:visible}
+#det .box.ancho iframe{display:block;width:100%;height:calc(100vh - 200px);border:0;border-radius:14px;background:#050D24}
+#det .box.cel h3,#det .box.ancho h3{font-size:16px;margin-bottom:10px}
 .learn b{display:block;color:var(--cyan);font-size:13px;letter-spacing:.1em;margin-bottom:8px}
 
 /* Controles */
@@ -351,9 +358,9 @@ audio{width:100%;height:38px;margin-top:4px}
     <div class="eyebrow">Durante el evento · todos viendo lo mismo</div>
     <h2>Tres consolas para Polar, una vista en vivo para el cliente</h2>
     <div class="learn">
-      <div><b>POLAR ADMINISTRACIÓN (B1)</b>Asistencia en vivo, foráneos, hotel y agenda de traslados.</div>
-      <div><b>POLAR LOGÍSTICA (V1)</b>El número para Carnot, proveedores, montaje y cierre para facturar.</div>
-      <div><b>POLAR PRODUCTOR (R1)</b>El Productor: escenas, láminas, Reto, música y envíos.</div>
+      <div class="app" role="button" tabindex="0" data-app="blanca"><b>POLAR ADMINISTRACIÓN (B1)</b>Asistencia en vivo, foráneos, hotel y agenda de traslados.</div>
+      <div class="app" role="button" tabindex="0" data-app="vero"><b>POLAR LOGÍSTICA (V1)</b>El número para Carnot, proveedores, montaje y cierre para facturar.</div>
+      <div class="app" role="button" tabindex="0" data-app="sala"><b>POLAR PRODUCTOR (R1)</b>El Productor: escenas, láminas, Reto, música y envíos.</div>
       <div><b>CARNOT Y DSM</b>21 personas con su liga personal al reporte en vivo desde las 8:00.</div>
     </div>
     <p style="margin-top:22px"><button class="btn ghost" id="repBtn">Ver la asistencia por representante, leída ahora del sistema</button></p>
@@ -578,7 +585,12 @@ const norm=x=>String(x||'').normalize('NFC').replace(/\s+/g,' ').trim().toLowerC
 async function huella(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm(x)));return [...new Uint8Array(b)].slice(0,5).map(v=>v.toString(16).padStart(2,'0')).join('')}
 async function traerLista(){if(LISTA)return LISTA;const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'blanca',idToken:'codigo:'+PIN,who:'Caso de éxito'}),redirect:'follow'});const j=await r.json();if(!j.success||!j.asistencia)throw 0;
   const L=[];for(const a of j.asistencia){const d=HD[await huella(a.name)];L.push({...a,dia:d===undefined?-1:d})}LISTA=L;return L}
-function cerrarDet(){$('#det').hidden=true}
+function cerrarDet(){$('#det').hidden=true;$('#detIn').innerHTML='';$('#det .box').classList.remove('cel','ancho')}
+const APPS={blanca:['Polar Administración (B1) · consola real','../blanca/','cel'],vero:['Polar Logística (V1) · consola real','../vero/','cel'],sala:['Polar Productor (R1) · consola real','../sala/','ancho']};
+function abrirApp(k){const a=APPS[k];if(!a)return;let src=a[1];
+  if(a[2]==='cel'){if(PIN){try{localStorage.setItem('pulso.staff.code',PIN);if(!localStorage.getItem('pulso.staff.who'))localStorage.setItem('pulso.staff.who','Roberto');localStorage.setItem('pulso.equipo.to',a[1])}catch(e){}}else src='../equipo/'}
+  const b=$('#det .box');b.classList.remove('cel','ancho');b.classList.add(a[2]);$('#detIn').innerHTML=`<h3>${a[0]}</h3><iframe src="${src}" title="${a[0]}" allow="camera; autoplay; fullscreen"></iframe>`;$('#det').hidden=false}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-app]');if(a)abrirApp(a.dataset.app)});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-app]')){e.preventDefault();abrirApp(e.target.dataset.app)}});
 async function detalle(i){const box=$('#detIn');$('#det').hidden=false;
   if(!PIN){box.innerHTML=`<h3>${DIAN[i]} · ${DIAS[i]} registros</h3><p>Los nombres no viven en esta página: se leen del sistema. Escribe la clave del equipo para verlos.</p><form id="pinF"><input id="pinI" type="password" inputmode="numeric" autocomplete="off" placeholder="Clave del equipo" aria-label="Clave del equipo"><button class="btn">Ver nombres</button></form><p class="note" id="pinM"></p>`;
     $('#pinF').onsubmit=async e=>{e.preventDefault();PIN=$('#pinI').value.trim();$('#pinM').textContent='Comprobando…';try{await traerLista();try{localStorage.setItem('caso.pin',PIN)}catch(_){}detalle(i)}catch(_){PIN='';LISTA=null;$('#pinM').textContent='Clave incorrecta o el servidor no respondió.'}};$('#pinI').focus();return}
