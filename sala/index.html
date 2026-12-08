@@ -167,10 +167,10 @@ const cort=(k,who)=>({t:"video",src:`cort${k}.mp4`,label:`Cortinilla · ${who}`}
 const reto=(from,n,label)=>({t:"deck",id:"reto",from,n,label});
 const pres={s:26,m:38,c:"calida",fx:"fija"};
 const SC=[
- {id:"e00",art:"e06",montaje:1,code:"E00",h:"8:00",name:"Montaje de mesas",block:"Piso de montaje · 19 mesas de 8",dur:"Piso proyectado desde el techo",floor:"sky",accent:"#FFFFFF",light:{s:100,m:100,c:"neutra",fx:"fija"},items:[]},
+ {id:"e00",art:"e06",montaje:1,code:"E00",h:"8:00",name:"Montaje de mesas",block:"Piso de montaje · 19 mesas de 8",dur:"Piso real de montaje, proyectado desde el techo",floor:"sky",accent:"#FFFFFF",light:{s:100,m:100,c:"neutra",fx:"fija"},items:[]},
  {id:"e01",code:"E01",h:"14:00",name:"Portal INiverse",block:"Llegada y registro",dur:"4 muros en loop de 120 s",floor:"portal",accent:"#5AE6FF",light:{s:55,m:55,c:"mundo",fx:"respira"},items:[]},
  {id:"e02",code:"E02",h:"14:30",name:"Terraza INiverse",block:"Comida",dur:"4 muros en loop de 120 s",floor:"stone",accent:"#FFE2B8",light:{s:72,m:85,c:"calida",fx:"fija"},items:[]},
- {id:"e03",code:"E03",h:"16:00",name:"El Observatorio",block:"Dra. María José Mendoza",dur:"Muro 3: 35 min con reloj · muros 1, 2 y 4 en loop",floor:"wood",accent:"#D9A441",light:pres,items:[cort(1,"Dra. Mendoza"),deck("mendoza")],def:1,atril:1},
+ {id:"e03",code:"E03",h:"16:00",name:"El Observatorio",block:"Dra. María José Mendoza",dur:"Muro 3: 35 min con reloj · muros 1, 2 y 4 en loop",floor:"wood",accent:"#D9A441",light:pres,items:[cort(0,"Bienvenida · Dr. Vázquez Frías"),cort(1,"Dra. Mendoza"),deck("mendoza")],def:2,atril:1},
  {id:"e04",code:"E04",h:"16:30",name:"El Laboratorio",block:"Dr. Francisco Otero Mendoza",dur:"Muro 3: 30 min con reloj · muros 1, 2 y 4 en loop",floor:"checker",accent:"#8FB4E8",light:pres,items:[cort(2,"Dr. Otero"),deck("otero")],def:1,atril:1},
  {id:"e05",code:"E05",h:"16:55",name:"El Arrecife",block:"Dra. Ana Teresa Abreu",dur:"Muro 3: 35 min con reloj · muros 1, 2 y 4 en loop",floor:"reef",accent:"#4FD8F0",light:{s:34,m:38,c:"mundo",fx:"fija"},items:[cort(3,"Dra. Abreu"),{t:"hold",label:"Láminas · Dra. Abreu",text:"Presentación de la Dra. Ana Teresa Abreu",sub:"Pendiente de recibir"}],def:1,atril:1},
  {id:"e06",code:"E06",h:"17:25",name:"Preguntas y breaks",block:"17:25 · 17:40 · 18:55 · 19:40",dur:"4 muros en loop de 120 s",floor:"sky",accent:"#FFFFFF",light:{s:95,m:92,c:"neutra",fx:"fija"},items:[{t:"hold",label:"Preguntas",text:"Preguntas y respuestas",sub:"PULSO by Lacteol"},{t:"video",src:"break1.mp4",label:"Break · volvemos 17:55"},{t:"video",src:"break2.mp4",label:"Break · volvemos 19:55"}],def:0},
@@ -322,8 +322,10 @@ function tableGain(i,t){const tb=TABLES[i];let g=1;
  else if(S.fx==="recorrido")g=.35+.9*Math.max(0,Math.cos(t*2.2-i*.55))**6;
  else if(S.fx==="pulso"){const d=Math.hypot(tb.x-L/2,tb.z-1.2),ph=(t*1.1-d*.16)%1.6;g=.5+.7*Math.exp(-((ph-.2)**2)/.012)+.35*Math.exp(-((ph-.42)**2)/.01)}
  if(S.hi.size)g=S.hi.has(i)?1.5:.28*g;return Math.min(1.7,g)}
+const montImg=new Image();montImg.onload=()=>{montImg.ok=1};montImg.src=A+"piso00.jpg";
 function paintFloor(t){const c=fx;c.globalAlpha=1;c.globalCompositeOperation="source-over";
  if(!S.layers.piso){c.fillStyle="#07090f";c.fillRect(0,0,FW,FH)}
+ else if(cur().montaje&&montImg.ok){c.save();c.translate(FW,0);c.rotate(Math.PI/2);c.drawImage(montImg,0,0,FH,FW);c.restore()}
  else{c.drawImage(patC,0,0);overlay(t);c.fillStyle=`rgba(1,2,8,${(1-S.sala)*.93})`;c.fillRect(0,0,FW,FH);
   const lc=lightCol();c.globalCompositeOperation="lighter";
   TABLES.forEach((tb,i)=>{const g=tableGain(i,t)*S.mesa,x=tb.x*PM,y=tb.z*PM,col=S.hi.has(i)?hex("#C0D015"):lc,r=1.75*PM,gr=c.createRadialGradient(x,y,.6*PM,x,y,r);
