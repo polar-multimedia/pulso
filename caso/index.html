@@ -422,22 +422,21 @@ audio{width:100%;height:38px;margin-top:4px}
   </div>
 </section>
 
-<section class="s" data-c="Antes">
-  <div class="bg dark" style="background-image:url(../produccion/img/calle_noche.jpg)"></div>
-  <div class="in tri">
+<section class="s" data-c="Durante" id="p-man">
+  <div class="bg dark" style="background-image:url(../produccion/img/recepcion.jpg)"></div>
+  <div class="in two">
     <div>
-      <div class="eyebrow">Antes del evento · logística</div>
-      <h2>Vuelos, traslados y montaje, a la vista de todo el equipo</h2>
-      <p class="lead">Las pantallas de la consola del equipo, tal como se usaron ese día. Cambia entre avión, tierra y hotel, y desliza dentro de cada una.</p>
-      <div class="rows">
-        <div><span>Médicos foráneos en el plan</span><b>13</b></div>
-        <div><span>Vuelos · con rastreo automático</span><b>9 · 8</b></div>
-        <div><span>Puntos de montaje · fotos de testigo</span><b>11 · 16</b></div>
-      </div>
-      <p class="note">Las pantallas de foráneos (en avión, por tierra y en el hotel) recrean las 11:35 de la mañana con los vuelos y habitaciones reales del día; los nombres van abreviados. La de montaje muestra el registro real.</p>
+      <div class="eyebrow">26 de noviembre · 8:00 de la mañana</div>
+      <h2>Carnot empezó el día con su liga en la mano</h2>
+      <p class="lead">Seis horas antes de abrir puertas, cada persona de la cadena de Lacteol recibió su liga personal. Todavía no había pasado nada: la liga mostraba lo que iba a pasar.</p>
+      <ol class="tl">
+        <li><small>8:00</small><b>Correo «Hoy se toma el PULSO · tu vista en vivo»</b><span>Les dice qué van a poder ver: asistencia, la sala, foráneos, montaje y los correos antes de que salgan.</span></li>
+        <li><small>Esa mañana</small><b>La liga, todavía sin resultados</b><span>0 de 162 confirmados, la agenda del día y cada momento marcado como pendiente.</span></li>
+        <li><small>9:00</small><b>A cada representante: «Hoy es PULSO»</b><span>La lista de sus médicos confirmados y su propia liga para seguirlos.</span></li>
+        <li><small>Desde las 14:00</small><b>La misma liga se va llenando sola</b><span>Llegadas, la sala y el Reto, minuto a minuto, sin recargar.</span></li>
+      </ol>
     </div>
-    <figure class="shot"><div class="seg" id="vseg" role="tablist"><button class="on" data-v="vuelos" data-c="Vuelos en tiempo real: en vuelo, aterrizó, con el chofer, entregado">En avión</button><button data-v="tierra" data-c="Por tierra: quién llega en su coche o con transporte especial">Por tierra</button><button data-v="hotel" data-c="En el hotel: mapa, ruta a la sede y quién ya llegó a su habitación">En el hotel</button></div><div class="phone scroll" id="vph"><img id="vimg" src="img/consola_vuelos.jpg" alt="Consola del equipo: foráneos en avión, por tierra y en el hotel"></div><figcaption id="vcap">Vuelos en tiempo real: en vuelo, aterrizó, con el chofer, entregado</figcaption></figure>
-    <figure class="shot"><div class="phone scroll"><img loading="lazy" src="img/consola_montaje.jpg" alt="Consola del equipo: lista de montaje con fotos de testigo"></div><figcaption>Montaje: cada zona se palomea con su foto de testigo</figcaption></figure>
+    <div class="vis" id="visMan" data-w="mail" data-w0="mail" data-f="cel"><div class="seg" data-seg="w"><button data-w="mail" class="on">Correo de las 8:00</button><button data-w="man">Su liga esa mañana</button><button data-w="rep">Correo a representantes</button></div><div class="seg" data-seg="f"><button data-f="cel" class="on">Teléfono</button><button data-f="lap">Laptop</button></div><div class="vscr cel"></div><p class="note" style="text-align:center;margin:10px auto 0"></p></div>
   </div>
 </section>
 
@@ -460,21 +459,22 @@ audio{width:100%;height:38px;margin-top:4px}
   </div>
 </section>
 
-<section class="s" data-c="Durante" id="p-man">
-  <div class="bg dark" style="background-image:url(../produccion/img/recepcion.jpg)"></div>
-  <div class="in two">
+<section class="s" data-c="Antes">
+  <div class="bg dark" style="background-image:url(../produccion/img/calle_noche.jpg)"></div>
+  <div class="in tri">
     <div>
-      <div class="eyebrow">26 de noviembre · 8:00 de la mañana</div>
-      <h2>Carnot empezó el día con su liga en la mano</h2>
-      <p class="lead">Seis horas antes de abrir puertas, cada persona de la cadena de Lacteol recibió su liga personal. Todavía no había pasado nada: la liga mostraba lo que iba a pasar.</p>
-      <ol class="tl">
-        <li><small>8:00</small><b>Correo «Hoy se toma el PULSO · tu vista en vivo»</b><span>Les dice qué van a poder ver: asistencia, la sala, foráneos, montaje y los correos antes de que salgan.</span></li>
-        <li><small>Esa mañana</small><b>La liga, todavía sin resultados</b><span>0 de 162 confirmados, la agenda del día y cada momento marcado como pendiente.</span></li>
-        <li><small>9:00</small><b>A cada representante: «Hoy es PULSO»</b><span>La lista de sus médicos confirmados y su propia liga para seguirlos.</span></li>
-        <li><small>Desde las 14:00</small><b>La misma liga se va llenando sola</b><span>Llegadas, la sala y el Reto, minuto a minuto, sin recargar.</span></li>
-      </ol>
+      <div class="eyebrow">Antes del evento · logística</div>
+      <h2>Vuelos, traslados y montaje, a la vista de todo el equipo</h2>
+      <p class="lead">Las pantallas de la consola del equipo, tal como se usaron ese día. Cambia entre avión, tierra y hotel, y desliza dentro de cada una.</p>
+      <div class="rows">
+        <div><span>Médicos foráneos en el plan</span><b>13</b></div>
+        <div><span>Vuelos · con rastreo automático</span><b>9 · 8</b></div>
+        <div><span>Puntos de montaje · fotos de testigo</span><b>11 · 16</b></div>
+      </div>
+      <p class="note">Las pantallas de foráneos (en avión, por tierra y en el hotel) recrean las 11:35 de la mañana con los vuelos y habitaciones reales del día; los nombres van abreviados. La de montaje muestra el registro real.</p>
     </div>
-    <div class="vis" id="visMan" data-w="mail" data-w0="mail" data-f="cel"><div class="seg" data-seg="w"><button data-w="mail" class="on">Correo de las 8:00</button><button data-w="man">Su liga esa mañana</button><button data-w="rep">Correo a representantes</button></div><div class="seg" data-seg="f"><button data-f="cel" class="on">Teléfono</button><button data-f="lap">Laptop</button></div><div class="vscr cel"></div><p class="note" style="text-align:center;margin:10px auto 0"></p></div>
+    <figure class="shot"><div class="seg" id="vseg" role="tablist"><button class="on" data-v="vuelos" data-c="Vuelos en tiempo real: en vuelo, aterrizó, con el chofer, entregado">En avión</button><button data-v="tierra" data-c="Por tierra: quién llega en su coche o con transporte especial">Por tierra</button><button data-v="hotel" data-c="En el hotel: mapa, ruta a la sede y quién ya llegó a su habitación">En el hotel</button></div><div class="phone scroll" id="vph"><img id="vimg" src="img/consola_vuelos.jpg" alt="Consola del equipo: foráneos en avión, por tierra y en el hotel"></div><figcaption id="vcap">Vuelos en tiempo real: en vuelo, aterrizó, con el chofer, entregado</figcaption></figure>
+    <figure class="shot"><div class="phone scroll"><img loading="lazy" src="img/consola_montaje.jpg" alt="Consola del equipo: lista de montaje con fotos de testigo"></div><figcaption>Montaje: cada zona se palomea con su foto de testigo</figcaption></figure>
   </div>
 </section>
 
