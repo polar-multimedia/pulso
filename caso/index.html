@@ -166,7 +166,32 @@ audio{width:100%;height:38px;margin-top:4px}
 .rem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,3vw,48px);align-items:center}
 .rem .phone{width:min(280px,70vw);max-height:66vh}
 @media(max-width:1000px){.rem{grid-template-columns:1fr}}
-.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+.tot{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin-top:6px}
+.totf{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:10px}.totf .note{margin:0}.totf img{height:clamp(40px,6vh,56px);width:auto}
+.grad{background:linear-gradient(90deg,#4fdcff,#ed1a8e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tg{background:rgba(7,18,48,.78);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:16px 18px;min-width:0}
+.tg h3{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.ta{grid-row:span 2;display:grid;gap:10px;align-content:center}
+.tot .tbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l n" "b n";align-items:center;column-gap:14px;row-gap:6px;background:none;border:0;border-radius:14px;padding:6px 8px;backdrop-filter:none}
+.tot .tbar:hover,.tot .tbar:focus-visible{background:rgba(79,220,255,.10);transform:none}
+.tbar span{grid-area:l;margin:0;font-size:14.5px}.tbar div{grid-area:b;height:16px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.tbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4fdcff,#52c8d0);box-shadow:0 0 18px rgba(79,220,255,.55)}
+.tbar.c2 i{background:linear-gradient(90deg,#4fdcff,#8a7bff)}.tbar.c3 i{background:linear-gradient(90deg,#8a7bff,#ed1a8e);box-shadow:0 0 18px rgba(237,26,142,.5)}.tbar.c4 i{background:linear-gradient(90deg,#4fdcff,#ed1a8e)}
+.tot .tbar b{grid-area:n;font-size:clamp(34px,4.6vw,60px);color:#fff;min-width:2.2ch;text-align:right}
+.tb{display:flex;gap:16px;align-items:center}
+.tring{flex:none;width:clamp(120px,13vw,170px);aspect-ratio:1;border-radius:50%;background:conic-gradient(#4fdcff 0,#ed1a8e calc(var(--p)*1%),rgba(255,255,255,.10) 0);display:grid;place-items:center}
+.tring>div{width:76%;aspect-ratio:1;border-radius:50%;background:#071230;display:grid;place-content:center;text-align:center;padding:6px}
+.tring b{font-size:clamp(26px,3vw,40px);font-weight:800;line-height:1;color:#fff}.tring span{font-size:11.5px;font-weight:700;color:#E2E9FF;line-height:1.25;margin-top:3px}
+.tmis{flex:1;min-width:0;display:grid;gap:4px}
+.tot .tmini{display:flex;align-items:baseline;gap:10px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:8px;padding:6px 6px;backdrop-filter:none}
+.tot .tmini:last-child{border-bottom:0}.tot .tmini:hover,.tot .tmini:focus-visible{background:rgba(79,220,255,.10);transform:none}
+.tot .tmini b{font-size:26px;color:#ff8fc9;min-width:2.2ch}.tot .tmini span{margin:0;font-size:13.5px}
+.ticos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tot .tico{text-align:center;padding:10px 6px;border-radius:14px;background:rgba(79,220,255,.07)}
+.tico svg{width:26px;height:26px;fill:none;stroke:var(--cyan);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 4px}
+.tot .tico b{font-size:28px;color:#fff}.tot .tico span{font-size:12px;margin-top:3px}
+@media(max-width:860px){.tot{grid-template-columns:1fr}.ta{grid-row:auto}.tb{flex-wrap:wrap}.ticos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:780px) and (min-width:861px){#p-tot .lead{display:none}.tg{padding:12px 16px}.ta{gap:4px}}
 .tot button{font:inherit;color:var(--txt);text-align:left;background:rgba(14,31,74,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:13px 15px;cursor:pointer;transition:border-color .15s,transform .15s}
 .tot button:hover,.tot button:focus-visible{border-color:var(--cyan);transform:translateY(-2px);outline:0}
 .tot b{display:block;font-size:clamp(28px,3.2vw,44px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--cyan)}
@@ -577,10 +602,10 @@ audio{width:100%;height:38px;margin-top:4px}
   <div class="bg dark" style="background-image:url(../produccion/img/s360.jpg)"></div>
   <div class="in">
     <div class="eyebrow">Los números, con nombre y apellido</div>
-    <h2>Todo lo que pasó, persona por persona</h2>
+    <h2>Todo lo que pasó, <span class="grad">persona por persona</span></h2>
     <p class="lead" style="max-width:760px">Toca una cifra para abrir su lista. Dentro, toca a cualquier médico para ver su ficha: quién es, quién lo invitó, a qué hora llegó y qué hizo.</p>
     <div class="tot" id="tot"></div>
-    <p class="note" id="totNote">Las cifras y los nombres se leen del sistema en el momento; no viven en esta página.</p>
+    <div class="totf"><p class="note" id="totNote">Las cifras y los nombres se leen del sistema en el momento; no viven en esta página.</p><img src="img/polar.svg" alt="Polar Multimedia"></div>
   </div>
 </section>
 
@@ -728,7 +753,16 @@ addEventListener('resize',()=>$$('.vis').forEach(visFit));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-app]');if(a)abrirApp(a.dataset.app)});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-app]')){e.preventDefault();abrirApp(e.target.dataset.app)}});
 /* ---------- Totales con detalle: todo se lee del sistema con la clave del equipo ---------- */
 const TOT=[['bol',131,'Boletos emitidos'],['in',97,'Llegaron al evento'],['no',34,'Con boleto que no llegaron'],['sin',56,'Confirmados sin registro'],['fue',23,'Con boleto, fuera de la lista'],['reto',72,'Jugaron el Reto PULSO'],['con',97,'Constancias enviadas'],['rep',43,'Representantes con médicos'],['for',13,'Médicos foráneos'],['hot',11,'Hospedados en el hotel'],['viv',11,'De Carnot en la vista en vivo']];
-$('#tot').innerHTML=TOT.map(t=>`<button data-tot="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></button>`).join('');
+const TN={};TOT.forEach(t=>TN[t[0]]=t[1]);
+const TICO={rep:'<path d="M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm8.5 0a3 3 0 1 0 0-6M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6m3-6c2.8 0 5 2.2 5 5"/>',for:'<path d="M10.5 13.5 3 11l1.5-2L11 10l5-5c1.5-1.5 4-1.5 4.5-.5s-.5 2.5-2 4l-5 5 1 6.5-2 1.5-2.5-7.5Zm0 0L7 17"/>',hot:'<path d="M3 19V6m0 9h18v4M3 12h11a4 4 0 0 1 4 4M7.5 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>',viv:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>'};
+function pintaTot(n){Object.assign(TN,n);const L=k=>TOT.find(t=>t[0]===k)[2],mx=Math.max(TN.bol,1),pc=Math.round(TN.in/mx*100);
+  const bar=(k,c)=>`<button class="tbar ${c}" data-tot="${k}"><span>${L(k)}</span><div><i style="width:${Math.max(8,Math.round(TN[k]/mx*100))}%"></i></div><b>${TN[k]}</b></button>`;
+  const mini=k=>`<button class="tmini" data-tot="${k}"><b>${TN[k]}</b><span>${L(k)}</span></button>`;
+  const ico=k=>`<button class="tico" data-tot="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${TICO[k]}</svg><b>${TN[k]}</b><span>${L(k)}</span></button>`;
+  $('#tot').innerHTML=`<div class="tg ta"><h3>El camino del médico</h3>${bar('bol','c1')}${bar('in','c2')}${bar('reto','c3')}${bar('con','c4')}</div>
+   <div class="tg tb"><div class="tring" style="--p:${pc}"><div><b>${pc}%</b><span>de los boletos llegó</span></div></div><div class="tmis"><h3>Los que no cerraron el camino</h3>${mini('no')}${mini('sin')}${mini('fue')}</div></div>
+   <div class="tg tc"><h3>Quién estuvo detrás</h3><div class="ticos">${ico('rep')}${ico('for')}${ico('hot')}${ico('viv')}</div></div>`}
+pintaTot({});
 let DAT=null;
 async function traerTodo(){if(DAT)return DAT;const post=a=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:a,idToken:'codigo:'+PIN,who:'Caso de éxito'}),redirect:'follow'}).then(r=>r.json());
   const [b,v,fb]=await Promise.all([post('blanca'),post('vero').catch(()=>null),fetch('https://jeopardycarnot-default-rtdb.firebaseio.com/retopulso/pulso26/big.json').then(r=>r.json()).catch(()=>null)]);
@@ -738,7 +772,7 @@ async function traerTodo(){if(DAT)return DAT;const post=a=>fetch(API,{method:'PO
   const byTid={};pl.forEach(x=>{if(x.tid)byTid[x.tid]=x});const byId={};b.asistencia.forEach(a=>byId[a.id]=a);
   DAT={b,v:(v&&v.success)?v:null,pl,byTid,byId};
   const n={bol:b.asistencia.length,in:b.asistencia.filter(a=>a.in).length,no:b.asistencia.filter(a=>!a.in).length,sin:(b.sinRegistro||[]).length,fue:(b.fueraDeLista||[]).length,reto:pl.length||72,con:b.asistencia.filter(a=>a.in).length,rep:DAT.v?DAT.v.byRep.length:43,for:(b.traslados||[]).length,hot:(b.rooming||[]).length,viv:(b.enLinea||[]).length};
-  $$('#tot button').forEach(x=>{const k=x.dataset.tot;if(n[k]!=null)x.querySelector('b').textContent=n[k]});return DAT}
+  pintaTot(n);return DAT}
 const nom=a=>((a.trato||'')+' '+a.name).trim();
 const EST={prog:'Programado',air:'En vuelo',delay:'Retrasado',land:'Aterrizó',pick:'Con el chofer',done:'Entregado',cancel:'Canceló'};
 function vista(k){const {b,v,pl,byTid,byId}=DAT,A=b.asistencia,pts=a=>byTid[a.id]?byTid[a.id].pts+' pts · lugar '+byTid[a.id].lugar:'No jugó',az=(x,y)=>x.name.localeCompare(y.name,'es');
