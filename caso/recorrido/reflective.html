@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reflective en 3D · PULSO by Lacteol</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#05070d;color:#e9f0fb;font:600 13px Manrope,system-ui,sans-serif;overflow:hidden}
+#r3d{position:absolute;inset:0;touch-action:none}#r3d canvas{width:100%!important;height:100%!important;display:block;cursor:grab}#r3d canvas:active{cursor:grabbing}
+.bar{position:absolute;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;pointer-events:none}.bar.t{top:8px}.bar.b{bottom:8px;justify-content:space-between;align-items:flex-end}
+.bar button{pointer-events:auto;font:800 12.5px Manrope,system-ui,sans-serif;color:#e9f0fb;background:rgba(10,20,48,.82);border:1px solid #2a3a6c;border-radius:999px;padding:7px 12px;cursor:pointer}
+.bar button:hover,.bar button:focus-visible{border-color:#46dcef;outline:0}.bar button[aria-pressed=true]{background:#46dcef;color:#06101e;border-color:#46dcef}
+.sep{width:1px;background:#2a3a6c;margin:2px 4px}.hint{background:rgba(5,7,13,.6);border-radius:8px;padding:4px 8px;color:#c9d6f2;font-size:12px}
+</style></head><body>
+<div id="r3d" role="img" aria-label="Modelo 3D de la Reflective room con los videos que se proyectaron en sus cuatro muros"></div>
+<div class="bar t"><button data-b="frio" aria-pressed="true">Break 1 · frío</button><button data-b="calor" aria-pressed="false">Break 2 · calor</button><span class="sep"></span><button data-v="entrada">Entrada</button><button data-v="a1">Hacia A1</button><button data-v="puertas">Puertas</button><button data-v="planta">Planta</button><button data-v="fuera">Exterior</button></div>
+<div class="bar b"><span class="hint">Arrastra para girar · rueda o pellizca para acercar</span></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script>
+<script>
+/* Reflective room de InSpace: caja de 8.11 × 4.16 m y 3.00 m de alto; cuatro tramos proyectados (B1, A2, B2, A1) sobre muros de espejo y piso negro brillante.
+   El video es el archivo cosido que se proyectó: 4626 px = B1 745 | A2 1472 | B2 745 | A1 1664. */
+(function(){
+const host=document.getElementById('r3d');if(!window.THREE)return;
+const L=8.11,D=4.16,H=3,hx=L/2,hz=D/2,V='../../produccion/vid/';
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputEncoding=THREE.sRGBEncoding;host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x05070d);
+const camera=new THREE.PerspectiveCamera(62,16/9,.05,80);camera.position.set(-3.2,1.6,1.5);camera.layers.enable(1);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.target.set(.6,1.4,-.3);controls.enableDamping=true;controls.minDistance=.4;controls.maxDistance=16;controls.update();
+scene.add(new THREE.AmbientLight(0xffffff,.35));
+const video=document.createElement('video');video.muted=true;video.loop=true;video.playsInline=true;video.preload='auto';video.crossOrigin='anonymous';
+const vt=new THREE.VideoTexture(video);vt.encoding=THREE.sRGBEncoding;vt.minFilter=vt.magFilter=THREE.LinearFilter;vt.generateMipmaps=false;
+const poster=new THREE.TextureLoader().load(V+'reflective_frio.jpg');poster.encoding=THREE.sRGBEncoding;
+const mat=new THREE.MeshBasicMaterial({map:poster});
+video.addEventListener('playing',()=>{mat.map=vt;mat.needsUpdate=true});
+function setBreak(k){mat.map=new THREE.TextureLoader().load(V+'reflective_'+k+'.jpg',t=>{t.encoding=THREE.sRGBEncoding});mat.needsUpdate=true;video.src=V+'reflective_'+k+'.mp4';video.play().catch(()=>{});
+ document.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===k))}
+const W=4626,seg={B1:[0,745],A2:[745,2217],B2:[2217,2962],A1:[2962,4626]};
+function panel(k,w){const g=new THREE.PlaneGeometry(w,H),u0=seg[k][0]/W,u1=seg[k][1]/W,uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,u0+uv.getX(i)*(u1-u0));return new THREE.Mesh(g,mat)}
+function mirror(w,h,c){return new THREE.Reflector(new THREE.PlaneGeometry(w,h),{textureWidth:1024,textureHeight:576,color:c||0x9aa3ad})}
+const back=mirror(L,H);back.position.set(0,H/2,-hz);scene.add(back);
+const front=mirror(L,H);front.position.set(0,H/2,hz);front.rotation.y=Math.PI;scene.add(front);
+const left=mirror(D,H);left.position.set(-hx,H/2,0);left.rotation.y=Math.PI/2;scene.add(left);
+const right=mirror(D,H);right.position.set(hx,H/2,0);right.rotation.y=-Math.PI/2;scene.add(right);
+const floor=mirror(L,D,0x3a3f48);floor.rotation.x=-Math.PI/2;scene.add(floor);
+const tint=new THREE.Mesh(new THREE.PlaneGeometry(L,D),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.45}));tint.rotation.x=-Math.PI/2;tint.position.y=.003;scene.add(tint);
+const ceil=new THREE.Mesh(new THREE.PlaneGeometry(L,D),new THREE.MeshBasicMaterial({color:0x0b0d12}));ceil.rotation.x=Math.PI/2;ceil.position.y=H;scene.add(ceil);
+const e=.012;
+const a2=panel('A2',3.68);a2.position.set(-hx+3.2+1.84,H/2,-hz+e);scene.add(a2);
+const a1=panel('A1',4.16);a1.rotation.y=Math.PI;a1.position.set(-hx+.5+2.08,H/2,hz-e);scene.add(a1);
+const b1=panel('B1',1.86);b1.rotation.y=Math.PI/2;b1.position.set(-hx+e,H/2,-hz+.3+.93);scene.add(b1);
+const b2=panel('B2',1.86);b2.rotation.y=-Math.PI/2;b2.position.set(hx-e,H/2,-hz+.25+.93);scene.add(b2);
+const DW=1,DH=2.2;
+function label(txt){const cv=document.createElement('canvas');cv.width=512;cv.height=128;const g=cv.getContext('2d');g.fillStyle='rgba(6,18,46,.85)';g.beginPath();if(g.roundRect)g.roundRect(4,20,504,88,44);else g.rect(4,20,504,88);g.fill();g.strokeStyle='#46dcef';g.lineWidth=4;g.stroke();
+ g.fillStyle='#fff';g.font='800 38px Manrope,system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,256,66);const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(1.3,.325,1);s.renderOrder=10;s.layers.set(1);return s}
+function door(txt){const g=new THREE.Group(),hole=new THREE.Mesh(new THREE.PlaneGeometry(DW,DH),new THREE.MeshBasicMaterial({color:0x03050a}));hole.position.y=DH/2;g.add(hole);
+ const fm=new THREE.MeshBasicMaterial({color:0x46dcef}),t=.05;[[t,DH+t,-DW/2-t/2,(DH+t)/2],[t,DH+t,DW/2+t/2,(DH+t)/2],[DW+2*t,t,0,DH+t/2]].forEach(([w,h,x,y])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),fm);m.position.set(x,y,.002);g.add(m)});
+ const l=label(txt);l.position.set(0,DH+.35,.05);g.add(l);return g}
+const dIn=door('Entrada · desde Room 1');dIn.position.set(hx-.65,0,-hz+e+.004);scene.add(dIn);
+const dOut=door('Salida · a Infinity');dOut.rotation.y=-Math.PI/2;dOut.position.set(hx-e-.004,0,hz-.75);scene.add(dOut);
+const body=new THREE.MeshBasicMaterial({color:0x12161f});[[1.3,-.2],[1.85,.15]].forEach(([x,z])=>{const g=new THREE.Group(),torso=new THREE.Mesh(new THREE.CylinderGeometry(.18,.2,1.45,16),body);torso.position.y=.73;const head=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),body);head.position.y=1.62;g.add(torso,head);g.position.set(x,0,z);scene.add(g)});
+const views={entrada:[[-3.2,1.6,1.5],[.6,1.4,-.3]],a1:[[1.2,1.6,-1.6],[-1.4,1.5,2]],planta:[[0,11,.01],[0,0,0]],puertas:[[-2.6,1.7,-.2],[3.4,1.2,.2]],fuera:[[-4.6,4.4,5.6],[0,1,0]]};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=views[b.dataset.v];camera.position.set(...v[0]);controls.target.set(...v[1]);ceil.visible=!/planta|fuera/.test(b.dataset.v);controls.update()});
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>setBreak(b.dataset.b));
+function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(host);resize();setBreak('frio');
+(function loop(){requestAnimationFrame(loop);if(document.hidden)return;controls.update();renderer.render(scene,camera)})();
+window.__r3d={camera,controls,views,video};
+})();
+</script></body></html>
