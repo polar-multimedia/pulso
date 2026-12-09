@@ -726,7 +726,7 @@ async function huella(x){const b=await crypto.subtle.digest('SHA-256',new TextEn
 async function traerLista(){if(LISTA)return LISTA;const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'blanca',idToken:'codigo:'+PIN,who:'Caso de éxito'}),redirect:'follow'});const j=await r.json();if(!j.success||!j.asistencia)throw 0;
   const L=[];for(const a of j.asistencia){const d=HD[await huella(a.name)];L.push({...a,dia:d===undefined?-1:d})}LISTA=L;return L}
 function cerrarDet(){$('#det').hidden=true;const v=$('#detIn video');if(v){v.pause();$('#detIn').innerHTML=''}}
-let VID_MESAS=false;fetch('img/montaje_mesas.mp4',{method:'HEAD'}).then(r=>{VID_MESAS=r.ok;if(r.ok&&APP==='sala')$('#vidMesas').hidden=false}).catch(()=>{});
+let VID_MESAS=false;/* el video de montaje de mesas vive ahora dentro de la sala, junto a Escena anterior y siguiente */
 $('#vidMesas').onclick=()=>{$('#detIn').innerHTML='<h3>Montaje de mesas</h3><video src="img/montaje_mesas.mp4" autoplay muted loop playsinline controls style="display:block;width:100%;max-height:70vh;border-radius:14px;background:#000"></video>';$('#det').hidden=false};
 const DEV0=$('#scr').innerHTML;const APPS={blanca:['Dirección Polar (B1)','../blanca/','cel'],vero:['Logística Polar (V1)','../vero/','cel'],sala:['Productor Polar (R1)','../sala/','ancho']};let APP='blanca';
 function ajustaDev(){const sc=$('#scr'),f=sc.querySelector('iframe');if(!f||!sc.classList.contains('ancho')){if(f){f.style.transform='';f.style.width=f.style.height=''}return}const w=sc.clientWidth,k=w/1240;f.style.width='1240px';f.style.height=Math.round(sc.clientHeight/k)+'px';f.style.transform='scale('+k+')'}

@@ -128,7 +128,7 @@ body.caso{padding-top:12px;padding-bottom:12px}
       </div>
       <div class="under">
         <div class="cams" id="cams"></div>
-        <div class="cams"><button class="pill" id="prevS">◀ Escena anterior</button><button class="pill" id="nextS">Escena siguiente ▶</button></div>
+        <div class="cams"><button class="pill" id="prevS">◀ Escena anterior</button><button class="pill" id="nextS">Escena siguiente ▶</button><button class="pill" id="vmBtn">▶ Ver video de montaje de mesas</button></div>
       </div>
     </section>
 
@@ -518,4 +518,6 @@ size();setScene(3);setCam("escenario");requestAnimationFrame(loop);
 window.__sala={S,setScene,setCam,setSrc,stepSlide,SC};
 </script>
 
+<div id="vmBox" hidden style="position:fixed;inset:0;z-index:60;background:rgba(2,6,16,.88);display:grid;place-items:center;padding:16px"><div style="position:relative;max-width:min(92vw,520px);max-height:92vh"><button id="vmX" aria-label="Cerrar el video" style="position:absolute;right:8px;top:8px;z-index:2;font:800 14px Manrope,system-ui,sans-serif;color:#fff;background:rgba(7,12,28,.85);border:1px solid #2a3a6c;border-radius:999px;padding:7px 13px;cursor:pointer">Cerrar ✕</button><video id="vmV" muted loop playsinline controls style="display:block;max-width:100%;max-height:90vh;border-radius:16px;background:#000"></video></div></div>
+<script>(function(){const b=document.getElementById("vmBox"),v=document.getElementById("vmV"),cerrar=()=>{v.pause();b.hidden=true};document.getElementById("vmBtn").onclick=()=>{if(!v.src)v.src="../caso/img/montaje_mesas.mp4";b.hidden=false;v.muted=true;v.play().catch(()=>{})};document.getElementById("vmX").onclick=cerrar;b.addEventListener("click",e=>{if(e.target===b)cerrar()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!b.hidden)cerrar()})})();</script>
 </body></html>
