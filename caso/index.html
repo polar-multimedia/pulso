@@ -184,6 +184,15 @@ audio{width:100%;height:38px;margin-top:4px}
 .regl b{display:block;font-size:15.5px;font-weight:800}.regl span{display:block;color:#E2E9FF;font-size:13px}
 .regf img{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:18px;background:#d9dadc;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .shot.regf figcaption{max-width:none}
+.rnote{margin:6px 0 0;max-width:520px;color:#E2E9FF;font-size:14.5px;font-weight:600;background:rgba(5,13,36,.6);border-radius:12px;padding:10px 12px}
+#rsteps{margin-left:0;justify-content:flex-start;flex-wrap:wrap;background:rgba(5,13,36,.72)}
+.rm{width:min(330px,86vw);margin:0 auto;display:grid;gap:9px;background:#0b1a44;border:6px solid #1b2f66;border-radius:30px;padding:22px 18px;box-shadow:0 30px 80px rgba(0,0,0,.55);text-align:left}
+.rm small{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.rm h3{margin:0;font-size:18px;font-weight:800}.rm p{margin:0;font-size:12.5px;line-height:1.45;color:#cfe0ff;font-weight:600}
+.rm .nm{text-align:center;font-size:21px;line-height:1.25}.rm i{text-align:center;font-style:normal;opacity:.7;font-weight:600;font-size:13px}
+.rm label{display:grid;gap:4px;font-size:11.5px;font-weight:700;color:#cfe0ff;min-width:0}.rm .f{display:block;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:#fff;font-weight:700;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rm .g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.rm em{font-style:normal;color:#7ee0a5;font-weight:800;font-size:12.5px}
+.rm .bt{display:block;text-align:center;background:var(--cyan);color:#050D24;font-weight:800;border-radius:999px;padding:12px;font-size:14.5px;margin-top:4px}.rm u{text-align:center;text-decoration:underline;color:#cfe0ff;font-size:13px;font-weight:700}
+@media(max-height:780px){#p-reto .big{font-size:clamp(48px,9vh,90px)}.rm{padding:16px 16px;gap:7px}}
 .axis{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700;margin-top:8px}
 
 /* Mundos */
@@ -459,8 +468,16 @@ audio{width:100%;height:38px;margin-top:4px}
       <h2>médicos jugando al mismo tiempo</h2>
       <p class="lead">Casos clínicos, 20 segundos por pregunta y más puntos a quien responde más rápido. Se jugaron dos casos y diez preguntas.</p>
       <span class="pill">50 jugadores con puntos</span><span class="pill">Mejor puntaje: 6,956</span><span class="pill">3 becas CONAPEME 2027</span>
+      <p class="rnote">Antes de jugar, el sistema reconocía a cada médico y le mostraba sus datos para confirmarlos o corregirlos. De ahí salió su constancia, y la base de médicos quedó actualizada, con cédula profesional.</p>
+      <div class="seg" id="rsteps" style="margin:10px 0 0"><button class="on" data-s="qr">1 · Escanea el QR</button><button data-s="es">2 · «¿Es usted?»</button><button data-s="dat">3 · Confirma sus datos</button></div>
     </div>
-    <div class="qr">
+    <div class="rmock" id="rmEs" hidden><div class="rm"><small>Reto PULSO</small><h3 style="text-align:center">¿Es usted?</h3><b class="nm">Dra. Ana Sofía Ramírez Ortega</b><i>correo@ejemplo.com</i><span class="bt">Sí, entrar al Reto</span><u>Corregir mis datos</u><u>No soy Ana Sofía</u></div><p class="note" style="text-align:center;margin:10px auto 0">Pantalla del médico, con datos de ejemplo.</p></div>
+    <div class="rmock" id="rmDat" hidden><div class="rm"><small>Reto PULSO</small><h3>Confirme sus datos</h3><p>Revíselos antes de jugar: con ellos se asigna la beca y se emite su constancia. Si algo está mal, corríjalo aquí.</p>
+      <label>Nombre completo (así sale en su constancia)<span class="f">Ana Sofía Ramírez Ortega</span></label><label>Correo electrónico<span class="f">correo@ejemplo.com</span></label>
+      <div class="g2"><label>Trato<span class="f">Dra.</span></label><label>Especialidad<span class="f">Pediatría</span></label></div>
+      <div class="g2"><label>Celular<span class="f">55 0000 0000</span></label><label>Cédula profesional<span class="f">0000000</span></label></div>
+      <em>✓ Aviso de privacidad aceptado</em><span class="bt">Guardar y entrar al Reto</span></div><p class="note" style="text-align:center;margin:10px auto 0">Pantalla del médico, con datos de ejemplo.</p></div>
+    <div class="qr" id="rmQr">
       <div class="code" id="qrReto"></div>
       <div>
         <p>Vívelo ahora: este es el mismo QR que estuvo en los muros.</p>
@@ -796,6 +813,7 @@ async function cargarReps(){
 /* en pruebas: abierta, sin inicio de sesión. Para volver a pedir Google, cambiar esta línea por iniciar(); */
 fetch('../config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{API=c.appsScriptUrl}).catch(()=>{});abrir();$('#repBtn').hidden=true;
 $('#regl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#regl button').forEach(x=>x.classList.toggle('on',x===b));$('#regImg').src='img/regalo_'+b.dataset.i+'.jpg';$('#regImg').alt=b.dataset.i==='tarjeta'?'Tres versiones de la tarjeta: Lacteol fort agradece su tiempo y su compromiso':b.dataset.i==='componentes'?'Caja abierta, difusor negro con control remoto, frascos de aceites y listón Lacteol fort':'Caja negra de regalo con moño de listón blanco impreso con la marca Lacteol fort';$('#regCap').textContent=b.dataset.c});['componentes','tarjeta'].forEach(v=>{new Image().src='img/regalo_'+v+'.jpg'});
+$('#rsteps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#rsteps button').forEach(x=>x.classList.toggle('on',x===b));$('#rmQr').hidden=b.dataset.s!=='qr';$('#rmEs').hidden=b.dataset.s!=='es';$('#rmDat').hidden=b.dataset.s!=='dat'});
 $('#vseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#vseg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#vimg').src='img/consola_'+b.dataset.v+'.jpg';$('#vcap').textContent=b.dataset.c;$('#vph').scrollTop=0});['tierra','hotel'].forEach(v=>{new Image().src='img/consola_'+v+'.jpg'});
 </script>
 </body>
