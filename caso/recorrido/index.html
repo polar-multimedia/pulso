@@ -90,7 +90,9 @@ const STOPS=[
  {id:'a-dragon',n:'B',kind:'pausa',name:'Dragon',eb:'Breaks · LED volumétrico',ti:'Dragon: cajas, logos y una flor de luz en 3D',tx:'LED volumétrico de 2 × 2 × 3 m. Loop de 64 s en ocho momentos: las cajas de Lacteol fort y Lact1, sus logos, la flor de luz y Carnot.',
   o:[vid(V+'dragon_frio.mp4',V+'dragon_frio.jpg','Break 1 · frío','El loop en la sala, versión frío.'),vid(V+'dragon_calor.mp4',V+'dragon_calor.jpg','Break 2 · calor','El loop en la sala, versión calor.'),{sep:'Versión anterior'},vid(M+'dragon_sala.mp4',M+'dragon_sala.jpg','Primera propuesta','La flor de luz y los logotipos, como se le presentó a Carnot.')]},
  {id:'a-reflective',n:'B',kind:'pausa',name:'Reflective',eb:'Breaks · espejos',ti:'Reflective: ¿por qué Lacteol fort?',tx:'Cuatro muros proyectados entre espejos. Los cuatro mensajes clave se reparten dos por break, con el logo arriba; el texto se queda quieto mientras se lee.',
-  o:[vid(V+'reflective_frio.mp4',V+'reflective_frio.jpg','Break 1 · frío','Los cuatro muros cosidos: «El aliado ideal» y «Seguridad respaldada».'),vid(V+'reflective_calor.mp4',V+'reflective_calor.jpg','Break 2 · calor','Los cuatro muros cosidos: «Acción rápida» y «Natural y amigable».'),img('reflective','El cuarto','Render del cuarto con sus espejos.'),{sep:'Cómo quedó'},vidp(M+'reflective_real_frio.mp4',M+'reflective_real_frio.jpg','Break 1 · frío','La Reflective en la versión de frío: los muros con «¿Por qué Lacteol fort?» y las flores bajo la nieve.'),vidp(M+'reflective_real_calor.mp4',M+'reflective_real_calor.jpg','Break 2 · calor','La Reflective con invitados dentro, en la versión de calor; el mensaje se refleja en los espejos.')]},
+  o:[vid(V+'reflective_frio.mp4',V+'reflective_frio.jpg','Break 1 · frío','Los cuatro muros cosidos: «El aliado ideal» y «Seguridad respaldada».'),vid(V+'reflective_calor.mp4',V+'reflective_calor.jpg','Break 2 · calor','Los cuatro muros cosidos: «Acción rápida» y «Natural y amigable».'),img('reflective','El cuarto','Render del cuarto con sus espejos.'),{sep:'Cómo quedó'},vidp(M+'reflective_real_frio.mp4',M+'reflective_real_frio.jpg','Break 1 · frío','La Reflective en el primer break, en la versión de frío.'),vidp(M+'reflective_real_calor.mp4',M+'reflective_real_calor.jpg','Break 2 · calor','La Reflective con invitados dentro, en la versión de calor; el mensaje se refleja en los espejos.')]},
+ {id:'a-tour',nomap:1,n:'▶',kind:'pausa',name:'Recorrido',eb:'Breaks · el circuito completo',ti:'De la Reflective a la Infinity y de vuelta a la Sala 360',tx:'Un solo recorrido, grabado en el break: sales de la Reflective, cruzas la Infinity y terminas en la puerta de la Sala 360.',
+  o:[vidp(M+'tour_breaks.mp4',M+'tour_breaks.jpg','El recorrido','40 segundos caminando el circuito de los breaks, como lo vivió el invitado.')]},
  {id:'a-room1',n:'B',kind:'pausa',name:'Room 1',eb:'Breaks · lounge',ti:'Room 1: la sala para descansar los ojos',tx:'La única sala sin pantallas. Alfombra, salas lounge con mesitas, flores y luz indirecta hacia los muros.',
   o:[img('room1','El lounge','Salas, flores y luz indirecta.')]}
 ];
@@ -103,7 +105,7 @@ function select(i,fly){cur=(i+STOPS.length)%STOPS.length;const s=STOPS[cur];$('#
  $('#opts').innerHTML=s.o.map((o,k)=>o.sep?`<small>${o.sep}</small>`:`<button data-k="${k}">${o.v?'▶ ':''}${o.t}</button>`).join('');$('#opts').style.display=s.o.length>1?'':'none';
  $('#cta').hidden=!s.cta;$('#cnt').textContent=(cur+1)+' / '+STOPS.length;showOpt(s.o.findIndex(o=>!o.sep));
  document.querySelectorAll('.hot').forEach(h=>h.classList.toggle('on',h.dataset.area===s.id));if(window.__holoSetActive)window.__holoSetActive(s.id,fly)}
-$('#holo-labels').innerHTML=STOPS.map((s,i)=>`<button class="hot ${s.kind==='pausa'?'pausa':s.kind==='destino'?'destino':''}" data-area="${s.id}" data-i="${i}"><b>${s.n}</b><span>${s.name}</span></button>`).join('');
+$('#holo-labels').innerHTML=STOPS.map((s,i)=>s.nomap?'':`<button class="hot ${s.kind==='pausa'?'pausa':s.kind==='destino'?'destino':''}" data-area="${s.id}" data-i="${i}"><b>${s.n}</b><span>${s.name}</span></button>`).join('');
 $('#holo-labels').addEventListener('click',e=>{const h=e.target.closest('.hot');if(h)select(+h.dataset.i,true)});
 $('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showOpt(+b.dataset.k)});
 $('#next').onclick=()=>select(cur+1,true);$('#prev').onclick=()=>select(cur-1,true);
@@ -152,7 +154,7 @@ addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='PageDown'){e.pre
   const dots=dot(6,.16,0xbff6ff),pdots=dot(5,.13,0xffc8a8);
   const labels={};document.querySelectorAll('#holo-labels .hot').forEach(l=>labels[l.dataset.area]=l);
   let active=STOPS[0].id;
-  window.__holoSetActive=function(id,go){active=id;if(go&&byId[id]){controls.autoRotate=false;const c=byId[id].center.clone().add(group.position);c.y=0;const big=id==='a-sala360';
+  window.__holoSetActive=function(id,go){active=id;if(go&&!byId[id]){fly={t:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:HOME[0].clone(),t1:HOME[1].clone()};controls.autoRotate=false}if(go&&byId[id]){controls.autoRotate=false;const c=byId[id].center.clone().add(group.position);c.y=0;const big=id==='a-sala360';
     fly={t:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:c.clone().add(new THREE.Vector3(big?-5:-4,big?27:21,big?32:25)),t1:c}}};
   const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null;const el=renderer.domElement;
   el.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];controls.autoRotate=false;fly=null});
