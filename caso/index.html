@@ -564,8 +564,8 @@ function go(i){
   if(i!==cur&&+S[i].dataset.steps)paso(S[i],0);
   if(i!==cur){S[cur].querySelectorAll('video,audio').forEach(m=>m.pause());S[cur].querySelectorAll('.phone.live').forEach(ph=>{if(ph._cover)ph.innerHTML=ph._cover})}
   if(i!==cur){const d=S[cur].querySelector('#scr');if(d){d.innerHTML=DEV0}const n=S[i].querySelector('#scr');if(n)setTimeout(()=>{if(S[cur].contains(n))abrirApp(APP,true)},350)}
-  {const rb=S[i].querySelector('#recBox');if(rb&&!rb.firstChild)rb.innerHTML='<iframe src="recorrido/" title="El recorrido del invitado" allow="autoplay; fullscreen"></iframe>';if(i!==cur){const o=S[cur].querySelector('#recBox');if(o)o.innerHTML=''}}
-  {const sb=S[i].querySelector('#salaBox');if(sb&&!sb.firstChild)sb.innerHTML='<iframe src="../sala/?modo=caso" title="Sala 360 de PULSO en 3D" allow="fullscreen"></iframe>'}
+  {const rb=S[i].querySelector('#recBox');if(rb&&!rb.firstChild)rb.innerHTML='<iframe src="recorrido/?v='+Date.now()+'" title="El recorrido del invitado" allow="autoplay; fullscreen"></iframe>';if(i!==cur){const o=S[cur].querySelector('#recBox');if(o)o.innerHTML=''}}
+  {const sb=S[i].querySelector('#salaBox');if(sb&&!sb.firstChild)sb.innerHTML='<iframe src="../sala/?modo=caso&v='+Date.now()+'" title="Sala 360 de PULSO en 3D" allow="fullscreen"></iframe>'}
   cur=i;
   $('#cnt').textContent=(i+1)+' / '+S.length;$('#bar').style.width=((i+1)/S.length*100)+'%';
   const c=S[i].dataset.c;$('#chap').textContent=c;
