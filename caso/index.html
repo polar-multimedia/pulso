@@ -178,6 +178,12 @@ audio{width:100%;height:38px;margin-top:4px}
 #det .ficha div{background:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 #det .ficha small{display:block;color:var(--cyan);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
 #det .ficha b{display:block;font-size:16px}#det .ficha span{display:block;color:#E2E9FF;font-size:13.5px}
+.regl{display:grid;gap:7px;max-width:520px}
+.regl button{font:inherit;color:var(--txt);text-align:left;background:rgba(14,31,74,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer}
+.regl button:hover,.regl button:focus-visible{border-color:var(--cyan);outline:0}.regl button.on{border-color:var(--cyan);background:rgba(79,220,255,.14)}
+.regl b{display:block;font-size:15.5px;font-weight:800}.regl span{display:block;color:#E2E9FF;font-size:13px}
+.regf img{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:18px;background:#d9dadc;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.shot.regf figcaption{max-width:none}
 .axis{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700;margin-top:8px}
 
 /* Mundos */
@@ -483,6 +489,25 @@ audio{width:100%;height:38px;margin-top:4px}
   </div>
 </section>
 
+<section class="s" data-c="Después" id="p-reg">
+  <div class="bg dark" style="background-image:url(../produccion/img/cena.jpg)"></div>
+  <div class="in two">
+    <div>
+      <div class="eyebrow">Al salir · el regalo</div>
+      <h2>El regalo continúa la identidad del evento</h2>
+      <p class="lead">Un kit por médico, entregado a la salida y separado del registro. Toca cada elemento para verlo.</p>
+      <div class="regl" id="regl">
+        <button class="on" data-i="armado" data-c="Regalo armado · visual de la propuesta"><b>Caja negra con listón de marca</b><span>Dos piezas, acabado brillante · 25.4 × 25.4 × 20.3 cm</span></button>
+        <button data-i="componentes" data-c="Componentes · visual de la propuesta"><b>Difusor negro con control</b><span>Referencia de 17 × 17 × 17 cm</span></button>
+        <button data-i="componentes" data-c="Componentes · visual de la propuesta"><b>Set de aceites</b><span>Va dentro de la caja, junto al difusor</span></button>
+        <button data-i="componentes" data-c="Componentes · visual de la propuesta"><b>Listón blanco impreso</b><span>Con la marca Lacteol fort</span></button>
+        <button data-i="tarjeta" data-c="Tarjeta de agradecimiento · las tres versiones del 24 de noviembre"><b>Tarjeta de agradecimiento</b><span>«Que el ritmo de PULSO lo acompañe en su consulta» · media carta</span></button>
+      </div>
+    </div>
+    <figure class="shot regf"><img id="regImg" src="img/regalo_armado.jpg" alt="Caja negra de regalo con moño de listón blanco impreso con la marca Lacteol fort"><figcaption id="regCap">Regalo armado · visual de la propuesta</figcaption></figure>
+  </div>
+</section>
+
 <section class="s" data-c="Después" id="p-vid">
   <div class="bg dark" style="background-image:url(../memoria/poster.jpg)"></div>
   <div class="in two">
@@ -770,6 +795,7 @@ async function cargarReps(){
 }
 /* en pruebas: abierta, sin inicio de sesión. Para volver a pedir Google, cambiar esta línea por iniciar(); */
 fetch('../config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{API=c.appsScriptUrl}).catch(()=>{});abrir();$('#repBtn').hidden=true;
+$('#regl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#regl button').forEach(x=>x.classList.toggle('on',x===b));$('#regImg').src='img/regalo_'+b.dataset.i+'.jpg';$('#regImg').alt=b.dataset.i==='tarjeta'?'Tres versiones de la tarjeta: Lacteol fort agradece su tiempo y su compromiso':b.dataset.i==='componentes'?'Caja abierta, difusor negro con control remoto, frascos de aceites y listón Lacteol fort':'Caja negra de regalo con moño de listón blanco impreso con la marca Lacteol fort';$('#regCap').textContent=b.dataset.c});['componentes','tarjeta'].forEach(v=>{new Image().src='img/regalo_'+v+'.jpg'});
 $('#vseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#vseg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#vimg').src='img/consola_'+b.dataset.v+'.jpg';$('#vcap').textContent=b.dataset.c;$('#vph').scrollTop=0});['tierra','hotel'].forEach(v=>{new Image().src='img/consola_'+v+'.jpg'});
 </script>
 </body>
