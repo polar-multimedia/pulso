@@ -165,7 +165,7 @@ body.caso{padding-top:12px;padding-bottom:12px}
 <script>
 /* ================== Datos ================== */
 const A="a/";
-const DECKS={mendoza:{n:54,who:"Dra. Mendoza"},otero:{n:48,who:"Dr. Otero"},abreu:{n:28,who:"Dra. Abreu"},vazquez:{n:33,who:"Dr. Vázquez Frías"},panel:{n:7,who:"Panel"},chavez:{n:53,who:"Dr. Chávez"},reto:{n:17,who:"Reto PULSO"}};
+const DECKS={mendoza:{n:54,who:"Dra. Mendoza"},otero:{n:48,who:"Dr. Otero"},abreu:{n:28,who:"Dra. Abreu"},vazquez:{n:33,who:"Dr. Vázquez Frías"},panel:{n:7,who:"Panel"},chavez:{n:53,who:"Dr. Chávez"},reto:{n:19,who:"Reto PULSO"}};
 const PER=48,COLS=6;
 const RING_DARK="#081634";
 const deck=(id,label)=>({t:"deck",id,label:label||`Láminas · ${DECKS[id].who}`,ring:(id==="mendoza"||id==="vazquez")?RING_DARK:null});
@@ -185,7 +185,7 @@ const SC=[
  {id:"e09",code:"E09",h:"19:10",name:"La Orilla",block:"Dr. José Antonio Chávez",dur:"Muro 3: 35 min con reloj · muros 1, 2 y 4 en loop",floor:"shore",accent:"#FFB36B",light:{s:34,m:40,c:"calida",fx:"fija"},items:[cort(8,"Dr. Chávez"),deck("chavez")],def:1,atril:1},
  {id:"e10",code:"E10",h:"19:55",name:"Intro holográfica",block:"Apertura Reto PULSO",dur:"4 muros en loop de 60 s",floor:"holo",accent:"#5AE6FF",light:{s:50,m:65,c:"mundo",fx:"pulso"},items:[reto(0,1,"Señal del Reto")],def:0},
  ...["Valentina","Tomás","Mateo","Camila","Daniela"].map((p,i)=>({id:"e1"+(i+1),code:"E1"+(i+1),h:i?"":"19:57",name:`Caso ${i+1} · ${p}`,block:"Reto PULSO",dur:"4 muros en loop de 60 s",floor:"holo",accent:"#5AE6FF",light:{s:52,m:95,c:"mundo",fx:"respira"},items:[reto(1+i*3,3,"Señal del Reto")],def:0})),
- {id:"e16",code:"E16",h:"20:35",name:"Ganadores",block:"Cierre del Reto PULSO",dur:"4 muros en loop de 60 s",floor:"holo",accent:"#C0D015",light:{s:60,m:80,c:"mundo",fx:"recorrido"},items:[reto(16,1,"Señal del Reto")],def:0},
+ {id:"e16",code:"E16",h:"20:35",name:"Ganadores",block:"Cierre del Reto PULSO",dur:"4 muros en loop de 60 s",floor:"holo",accent:"#C0D015",light:{s:60,m:80,c:"mundo",fx:"recorrido"},items:[reto(16,3,"Señal del Reto · 3.º, 2.º y 1.er lugar")],def:0},
  {id:"e17",code:"E17",h:"20:40",name:"Terraza París",block:"Cena",dur:"4 muros en loop",floor:"cobble",accent:"#FFC98F",light:{s:40,m:78,c:"calida",fx:"fija"},items:[]},
 ];
 const LCOL={calida:["Cálida","#FFD3A0"],neutra:["Neutra","#FFFFFF"],fria:["Fría","#BFE4FF"],mundo:["Del mundo",null]};
@@ -411,7 +411,7 @@ let fadeT=0;
 
 /* ================== Ventana en vivo ================== */
 const sheets={};const wv=document.createElement("video");wv.muted=true;wv.loop=true;wv.playsInline=true;wv.preload="auto";
-function sheet(id,k){const key=id+"_"+k;if(!sheets[key]){const im=new Image();im.onload=()=>{im.ok=1;drawWin()};im.src=`${A}${key}.jpg`+(id==="reto"?"?v=2":"");sheets[key]=im}return sheets[key]}
+function sheet(id,k){const key=id+"_"+k;if(!sheets[key]){const im=new Image();im.onload=()=>{im.ok=1;drawWin()};im.src=`${A}${key}.jpg`+(id==="reto"?"?v=3":"");sheets[key]=im}return sheets[key]}
 function slideCount(it){return it.t==="deck"?(it.n||DECKS[it.id].n):1}
 function slideKey(it){return cur().id+":"+(it.id||it.label)}
 function drawWin(){const it=curItem(),c=wx;if(!it)return;
