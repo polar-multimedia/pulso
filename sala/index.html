@@ -201,7 +201,7 @@ const TABLES=[];(()=>{const rows=[[1.9,[5,15,18.1]],[4.9,[1.9,5,8.1,11.9,15,18.1
 
 /* ================== Estado ================== */
 const S={sc:0,src:-1,slide:{},walls:[1,1,1,1],sala:.5,mesa:.5,col:"calida",fx:"fija",hi:new Set(),
- layers:{mesas:1,sillas:1,gente:1,anillos:1,piso:1,haces:1,escenario:1,sillones:0,atril:0,mov:1},cam:"escenario"};
+ layers:{mesas:1,sillas:1,gente:0,anillos:1,piso:1,haces:1,escenario:1,sillones:0,atril:0,mov:1},cam:"escenario"};
 const $=s=>document.querySelector(s);
 const cur=()=>SC[S.sc];
 const curItem=()=>S.src>=0?cur().items[S.src]:null;
@@ -454,7 +454,7 @@ function applyCam(){if(Vt){const f=.14,l=(a,b)=>a+(b-a)*f;V.yaw=l(V.yaw,Vt.yaw);
 
 /* ================== UI ================== */
 function setScene(i,keep){S.sc=(i+SC.length)%SC.length;const sc=cur();
- if(!keep){S.sala=sc.light.s/100;S.mesa=sc.light.m/100;S.col=sc.light.c;S.fx=sc.light.fx;S.layers.sillones=sc.sillones?1:0;S.layers.atril=sc.atril?1:0;S.layers.gente=sc.montaje?0:1;S.layers.anillos=1;S.hi.clear()}
+ if(!keep){S.sala=sc.light.s/100;S.mesa=sc.light.m/100;S.col=sc.light.c;S.fx=sc.light.fx;S.layers.anillos=1;S.hi.clear()}
  loadScene();setSrc(sc.items.length?(sc.def||0):-1)}
 function ui(){const sc=cur(),it=curItem();
  $("#esc").innerHTML=SC.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===S.sc}"><span class="c">${s.code}<i>${s.h||"·"}</i></span><b>${s.name}</b><span>${s.block}</span></button>`).join("");
