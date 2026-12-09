@@ -41,8 +41,14 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,34px);font-weight:800;line-height:1
 .opts button:hover{border-color:var(--cyan)}
 .opts button.on{background:var(--cyan);color:#04122e;border-color:var(--cyan)}
 .cap{font-size:13px!important;color:var(--muted)!important;min-height:2.9em}
+.card.port{display:grid;grid-template-columns:auto minmax(0,1fr);grid-auto-rows:min-content;column-gap:clamp(12px,1.6vw,20px);row-gap:10px;align-content:start;overflow-y:auto;scrollbar-width:thin}
+.card.port>*{grid-column:2;min-width:0}
+.card.port .media{grid-column:1;grid-row:1/span 8;flex:none;height:calc(100vh - 2*clamp(14px,3vh,30px) - 2*clamp(14px,2vw,22px) - 6px);min-height:0;aspect-ratio:9/16;align-self:start;position:sticky;top:0}
+.card.port h2{font-size:clamp(17px,1.6vw,22px)}
+.card.port .media video,.card.port .media img{object-fit:cover}
+.card.port .cta{justify-self:start}
 .cta{align-self:flex-start;background:var(--lime);color:#0b1430;border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer}
-@media(max-width:900px){body{overflow:auto}.app{grid-template-columns:1fr;height:auto}.map{height:62vh}.side{padding:12px 16px 90px}.media{flex:none;aspect-ratio:16/9}.head{max-width:90%}}
+@media(max-width:900px){.card.port{display:flex;overflow:visible}.card.port .media{position:relative;height:auto;width:min(100%,360px);align-self:center;aspect-ratio:9/16}body{overflow:auto}.app{grid-template-columns:1fr;height:auto}.map{height:62vh}.side{padding:12px 16px 90px}.media{flex:none;aspect-ratio:16/9}.head{max-width:90%}}
 </style></head><body>
 <div class="app">
   <div class="map">
@@ -64,7 +70,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,34px);font-weight:800;line-height:1
 <script>
 const I='../../produccion/img/',V='../../produccion/vid/',M='m/';
 const img=(f,t,c)=>({t,c,src:I+f+'.jpg'});
-const vid=(src,poster,t,c)=>({t,c,src,poster,v:1});
+const vid=(src,poster,t,c)=>({t,c,src,poster,v:1});const vidp=(src,poster,t,c)=>({t,c,src,poster,v:1,p:1});
 const STOPS=[
  {id:'a-calle',n:'1',kind:'ruta',name:'Calle',eb:'Llegada · 14:00',ti:'Flags, alfombra y valet en la banqueta',tx:'La fachada de InSpace en Pestalozzi 35: dos flags a los lados de la puerta, alfombra azul sobre la banqueta y valet en la calle. De noche se enciende la iluminación para la salida.',
   o:[img('calle_dia','De día · llegada','Así recibe a las 14:00, con los flags de pluma.'),img('calle_noche','De noche · salida','A las 22:40 despide con la fachada iluminada.'),img('flags','Los flags','Flags de pluma de 75 × 280 cm, versiones A y B.')]},
@@ -75,11 +81,11 @@ const STOPS=[
  {id:'a-servicio',n:'4',kind:'servicio',name:'Pasillo y bar',eb:'Camino a la sala',ti:'El pasillo de los baños y las arañas del bar',tx:'El invitado cruza por el pasillo de los baños hasta la puerta de la Sala 360. Dos arañas de 3.00 × 2.40 m tapan el emplatado del bar y dejan un paso oculto para meseros.',
   o:[img('aranas_render','El recorrido','Baños y luego las dos arañas, escalonadas.'),img('arte_arana1','Araña 1','Arte de 3000 × 2400 mm.'),img('arte_arana2','Araña 2','Arte de 3960 × 2400 mm.'),img('espejo','Espejos del baño','Dos electrostáticos de 30 cm en cada espejo.')]},
  {id:'a-sala360',n:'5',kind:'destino',name:'Sala 360',eb:'Comida, ponencias, Reto y cena',ti:'La Sala 360: 17 escenas en cuatro muros y el piso',tx:'Aquí pasa la tarde: comida, seis ponencias, el Reto PULSO y la cena. 19 mesas de 8 con pasillo central y el escenario en el muro largo.',cta:1,
-  o:[vid(M+'sala_prueba.mp4',M+'sala_prueba.jpg','Mediciones exactas','La sala vacía con la retícula de medición proyectada: cada muro con su tamaño en pixeles y el borde del archivo.'),vid(M+'sala_real.mp4',M+'sala_real.jpg','La sala','La sala el día del evento, con los médicos en sus mesas y los muros proyectados.'),vid(M+'escenario_real.mp4',M+'escenario_real.jpg','El escenario','El muro del escenario durante una ponencia: la lámina en la ventana en vivo, sobre la escena de El Arrecife.'),vid(M+'reto_real.mp4',M+'reto_real.jpg','El Reto','El Reto PULSO en la sala: el caso 2, Tomás, con el motivo de consulta proyectado en los muros.'),vid(M+'cena_real.mp4',M+'cena_real.jpg','La cena','La cena en la terraza de París, con los médicos en sus mesas.')]},
+  o:[vidp(M+'sala_prueba.mp4',M+'sala_prueba.jpg','Mediciones exactas','La sala vacía con la retícula de medición proyectada: cada muro con su tamaño en pixeles y el borde del archivo.'),vidp(M+'sala_real.mp4',M+'sala_real.jpg','La sala','La sala el día del evento, con los médicos en sus mesas y los muros proyectados.'),vidp(M+'escenario_real.mp4',M+'escenario_real.jpg','El escenario','El muro del escenario durante una ponencia: la lámina en la ventana en vivo, sobre la escena de El Arrecife.'),vidp(M+'reto_real.mp4',M+'reto_real.jpg','El Reto','El Reto PULSO en la sala: el caso 2, Tomás, con el motivo de consulta proyectado en los muros.'),vidp(M+'cena_real.mp4',M+'cena_real.jpg','La cena','La cena en la terraza de París, con los médicos en sus mesas.')]},
  {id:'a-infinity',n:'B',kind:'pausa',name:'Infinity',eb:'Breaks · primera sala al salir',ti:'Infinity: un caleidoscopio distinto en cada break',tx:'Muro LED de 1920 × 1920 multiplicado por espejos. Dos loops de 64 s, uno de frío y otro de calor, para que en el segundo break quisieran volver a salir.',
   o:[vid(V+'infinity_frio.mp4',V+'infinity_frio.jpg','Break 1 · frío','Lo que se proyectó en el primer break: flores de hielo y los mensajes al centro.'),vid(V+'infinity_calor.mp4',V+'infinity_calor.jpg','Break 2 · calor','Lo que se proyectó en el segundo break: flores al sol.'),
    {sep:'Opciones que vio Carnot, montadas en la sala'},
-   vid(M+'infinity_sala1.mp4',M+'infinity_sala1.jpg','1 · Mandala sereno','Anillos de flores girando en sentidos opuestos, con Lacteol fort al centro.'),vid(M+'infinity_sala2.mp4',M+'infinity_sala2.jpg','2 · Túnel de flores','Las flores se lanzan hacia el visitante; el fondo cambia de color.'),vid(M+'infinity_sala3.mp4',M+'infinity_sala3.jpg','3 · Flor-intestino con mensajes','Ocho flores-intestino en caleidoscopio y los cuatro mensajes clave al centro.'),vid(M+'infinity_sala4.mp4',M+'infinity_sala4.jpg','4 · Túnel flor-intestino','Anillos que viajan hacia el visitante; al centro alternan Lacteol fort y PULSO.')]},
+   vid(M+'infinity_sala1.mp4',M+'infinity_sala1.jpg','1 · Mandala sereno','Anillos de flores girando en sentidos opuestos, con Lacteol fort al centro.'),vid(M+'infinity_sala2.mp4',M+'infinity_sala2.jpg','2 · Túnel de flores','Las flores se lanzan hacia el visitante; el fondo cambia de color.'),vid(M+'infinity_sala3.mp4',M+'infinity_sala3.jpg','3 · Flor-intestino con mensajes','Ocho flores-intestino en caleidoscopio y los cuatro mensajes clave al centro.'),vid(M+'infinity_sala4.mp4',M+'infinity_sala4.jpg','4 · Túnel flor-intestino','Anillos que viajan hacia el visitante; al centro alternan Lacteol fort y PULSO.'),{sep:'El día del evento'},vidp(M+'infinity_real.mp4',M+'infinity_real.jpg','Cómo quedó','La Infinity en el break de calor, con los invitados dentro del caleidoscopio.')]},
  {id:'a-dragon',n:'B',kind:'pausa',name:'Dragon',eb:'Breaks · LED volumétrico',ti:'Dragon: cajas, logos y una flor de luz en 3D',tx:'LED volumétrico de 2 × 2 × 3 m. Loop de 64 s en ocho momentos: las cajas de Lacteol fort y Lact1, sus logos, la flor de luz y Carnot.',
   o:[vid(V+'dragon_frio.mp4',V+'dragon_frio.jpg','Break 1 · frío','El loop en la sala, versión frío.'),vid(V+'dragon_calor.mp4',V+'dragon_calor.jpg','Break 2 · calor','El loop en la sala, versión calor.'),{sep:'Versión anterior'},vid(M+'dragon_sala.mp4',M+'dragon_sala.jpg','Primera propuesta','La flor de luz y los logotipos, como se le presentó a Carnot.')]},
  {id:'a-reflective',n:'B',kind:'pausa',name:'Reflective',eb:'Breaks · espejos',ti:'Reflective: ¿por qué Lacteol fort?',tx:'Cuatro muros proyectados entre espejos. Los cuatro mensajes clave se reparten dos por break, con el logo arriba; el texto se queda quieto mientras se lee.',
@@ -90,6 +96,7 @@ const STOPS=[
 let cur=0,opt=0;const $=s=>document.querySelector(s);
 function showOpt(k){const s=STOPS[cur],o=s.o[k];if(!o||o.sep)return;opt=k;const m=$('#media');
  m.innerHTML=o.v?`<video src="${o.src}" poster="${o.poster}" autoplay muted loop playsinline controls></video>`:`<img src="${o.src}" alt="${o.t}">`;
+ const card=document.querySelector('.card'),el=m.firstChild,fit=()=>{if(m.firstChild!==el)return;const w=el.videoWidth||el.naturalWidth,h=el.videoHeight||el.naturalHeight;if(w&&h)card.classList.toggle('port',h>w*1.15)};card.classList.toggle('port',!!o.p);el.addEventListener(o.v?'loadedmetadata':'load',fit);fit();
  $('#cap').textContent=o.c||'';document.querySelectorAll('#opts button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k))}
 function select(i,fly){cur=(i+STOPS.length)%STOPS.length;const s=STOPS[cur];$('#eb').textContent=s.eb;$('#ti').textContent=s.ti;$('#tx').textContent=s.tx;
  $('#opts').innerHTML=s.o.map((o,k)=>o.sep?`<small>${o.sep}</small>`:`<button data-k="${k}">${o.v?'▶ ':''}${o.t}</button>`).join('');$('#opts').style.display=s.o.length>1?'':'none';
