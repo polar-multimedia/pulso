@@ -412,17 +412,6 @@ audio{width:100%;height:38px;margin-top:4px}
   <div id="recBox" style="height:100%"></div>
 </section>
 
-<section class="s" data-c="Sala 360">
-  <div class="bg dark" style="background-image:url(../produccion/img/s360.jpg)"></div>
-  <div class="in">
-    <div class="eyebrow">La Sala 360 · 17 escenas</div>
-    <h2>Un mundo distinto para cada momento</h2>
-    <div class="wall"><div id="wall"></div></div>
-    <div class="wname"><b id="wn"></b><span id="ws"></span></div>
-    <div class="strip" id="strip"></div>
-  </div>
-</section>
-
 <section class="s sala3d" data-c="Sala 360">
   <div id="salaBox" style="height:100%"></div>
 </section>
@@ -583,8 +572,8 @@ function abrir(){
   $('#thread').innerHTML=HILO.map((h,i)=>`<button data-to="${h[3]}" class="${i%2?'dn':'up'}" style="--i:${i}"><span class="card"><small>${h[0]}</small><b>${h[1]}</b><em>${h[2]}</em></span><i>${i+1}</i></button>`).join('');
   const mx=Math.max(...DIAS);
   $('#bars').innerHTML=DIAS.map((d,i)=>`<div role="button" tabindex="0" data-dia="${i}" aria-label="${DIAN[i]}: ${d} registros" class="${i===DIAS.length-1?'hi':''}" style="height:${Math.max(3,d/mx*100)}%;transition-delay:${i*35}ms"><i>${d}</i></div>`).join('');
-  $('#strip').innerHTML=ESC.map((e,k)=>`<button data-esc="${k}" aria-label="Escena ${e[1]}"><img loading="lazy" src="../sala/a/e${e[0]}_1.jpg" alt=""><span>${e[1]}</span></button>`).join('');
-  escena(2);
+  if($('#strip')){$('#strip').innerHTML=ESC.map((e,k)=>`<button data-esc="${k}" aria-label="Escena ${e[1]}"><img loading="lazy" src="../sala/a/e${e[0]}_1.jpg" alt=""><span>${e[1]}</span></button>`).join('');
+  escena(2);}
   const caps=[...new Set(S.map(s=>s.dataset.c))].filter(c=>c!=='Inicio');
   $('#sec').innerHTML=caps.map(c=>`<button data-c="${c}">${c}</button>`).join('');
   try{new QRCode($('#qrReg'),{text:BASE,width:420,height:420,correctLevel:QRCode.CorrectLevel.M});new QRCode($('#qrReto'),{text:BASE+'reto/',width:420,height:420,correctLevel:QRCode.CorrectLevel.M})}catch(e){}
