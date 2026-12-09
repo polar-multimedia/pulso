@@ -119,6 +119,17 @@ h2{font-size:clamp(26px,3.4vw,44px);max-width:860px}
 .shot figcaption{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:8px;max-width:270px;margin-inline:auto}
 .phone.scroll{width:min(270px,80vw);height:min(68vh,600px);aspect-ratio:auto;overflow-y:auto;scrollbar-width:thin;background:#050D24}
 .phone.scroll img{width:100%;height:auto;object-fit:initial}
+.vis{min-width:0}.vis .seg{margin-bottom:8px;flex-wrap:wrap}
+.vscr{position:relative;margin:0 auto;border:6px solid #1b2f66;overflow:hidden;background:#EEF2F8;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.vscr.cel{width:min(360px,86vw);height:min(62vh,680px);border-radius:32px}
+.vscr.lap{width:100%;aspect-ratio:16/10;max-height:64vh;border-radius:14px;border-width:8px 8px 14px}
+.vscr iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;transform-origin:0 0;background:#fff}
+.vscr .mail{height:100%;overflow-y:auto;scrollbar-width:thin}.vscr .mail img{display:block;width:100%;max-width:620px;margin:0 auto;height:auto}
+.vscr .tap{position:absolute;inset:0;border:0;padding:0;background:#000;cursor:pointer}.vscr .tap img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.vscr .tap span{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);background:var(--cyan);color:#050D24;font-weight:800;font-size:14.5px;border-radius:999px;padding:11px 18px;white-space:nowrap}
+.vscr .wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#24324D;font-weight:700}
+@media(min-width:861px){.two.wide{grid-template-columns:minmax(0,.62fr) minmax(0,1.5fr)}.two.wide .tl span,.two.wide .lead{display:none}}
+#p-man h2,#p-cli h2{margin-bottom:8px}#p-man .lead{margin-bottom:16px;font-size:clamp(15px,1.3vw,18px)}
 .seg{display:flex;gap:4px;justify-content:center;margin:0 auto 10px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);width:max-content;max-width:100%}
 .seg button{font:700 12.5px/1 Manrope,system-ui,sans-serif;color:#cfe3ff;background:none;border:0;border-radius:999px;padding:8px 11px;cursor:pointer;white-space:nowrap}
 .seg button.on{background:#4fdcff;color:#04122e}
@@ -407,22 +418,21 @@ audio{width:100%;height:38px;margin-top:4px}
   </div>
 </section>
 
-<section class="s" data-c="Durante" id="p-cli">
+<section class="s" data-c="Durante" id="p-man">
   <div class="bg dark" style="background-image:url(../produccion/img/recepcion.jpg)"></div>
   <div class="in two">
     <div>
-      <div class="eyebrow">Durante el evento · Carnot como cliente</div>
-      <h2>Carnot vio su evento en vivo, desde su celular</h2>
-      <p class="lead">Sin pedir reportes ni esperar al día siguiente: cada persona de Carnot recibió su propia liga y la misma liga le sirvió todo el día.</p>
+      <div class="eyebrow">26 de noviembre · 8:00 de la mañana</div>
+      <h2>Carnot empezó el día con su liga en la mano</h2>
+      <p class="lead">Seis horas antes de abrir puertas, cada persona de la cadena de Lacteol recibió su liga personal. Todavía no había pasado nada: la liga mostraba lo que iba a pasar.</p>
       <ol class="tl">
-        <li><small>Antes</small><b>La lista la define Carnot</b><span>162 invitados confirmados, cada uno con su representante. Solo ellos reciben invitación.</span></li>
-        <li><small>26 nov · 8:00</small><b>Correo «Hoy se toma el PULSO · tu vista en vivo»</b><span>Sale solo, a la cadena de Lacteol, con una liga personal para cada quien.</span></li>
-        <li><small>Durante</small><b>Las llegadas, en el momento</b><span>Cada escaneo de la entrada aparece en su vista: cuántos van y de qué cartera.</span></li>
-        <li><small>Representantes</small><b>«Mis médicos»</b><span>Cada representante ve quién de los suyos confirmó, se registró y llegó, y baja sus constancias. 39 con clave propia.</span></li>
-        <li><small>26 nov · 22:40</small><b>Reporte final, en la misma liga</b><span>Se genera solo al cierre: asistencia por cartera, el Reto, fotos y videomemoria.</span></li>
+        <li><small>8:00</small><b>Correo «Hoy se toma el PULSO · tu vista en vivo»</b><span>Les dice qué van a poder ver: asistencia, la sala, foráneos, montaje y los correos antes de que salgan.</span></li>
+        <li><small>Esa mañana</small><b>La liga, todavía sin resultados</b><span>0 de 162 confirmados, la agenda del día y cada momento marcado como pendiente.</span></li>
+        <li><small>9:00</small><b>A cada representante: «Hoy es PULSO»</b><span>La lista de sus médicos confirmados y su propia liga para seguirlos.</span></li>
+        <li><small>Desde las 14:00</small><b>La misma liga se va llenando sola</b><span>Llegadas, la sala y el Reto, minuto a minuto, sin recargar.</span></li>
       </ol>
     </div>
-    <div><div class="phone live" id="phCli"><button class="tap" id="cliTap"><img src="../produccion/img/recepcion.jpg" alt=""><span>Abrir la vista del cliente</span></button></div><p class="note" id="cliNote" style="text-align:center;margin:10px auto 0">Es la vista real que recibió Carnot, hoy con el reporte final.</p></div>
+    <div class="vis" id="visMan" data-w="mail" data-w0="mail" data-f="cel"><div class="seg" data-seg="w"><button data-w="mail" class="on">Correo de las 8:00</button><button data-w="man">Su liga esa mañana</button><button data-w="rep">Correo a representantes</button></div><div class="seg" data-seg="f"><button data-f="cel" class="on">Teléfono</button><button data-f="lap">Laptop</button></div><div class="vscr cel"></div><p class="note" style="text-align:center;margin:10px auto 0"></p></div>
   </div>
 </section>
 
@@ -497,6 +507,25 @@ audio{width:100%;height:38px;margin-top:4px}
     <h2>Un solo código acompañó al médico todo el día</h2>
     <p class="lead">El camino del médico, de la invitación al recuerdo. Toca una parada para volver a ella.</p>
     <div class="journey" id="thread"></div>
+  </div>
+</section>
+
+<section class="s" data-c="Después" id="p-cli">
+  <div class="bg dark" style="background-image:url(../produccion/img/recepcion.jpg)"></div>
+  <div class="in two">
+    <div>
+      <div class="eyebrow">Al cierre · Carnot como cliente</div>
+      <h2>A las 22:40, la misma liga se volvió el reporte final</h2>
+      <p class="lead">Sin pedir reportes ni esperar al día siguiente: cada persona de Carnot usó una sola liga, de la mañana al cierre.</p>
+      <ol class="tl">
+        <li><small>Antes</small><b>La lista la define Carnot</b><span>162 invitados confirmados, cada uno con su representante. Solo ellos reciben invitación.</span></li>
+        <li><small>26 nov · 8:00</small><b>Correo «Hoy se toma el PULSO · tu vista en vivo»</b><span>Sale solo, a la cadena de Lacteol, con una liga personal para cada quien.</span></li>
+        <li><small>Durante</small><b>Las llegadas, en el momento</b><span>Cada escaneo de la entrada aparece en su vista: cuántos van y de qué cartera.</span></li>
+        <li><small>Representantes</small><b>«Mis médicos»</b><span>Cada representante ve quién de los suyos confirmó, se registró y llegó, y baja sus constancias. 39 con clave propia.</span></li>
+        <li><small>26 nov · 22:40</small><b>Reporte final, en la misma liga</b><span>Se genera solo al cierre: asistencia por cartera, el Reto, fotos y videomemoria.</span></li>
+      </ol>
+    </div>
+    <div class="vis" id="visFin" data-w="cover" data-w0="cover" data-f="cel"><div class="seg" data-seg="f"><button data-f="cel" class="on">Teléfono</button><button data-f="lap">Laptop</button></div><div class="vscr cel"></div><p class="note" style="text-align:center;margin:10px auto 0"></p></div>
   </div>
 </section>
 
@@ -580,7 +609,7 @@ function go(i){
   i=Math.max(0,Math.min(S.length-1,i));$('#tip').hidden=true;
   S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('prev',j<i)});
   if(i!==cur&&+S[i].dataset.steps)paso(S[i],0);
-  if(i!==cur){S[cur].querySelectorAll('video,audio').forEach(m=>m.pause());S[cur].querySelectorAll('.phone.live').forEach(ph=>{if(ph._cover)ph.innerHTML=ph._cover})}
+  if(i!==cur){S[cur].querySelectorAll('video,audio').forEach(m=>m.pause());S[cur].querySelectorAll('.phone.live').forEach(ph=>{if(ph._cover)ph.innerHTML=ph._cover});S[cur].querySelectorAll('.vis').forEach(v=>{if(v.dataset.w!==v.dataset.w0||v.dataset.f!=='cel'){v.dataset.w=v.dataset.w0;v.dataset.f='cel';visSet(v)}})}
   if(i!==cur){const d=S[cur].querySelector('#scr');if(d){d.innerHTML=DEV0}const n=S[i].querySelector('#scr');if(n)setTimeout(()=>{if(S[cur].contains(n))abrirApp(APP,true)},350)}
   {const rb=S[i].querySelector('#recBox');if(rb&&!rb.firstChild)rb.innerHTML='<iframe src="recorrido/?v='+Date.now()+'" title="El recorrido del invitado" allow="autoplay; fullscreen"></iframe>';if(i!==cur){const o=S[cur].querySelector('#recBox');if(o)o.innerHTML=''}}
   {const sb=S[i].querySelector('#salaBox');if(sb&&!sb.firstChild)sb.innerHTML='<iframe src="../sala/?modo=caso&v='+Date.now()+'" title="Sala 360 de PULSO en 3D" allow="fullscreen"></iframe>'}
@@ -652,9 +681,21 @@ function abrirApp(k,carga,sub){let a=APPS[k];if(!a)return;APP=k;$$('#pick [data-
   sc.innerHTML='<iframe src="'+src+'" title="'+a[0]+'" allow="camera; autoplay; fullscreen"></iframe>';ajustaDev();requestAnimationFrame(ajustaDev)}
 $('#pick').addEventListener('click',e=>{const a=e.target.closest('[data-app]');if(a)abrirApp(a.dataset.app,true)});$('#rseg').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)abrirApp('sala',true,b.dataset.r)});$('#dev').addEventListener('click',e=>{if(e.target.closest('#devTap'))abrirApp(APP,true)});addEventListener('resize',ajustaDev);
 addEventListener('message',e=>{if(e.data&&e.data.pulso==='sala'){const k=S.findIndex(x=>x.querySelector('#salaBox'));if(k>=0)go(k)}});
-$('#cliTap').onclick=async()=>{const ph=$('#phCli'),n=$('#cliNote');let url='https://polar-multimedia.github.io/trineo/carnot-pulso-reporte-2026/?nt=1';
-  if(PIN){n.textContent='Abriendo…';try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'vero',idToken:'codigo:'+PIN,who:'Roberto'}),redirect:'follow'}).then(x=>x.json());if(r&&r.success&&r.cierre&&/^https:\/\/polar-multimedia\.github\.io\//.test(r.cierre.reporte||''))url=r.cierre.reporte}catch(e){}}
-  url+=(url.indexOf('?')<0?'?':'&')+'_='+Date.now();ph.innerHTML='<iframe src="'+url+'" title="Vista en vivo del cliente"></iframe>';n.textContent='Es la vista real que recibió Carnot, hoy con el reporte final.'};
+/* ---------- Visor del cliente: correo, liga de la mañana y reporte final, en teléfono o laptop ---------- */
+let CLIURL='';
+async function cliURL(){if(CLIURL)return CLIURL;let url='https://polar-multimedia.github.io/trineo/carnot-pulso-reporte-2026/?nt=1';
+  if(PIN){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'vero',idToken:'codigo:'+PIN,who:'Roberto'}),redirect:'follow'}).then(x=>x.json());if(r&&r.success&&r.cierre&&/^https:\/\/polar-multimedia\.github\.io\//.test(r.cierre.reporte||'')){url=r.cierre.reporte;if(!/[?&]nt\b/.test(url))url+=(url.indexOf('?')<0?'?':'&')+'nt=1';CLIURL=url}}catch(e){}}
+  return url}
+const VNOTE={mail:'El correo real de las 8:00, tal como llegó.',rep:'Machote del correo de las 9:00 a cada representante, con nombres de ejemplo.',man:'Recreación: la liga real de Carnot, con los datos como estaban a las 8:05, antes de abrir puertas.',fin:'Es la liga real que recibió Carnot, hoy con el reporte final.',cover:'La misma liga de la mañana, ya con el resultado.'};
+function visFit(v){const sc=v.querySelector('.vscr'),f=sc.querySelector('iframe');if(!f)return;if(v.dataset.f==='lap'){const k=sc.clientWidth/1280;f.style.width='1280px';f.style.height=Math.round(sc.clientHeight/k)+'px';f.style.transform='scale('+k+')'}else{f.style.width=f.style.height=f.style.transform=''}}
+function visSet(v,solo){const sc=v.querySelector('.vscr'),w=v.dataset.w,f=v.dataset.f;sc.className='vscr '+f;v.closest('.two').classList.toggle('wide',f==='lap');
+  v.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.w?b.dataset.w===w:b.dataset.f===f));v.querySelector('.note').textContent=VNOTE[w]||'';
+  if(solo&&sc.querySelector('iframe')){visFit(v);requestAnimationFrame(()=>visFit(v));return}
+  if(w==='mail'||w==='rep')sc.innerHTML='<div class="mail"><img src="img/'+(w==='mail'?'correo_8am':'correo_repre_9am')+'.jpg" alt="'+(w==='mail'?'Correo «Hoy es PULSO. Míralo latir en vivo»: asistencia, la sala, foráneos, montaje y correos, con el botón Entrar a PULSO en vivo':'Correo «Hoy es PULSO» a cada representante, con la lista de sus médicos confirmados')+'"></div>';
+  else if(w==='cover')sc.innerHTML='<button class="tap" data-w="fin"><img src="../produccion/img/recepcion.jpg" alt=""><span>Abrir el reporte final</span></button>';
+  else{sc.innerHTML='<p class="wait">Abriendo…</p>';cliURL().then(u=>{if(v.dataset.w!==w)return;u+='&'+(w==='man'?'manana&':'')+'_='+Date.now();sc.innerHTML='<iframe src="'+u+'" title="'+(w==='man'?'La liga de Carnot la mañana del evento':'Reporte final de Carnot')+'"></iframe>';visFit(v);requestAnimationFrame(()=>visFit(v))})}}
+$$('.vis').forEach(v=>{visSet(v);v.addEventListener('click',e=>{const b=e.target.closest('[data-w],[data-f]');if(!b||b===v)return;if(b.dataset.f){v.dataset.f=b.dataset.f;visSet(v,true)}else{v.dataset.w=b.dataset.w;visSet(v)}})});
+addEventListener('resize',()=>$$('.vis').forEach(visFit));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-app]');if(a)abrirApp(a.dataset.app)});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-app]')){e.preventDefault();abrirApp(e.target.dataset.app)}});
 /* ---------- Totales con detalle: todo se lee del sistema con la clave del equipo ---------- */
 const TOT=[['bol',131,'Boletos emitidos'],['in',97,'Llegaron al evento'],['no',34,'Con boleto que no llegaron'],['sin',56,'Confirmados sin registro'],['fue',23,'Con boleto, fuera de la lista'],['reto',72,'Jugaron el Reto PULSO'],['con',97,'Constancias enviadas'],['rep',43,'Representantes con médicos'],['for',13,'Médicos foráneos'],['hot',11,'Hospedados en el hotel'],['viv',11,'De Carnot en la vista en vivo']];
