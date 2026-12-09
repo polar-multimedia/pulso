@@ -385,7 +385,7 @@ audio{width:100%;height:38px;margin-top:4px}
       <p class="note">Son las consolas reales, conectadas a la hoja del evento: lo que se toque ahí se guarda.</p>
       <button class="btn ghost" id="repBtn" hidden>Ver la asistencia por representante</button><div class="reps" id="reps" hidden></div>
     </div>
-    <div class="dev" id="dev"><div class="seg" id="rseg" hidden><button class="on" data-r="sala">Sala 360</button><button data-r="blanca">Dirección</button><button data-r="vero">Logística</button></div><div class="scr cel" id="scr"><button class="tap" id="devTap"><img src="../produccion/img/montaje.jpg" alt=""><span>Tocar para abrir la consola</span></button></div><p class="note" id="devCap">Dirección Polar (B1)</p></div>
+    <div class="dev" id="dev"><div class="seg" id="rseg" hidden><button class="on" data-r="sala">Sala 360</button><button data-r="blanca">Dirección</button><button data-r="vero">Logística</button></div><div class="scr cel" id="scr"><button class="tap" id="devTap"><img src="../produccion/img/montaje.jpg" alt=""><span>Tocar para abrir la consola</span></button></div><p class="note" id="devCap">Dirección Polar (B1)</p><button class="btn ghost" id="vidMesas" hidden style="margin-top:10px">▶ Ver video de montaje de mesas</button></div>
   </div>
 </section>
 
@@ -623,10 +623,12 @@ const norm=x=>String(x||'').normalize('NFC').replace(/\s+/g,' ').trim().toLowerC
 async function huella(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm(x)));return [...new Uint8Array(b)].slice(0,5).map(v=>v.toString(16).padStart(2,'0')).join('')}
 async function traerLista(){if(LISTA)return LISTA;const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'blanca',idToken:'codigo:'+PIN,who:'Caso de éxito'}),redirect:'follow'});const j=await r.json();if(!j.success||!j.asistencia)throw 0;
   const L=[];for(const a of j.asistencia){const d=HD[await huella(a.name)];L.push({...a,dia:d===undefined?-1:d})}LISTA=L;return L}
-function cerrarDet(){$('#det').hidden=true}
+function cerrarDet(){$('#det').hidden=true;const v=$('#detIn video');if(v){v.pause();$('#detIn').innerHTML=''}}
+let VID_MESAS=false;fetch('img/montaje_mesas.mp4',{method:'HEAD'}).then(r=>{VID_MESAS=r.ok;if(r.ok&&APP==='sala')$('#vidMesas').hidden=false}).catch(()=>{});
+$('#vidMesas').onclick=()=>{$('#detIn').innerHTML='<h3>Montaje de mesas</h3><video src="img/montaje_mesas.mp4" autoplay muted loop playsinline controls style="display:block;width:100%;max-height:70vh;border-radius:14px;background:#000"></video>';$('#det').hidden=false};
 const DEV0=$('#scr').innerHTML;const APPS={blanca:['Dirección Polar (B1)','../blanca/','cel'],vero:['Logística Polar (V1)','../vero/','cel'],sala:['Productor Polar (R1)','../sala/','ancho']};let APP='blanca';
 function ajustaDev(){const sc=$('#scr'),f=sc.querySelector('iframe');if(!f||!sc.classList.contains('ancho')){if(f){f.style.transform='';f.style.width=f.style.height=''}return}const w=sc.clientWidth,k=w/1240;f.style.width='1240px';f.style.height=Math.round(sc.clientHeight/k)+'px';f.style.transform='scale('+k+')'}
-function abrirApp(k,carga,sub){let a=APPS[k];if(!a)return;APP=k;$$('#pick [data-app]').forEach(b=>b.classList.toggle('on',b.dataset.app===k));$('#rseg').hidden=k!=='sala';sub=k==='sala'?(sub||'sala'):'';$$('#rseg button').forEach(b=>b.classList.toggle('on',b.dataset.r===sub));if(sub&&sub!=='sala')a=['Productor Polar (R1) · '+(sub==='blanca'?'Dirección':'Logística'),APPS[sub][1],'cel'];$('#devCap').textContent=a[0];const sc=$('#scr');sc.classList.remove('cel','ancho');sc.classList.add(a[2]);
+function abrirApp(k,carga,sub){let a=APPS[k];if(!a)return;APP=k;$$('#pick [data-app]').forEach(b=>b.classList.toggle('on',b.dataset.app===k));$('#rseg').hidden=k!=='sala';$('#vidMesas').hidden=k!=='sala'||!VID_MESAS;sub=k==='sala'?(sub||'sala'):'';$$('#rseg button').forEach(b=>b.classList.toggle('on',b.dataset.r===sub));if(sub&&sub!=='sala')a=['Productor Polar (R1) · '+(sub==='blanca'?'Dirección':'Logística'),APPS[sub][1],'cel'];$('#devCap').textContent=a[0];const sc=$('#scr');sc.classList.remove('cel','ancho');sc.classList.add(a[2]);
   if(!carga&&!sc.querySelector('iframe'))return;let src=a[1];
   if(a[2]==='cel'){if(PIN){try{localStorage.setItem('pulso.staff.code',PIN);if(!localStorage.getItem('pulso.staff.who'))localStorage.setItem('pulso.staff.who','Roberto');localStorage.setItem('pulso.equipo.to',a[1])}catch(e){}}else src='../equipo/'}
   sc.innerHTML='<iframe src="'+src+'" title="'+a[0]+'" allow="camera; autoplay; fullscreen"></iframe>';ajustaDev();requestAnimationFrame(ajustaDev)}
