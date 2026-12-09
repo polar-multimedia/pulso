@@ -233,6 +233,19 @@ WALLS.forEach((w,i)=>{
  wm.position.set(w.p[0],WIN.y0+WIN.h/2,w.p[2]);wm.rotation.y=w.ry;wm.translateZ(.03);scene.add(wm);winM.push(wm);
  const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.preload="auto";v.crossOrigin="anonymous";vids.push(v);vtex.push(tex(new THREE.VideoTexture(v)));
 });
+/* reloj de cuenta regresiva en el círculo del muro 3 (fondo) de cada ponencia */
+const RELOJ={e03:[.831,.458,.168],e04:[.739,.25,.152],e05:[.84,.5,.232],e07:[.75,.41,.178],e08:[.853,.47,.165],e09:[.895,.25,.122]};
+const relC=document.createElement("canvas");relC.width=relC.height=320;const relX=relC.getContext("2d"),relT=tex(new THREE.CanvasTexture(relC));
+const relM=new THREE.Mesh(new THREE.CircleGeometry(1,56),basic({map:relT,transparent:true}));relM.visible=false;scene.add(relM);
+let relT0=0,relMin=35,relLast=-1,relCol="#4fdcff";
+function relojScene(sc){const r=RELOJ[sc.id];relM.visible=!!r;if(!r)return;const w=WALLS[2];relM.position.set(...w.p);relM.rotation.set(0,w.ry,0);relM.translateX((r[0]-.5)*L);relM.translateY((.5-r[1])*H);relM.translateZ(.04);relM.scale.setScalar(r[2]*H);
+ relMin=+((String(sc.dur).match(/(\d+) min/)||[0,35])[1]);relCol=sc.accent||"#4fdcff";relT0=performance.now();relLast=-1}
+function relojTick(now){if(!relM.visible)return;const tot=relMin*60,left=Math.max(0,tot-Math.floor((now-relT0)/1000));if(left===relLast)return;relLast=left;const c=relX,R=160;
+ c.clearRect(0,0,320,320);c.beginPath();c.arc(R,R,R-2,0,Math.PI*2);c.fillStyle="rgba(6,14,40,.9)";c.fill();
+ c.lineWidth=14;c.strokeStyle="rgba(255,255,255,.14)";c.beginPath();c.arc(R,R,R-16,0,Math.PI*2);c.stroke();
+ c.strokeStyle=left<=300?"#ff5a7a":relCol;c.lineCap="round";c.beginPath();c.arc(R,R,R-16,-Math.PI/2,-Math.PI/2+Math.PI*2*(left/tot));c.stroke();
+ c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";c.font="800 92px Manrope,system-ui,sans-serif";c.fillText(String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"),R,R+6);
+ c.font="800 24px Manrope,system-ui,sans-serif";c.fillStyle="rgba(255,255,255,.75)";c.fillText("RESTAN",R,R-62);relT.needsUpdate=true}
 /* techo con parrilla de proyectores */
 const ceil=new THREE.Mesh(new THREE.PlaneGeometry(L,D),basic({color:0x04050a}));ceil.rotation.x=Math.PI/2;ceil.position.set(L/2,HC,D/2);scene.add(ceil);
 (()=>{const g=new THREE.BufferGeometry(),p=[];for(let x=2.5;x<L;x+=2.5)p.push(x,HC-.06,0,x,HC-.06,D);for(let z=2.12;z<D;z+=2.12)p.push(0,HC-.06,z,L,HC-.06,z);
@@ -406,7 +419,7 @@ function loadScene(){const sc=cur(),tok=++sceneTok;
   img.src=`${A}${sc.art||sc.id}_${[1,4,3,2][i]}.jpg`;
   wallM[i].material.map=ptex[i];wallM[i].material.color.setRGB(.25,.25,.25);
   const v=vids[i];v.pause();if(S.layers.mov){v.src=`${A}${sc.art||sc.id}_${[1,4,3,2][i]}.mp4`;v.onplaying=()=>{if(tok!==sceneTok||!S.layers.mov)return;wallM[i].material.map=vtex[i];wallM[i].material.needsUpdate=true};v.play().catch(()=>{})}});
- fadeT=performance.now();paintPattern()}
+ relojScene(sc);fadeT=performance.now();paintPattern()}
 let fadeT=0;
 
 /* ================== Ventana en vivo ================== */
@@ -497,7 +510,7 @@ addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="
 function size(){const r=$("#stage").getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height}
 addEventListener("resize",size);
 let lastF=0;
-function loop(now){requestAnimationFrame(loop);const t=now/1000;
+function loop(now){requestAnimationFrame(loop);relojTick(now);const t=now/1000;
  if(now-lastF>70){lastF=now;paintFloor(t);const it=curItem();if(it&&it.t==="video")drawWin()}
  const f=Math.min(1,(now-fadeT)/650),b=.25+.75*f;wallM.forEach(m=>m.material.color.setRGB(b,b,b));
  applyCam();R.render(scene,cam)}
