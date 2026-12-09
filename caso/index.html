@@ -193,6 +193,7 @@ audio{width:100%;height:38px;margin-top:4px}
 .rm .g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.rm em{font-style:normal;color:#7ee0a5;font-weight:800;font-size:12.5px}
 .rm .bt{display:block;text-align:center;background:var(--cyan);color:#050D24;font-weight:800;border-radius:999px;padding:12px;font-size:14.5px;margin-top:4px}.rm u{text-align:center;text-decoration:underline;color:#cfe0ff;font-size:13px;font-weight:700}
 @media(max-height:780px){#p-reto .big{font-size:clamp(48px,9vh,90px)}.rm{padding:16px 16px;gap:7px}}
+.por{display:flex;align-items:center;gap:14px;margin-top:clamp(18px,4vh,40px)}.por span{color:#E2E9FF;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.por img{height:clamp(44px,7vh,64px);width:auto}
 .axis{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700;margin-top:8px}
 
 /* Mundos */
@@ -247,7 +248,7 @@ audio{width:100%;height:38px;margin-top:4px}
 
 /* Controles */
 #top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:14px;padding:14px max(5vw,20px);pointer-events:none}
-#top img{height:30px}
+#top{gap:10px}#top img{height:26px}#top img.lf{height:24px}#top i{font-style:normal;color:#E2E9FF;font-size:13px;font-weight:700}
 #top span{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700}
 #bar{position:fixed;left:0;bottom:0;height:4px;background:var(--cyan);z-index:6;transition:width .4s}
 #ctl{position:fixed;bottom:16px;right:max(5vw,20px);z-index:6;display:flex;gap:8px;align-items:center}
@@ -273,16 +274,17 @@ audio{width:100%;height:38px;margin-top:4px}
 </div>
 
 <div id="app" hidden>
-<div id="top"><img src="../img/pulso-logo-compact.png" alt="PULSO"><span id="chap"></span></div>
+<div id="top"><img src="../img/pulso-logo.png" alt="PULSO"><i>by</i><img class="lf" src="../img/lacteol-fort-blanco.png" alt="Lacteol fort"><span id="chap"></span></div>
 <main id="deck">
 
 <section class="s" data-c="Inicio">
   <div class="bg soft" style="background-image:url(../produccion/img/s360.jpg)"></div>
   <div class="in">
     <div class="eyebrow">Caso de éxito · Carnot Laboratorios · 26 nov 2026</div>
-    <h1>Una invitación que se volvió boleto, anfitrión, juego, constancia y recuerdo.</h1>
-    <p class="lead">PULSO by Lacteol, en InSpace, Ciudad de México. Un evento de un día para pediatras, sobre un solo sistema conectado.</p>
+    <h1>Una experiencia conectada, donde consentir a cada invitado es conocer cada detalle en tiempo real.</h1>
+    <p class="lead">PULSO by Lacteol, en InSpace, Ciudad de México. Un evento de un día para pediatras: el médico, Carnot y el equipo de Polar, sobre un solo sistema.</p>
     <button class="btn" data-next>Empezar</button>
+    <div class="por"><span>Diseñado y operado por</span><img src="img/polar.svg" alt="Polar Multimedia"></div>
   </div>
 </section>
 
@@ -557,17 +559,17 @@ audio{width:100%;height:38px;margin-top:4px}
   <div class="in two">
     <div>
       <div class="eyebrow">Al cierre · Carnot como cliente</div>
-      <h2>A las 22:40, la misma liga se volvió el reporte final</h2>
+      <h2>A las 22:40 llegó otro correo: la misma liga ya era el reporte final</h2>
       <p class="lead">Sin pedir reportes ni esperar al día siguiente: cada persona de Carnot usó una sola liga, de la mañana al cierre.</p>
       <ol class="tl">
         <li><small>Antes</small><b>La lista la define Carnot</b><span>162 invitados confirmados, cada uno con su representante. Solo ellos reciben invitación.</span></li>
         <li><small>26 nov · 8:00</small><b>Correo «Hoy se toma el PULSO · tu vista en vivo»</b><span>Sale solo, a la cadena de Lacteol, con una liga personal para cada quien.</span></li>
         <li><small>Durante</small><b>Las llegadas, en el momento</b><span>Cada escaneo de la entrada aparece en su vista: cuántos van y de qué cartera.</span></li>
         <li><small>Representantes</small><b>«Mis médicos»</b><span>Cada representante ve quién de los suyos confirmó, se registró y llegó, y baja sus constancias. 39 con clave propia.</span></li>
-        <li><small>26 nov · 22:40</small><b>Reporte final, en la misma liga</b><span>Se genera solo al cierre: asistencia por cartera, el Reto, fotos y videomemoria.</span></li>
+        <li><small>26 nov · 22:40</small><b>Correo «Reporte final del evento»</b><span>Les avisa que ya está y les vuelve a mandar la misma liga: asistencia por cartera, el Reto, fotos y videomemoria.</span></li>
       </ol>
     </div>
-    <div class="vis" id="visFin" data-w="cover" data-w0="cover" data-f="cel"><div class="seg" data-seg="f"><button data-f="cel" class="on">Teléfono</button><button data-f="lap">Laptop</button></div><div class="vscr cel"></div><p class="note" style="text-align:center;margin:10px auto 0"></p></div>
+    <div class="vis" id="visFin" data-w="mfin" data-w0="mfin" data-f="cel"><div class="seg" data-seg="w"><button data-w="mfin" class="on">Correo de las 22:40</button><button data-w="fin">El reporte final</button></div><div class="seg" data-seg="f"><button data-f="cel" class="on">Teléfono</button><button data-f="lap">Laptop</button></div><div class="vscr cel"></div><p class="note" style="text-align:center;margin:10px auto 0"></p></div>
   </div>
 </section>
 
@@ -713,12 +715,12 @@ let CLIURL='';
 async function cliURL(){if(CLIURL)return CLIURL;let url='https://polar-multimedia.github.io/trineo/carnot-pulso-reporte-2026/?nt=1';
   if(PIN){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'vero',idToken:'codigo:'+PIN,who:'Roberto'}),redirect:'follow'}).then(x=>x.json());if(r&&r.success&&r.cierre&&/^https:\/\/polar-multimedia\.github\.io\//.test(r.cierre.reporte||'')){url=r.cierre.reporte;if(!/[?&]nt\b/.test(url))url+=(url.indexOf('?')<0?'?':'&')+'nt=1';CLIURL=url}}catch(e){}}
   return url}
-const VNOTE={mail:'El correo real de las 8:00, tal como llegó.',rep:'Machote del correo de las 9:00 a cada representante, con nombres de ejemplo.',man:'Recreación: la liga real de Carnot, con los datos como estaban a las 8:05, antes de abrir puertas. El estado de cada presentación es de ejemplo.',fin:'Es la liga real que recibió Carnot, hoy con el reporte final.',cover:'La misma liga de la mañana, ya con el resultado.'};
+const VNOTE={mail:'El correo real de las 8:00, tal como llegó.',rep:'Machote del correo de las 9:00 a cada representante, con nombres de ejemplo.',man:'Recreación: la liga real de Carnot, con los datos como estaban a las 8:05, antes de abrir puertas. El estado de cada presentación es de ejemplo.',mfin:'El correo «PULSO by Lacteol · Reporte final del evento», con la misma liga de la mañana.',fin:'Es la liga real que recibió Carnot, hoy con el reporte final.',cover:'La misma liga de la mañana, ya con el resultado.'};
 function visFit(v){const sc=v.querySelector('.vscr'),f=sc.querySelector('iframe');if(!f)return;if(v.dataset.f==='lap'){const k=sc.clientWidth/1280;f.style.width='1280px';f.style.height=Math.round(sc.clientHeight/k)+'px';f.style.transform='scale('+k+')'}else{f.style.width=f.style.height=f.style.transform=''}}
 function visSet(v,solo){const sc=v.querySelector('.vscr'),w=v.dataset.w,f=v.dataset.f;sc.className='vscr '+f;v.closest('.two').classList.toggle('wide',f==='lap');
   v.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.w?b.dataset.w===w:b.dataset.f===f));v.querySelector('.note').textContent=VNOTE[w]||'';
   if(solo&&sc.querySelector('iframe')){visFit(v);requestAnimationFrame(()=>visFit(v));return}
-  if(w==='mail'||w==='rep')sc.innerHTML='<div class="mail"><img src="img/'+(w==='mail'?'correo_8am':'correo_repre_9am')+'.jpg" alt="'+(w==='mail'?'Correo «Hoy es PULSO. Míralo latir en vivo»: asistencia, la sala, foráneos, montaje y correos, con el botón Entrar a PULSO en vivo':'Correo «Hoy es PULSO» a cada representante, con la lista de sus médicos confirmados')+'"></div>';
+  if(w==='mail'||w==='rep'||w==='mfin')sc.innerHTML='<div class="mail"><img src="img/'+(w==='mail'?'correo_8am':w==='mfin'?'correo_cierre':'correo_repre_9am')+'.jpg" alt="'+(w==='mfin'?'Correo «Reporte final del evento»: terminó PULSO by Lacteol, con el botón Ver el reporte final':w==='mail'?'Correo «Hoy es PULSO. Míralo latir en vivo»: asistencia, la sala, foráneos, montaje y correos, con el botón Entrar a PULSO en vivo':'Correo «Hoy es PULSO» a cada representante, con la lista de sus médicos confirmados')+'"></div>';
   else if(w==='cover')sc.innerHTML='<button class="tap" data-w="fin"><img src="../produccion/img/recepcion.jpg" alt=""><span>Abrir el reporte final</span></button>';
   else{sc.innerHTML='<p class="wait">Abriendo…</p>';cliURL().then(u=>{if(v.dataset.w!==w)return;u+='&'+(w==='man'?'manana&':'')+'_='+Date.now();sc.innerHTML='<iframe src="'+u+'" title="'+(w==='man'?'La liga de Carnot la mañana del evento':'Reporte final de Carnot')+'"></iframe>';visFit(v);requestAnimationFrame(()=>visFit(v))})}}
 $$('.vis').forEach(v=>{visSet(v);v.addEventListener('click',e=>{const b=e.target.closest('[data-w],[data-f]');if(!b||b===v)return;if(b.dataset.f){v.dataset.f=b.dataset.f;visSet(v,true)}else{v.dataset.w=b.dataset.w;visSet(v)}})});
